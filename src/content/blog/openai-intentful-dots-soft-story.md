@@ -66,6 +66,7 @@ lang: zh
 
 ## 相关文章
 
+- [[openai-richpanel-soft-story|Richpanel 客服软文：30 天 50%]]
 - [[v2ex-ai-side-income|有多少人靠 AI 赚到工作以外的钱]]
 - [[openai-alien-mind|OpenAI：Alien Mind]]
 - [[ai-agents-in-daily-life-real-demand|日常里的 Agent 真实需求]]

@@ -67,6 +67,7 @@ Hard sell says “our agent is powerful.” Soft sell writes **a workday diary**
 
 ## Related
 
+- [[openai-richpanel-soft-story|Richpanel soft story: 50% in 30 days]]
 - [[v2ex-ai-side-income|Did anyone make extra money with AI?]]
 - [[openai-alien-mind|OpenAI: An Alien Mind]]
 - [[ai-agents-in-daily-life-real-demand|Real Agent demand in daily life]]
