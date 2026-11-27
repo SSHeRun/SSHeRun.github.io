@@ -3,7 +3,7 @@ title: 'Linear Says Issue Tracking Is Dead: COO Cristina on Agent Dev Systems'
 description: 'The endgame isn’t a better board—it’s an agent-orchestrated product development system. Watch agent vs app usage; don’t become an MCP database; no SDRs; AI budget and seat+usage pricing.'
 pubDate: '2026-11-27'
 heroImage: '../../assets/cover-latent-linear-issue-tracking-dead-en.jpg'
-tags: ['创业', 'SaaS', 'Agent']
+tags: ['创业', 'Agent', '产品']
 lang: en
 translationKey: 'latent-linear-issue-tracking-dead'
 ---

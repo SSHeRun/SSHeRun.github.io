@@ -3,7 +3,7 @@ title: 'Linear 说 Issue Tracking 已死：COO Cristina 谈 Agent 开发系统'
 description: 'Issue tracker 终点是 Agent 编排的产品开发系统。盯 Agent 用量与 App 用量；不做纯 MCP 数据库；无 SDR、不让 LLM 独答客服；AI 预算与席位+用量定价。'
 pubDate: '2026-11-27'
 heroImage: '../../assets/cover-latent-linear-issue-tracking-dead.jpg'
-tags: ['创业', 'SaaS', 'Agent']
+tags: ['创业', 'Agent', '产品']
 lang: zh
 translationKey: 'latent-linear-issue-tracking-dead'
 ---
