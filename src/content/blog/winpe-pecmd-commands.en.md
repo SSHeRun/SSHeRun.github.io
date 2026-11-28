@@ -1,6 +1,6 @@
 ---
 title: 'PECMD commands in WinPE'
-description: "An English reference for PECMD.EXE, the interpreter behind most Chinese WinPE builds: four command families, system variables, and the commands worth knowing."
+description: "PECMD.EXE is the interpreter inside most Chinese WinPE builds. This note covers its variables, four command families, and the commands you actually write."
 pubDate: '2020-12-01'
 heroImage: '../../assets/cover-winpe-pecmd-commands-en.jpg'
 tags: ['Windows', '教程']
@@ -8,9 +8,9 @@ lang: en
 translationKey: 'winpe-pecmd-commands'
 ---
 
-Most Chinese WinPE builds rest on one core binary: **PECMD.EXE**, a small command interpreter with 70+ commands. It is not cmd.exe. It boots the PE, draws login UIs, loads a shell, mounts drivers, and runs a config file as a script.
+Most Chinese WinPE builds rest on one core program, **PECMD.EXE**. It is a small command interpreter with 70+ commands. It is not cmd.exe. It runs the boot script, draws a login interface, loads a shell, mounts drivers, and treats a config file as a script.
 
-> Originally compiled from [twblogs.net](https://www.twblogs.net/a/5b836da22b71776c51e30018). This English edition is a usable reference: full coverage of what PECMD is and the commands that matter, with the exhaustive per-command tables summarized.
+> Originally compiled from [twblogs.net](https://www.twblogs.net/a/5b836da22b71776c51e30018). This English edition is a usable reference. It covers what PECMD is, and the commands that matter. The long per-command tables from the Chinese original are summarized here.
 
 ![A WinPE boot environment on a repair bench](../../assets/inline-winpe-pecmd-commands-01.jpg)
 
@@ -464,13 +464,19 @@ Add a window procedure at the top if you need a first-run chooser (`CALL @Setup`
 
 ## Rules that save hours
 
-1. **Config vs CLI.** `_SUB`, `_END`, `CALL proc`, `INIT`, `SHEL`, `HOTK`, `WALL`, `RUNS`, `USER` are config-only.
-2. **Order.** `HOTK` before `SHEL`. `WALL` before `SHEL`. `MOUN` before `FBWF`. `BROW` after `INIT`.
-3. **Names.** Unique, no `$` prefix, no collision with env vars. `_SUB` names across one file must not be similar.
-4. **Windows.** Controls only between `_SUB` and `_END`. `CALL @win` blocks. Do not nest window `CALL`s.
-5. **Shutdown.** `EXEC &EXPLORER.EXE` (or `SHEL`) so the Start menu hits `PECMD SHUT`.
-6. **Writable space.** `INIT` needs a writable `%USERPROFILE%`. CD PE: `SERV FBWF` after a proper `MOUN` / `FBWF`.
-7. **Help.** `PECMD.EXE` with no args, or `HELP`, dumps the build you actually have — forks diverge.
+**Config versus the command line.** `_SUB`, `_END`, `CALL proc`, `INIT`, `SHEL`, `HOTK`, `WALL`, `RUNS`, and `USER` work only inside a config file.
+
+**Order.** Put `HOTK` before `SHEL`. Put `WALL` before `SHEL`. Put `MOUN` before `FBWF`. Put `BROW` after `INIT`.
+
+**Names.** A name must be unique. It cannot start with `$`. It cannot collide with an environment variable. `_SUB` names in one file must not be similar to each other.
+
+**Windows.** Controls exist only between `_SUB` and `_END`. `CALL @win` blocks until the window closes. Do not nest one window `CALL` inside another.
+
+**Shutdown.** Use `EXEC &EXPLORER.EXE`, or `SHEL`, so the Start menu reaches `PECMD SHUT`.
+
+**Writable space.** `INIT` needs a writable `%USERPROFILE%`. On a CD-based PE, run `SERV FBWF` after a proper `MOUN` and `FBWF`.
+
+**Help.** Run `PECMD.EXE` with no arguments, or run `HELP`. That dumps the build you actually have. Forks diverge.
 
 ## Related posts
 

@@ -1,12 +1,12 @@
 ---
 title: 'WinPE下的PECMD命令详解'
-description: 'WinPE系统核心软件PECMD.EXE的70多条命令详解，包括常用命令、窗口控件、字符串处理等。'
+description: '国内多数 WinPE 靠 PECMD.EXE 跑命令，一共 70 多条。下文按窗口、字符串、子程序和常用命令说明。'
 pubDate: '2020-12-01'
 heroImage: '../../assets/cover-winpe-pecmd-commands.jpg'
 tags: ['Windows', '教程']
 ---
 
-目前，国内 WinPE 系统大都有一个核心软件支持，这就是 PECMD.EXE — 一个命令行解释程序，共有 70 多条命令。
+国内多数 WinPE 都靠 PECMD.EXE。它是一个命令行解释器，一共有 70 多条命令，负责开机脚本、界面、外壳和驱动。它不是 cmd.exe。
 
 > 转载自：[twblogs.net](https://www.twblogs.net/a/5b836da22b71776c51e30018)
 
@@ -29,6 +29,8 @@ tags: ['Windows', '教程']
 | `SystemRoot` | 系统文件夹 |
 
 ## 命令分类
+
+这些命令分成四组。名字留在下面。后面的详解按这些名字写格式、参数、示例和备注。
 
 **1. 窗口控件、子程序命令**
 `CHEK` `MENU` `LABE` `EDIT` `GROU` `IMAG` `ITEM` `MEMO` `PBAR` `TIME` `RADI`
