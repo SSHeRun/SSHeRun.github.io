@@ -1,6 +1,6 @@
 ---
 title: 'Claude’s Double Standard: Ingest Copyright to Train, Guard Studio IP on Output'
-description: 'After Anthropic barred Claude from recreating existing games, Reddit’s top takes weren’t about compliance—they were about whose IP earns a system-prompt.'
+description: 'After Anthropic barred Claude from copying existing games, top Reddit takes skipped compliance and asked whose IP earns a system prompt.'
 pubDate: '2026-11-07'
 heroImage: '../../assets/cover-claude-ip-double-standard-en.jpg'
 tags: ['LLM', '产品']
@@ -8,9 +8,9 @@ lang: en
 translationKey: 'claude-ip-double-standard'
 ---
 
-Anthropic added a short rule to Claude: build original games, genre games, and games from the user’s own designs—**don’t** recreate a specific existing title, even if you rename it or call it original.
+Anthropic added a short rule to Claude. You may build original games, games in a genre, and games from the user’s own designs. You may **not** recreate a specific existing title, even if you rename it or call it original.
 
-The official line is tidy: using Claude to infringe IP violates the usage policy. The community translation is uglier: **so you care about intellectual property now—selectively.**
+The official line is tidy: using Claude to infringe intellectual property violates the usage policy. The community’s translation is uglier. **So you care about intellectual property now, and only selectively.**
 
 Thread: [r/technology](https://www.reddit.com/r/technology/comments/1xl7omq/anthropic_adds_new_claude_rule_banning/) (~5.5k upvotes)
 
@@ -18,45 +18,45 @@ Thread: [r/technology](https://www.reddit.com/r/technology/comments/1xl7omq/anth
 
 ![Claude 的双标：训练时吞版权，输出时护大厂游戏 — overview](../../assets/inline-claude-ip-double-standard-01.jpg)
 
-Top comments rhyme:
+The top comments rhyme:
 
-1. **Training:** vacuum up copyrighted text at planetary scale, sell access.  
-2. **Inference:** block “make a game like X” with a system-prompt fence.  
-3. **Trigger:** it becomes a “problem” when Sony or Disney’s bottom line is in play.
+1. **On the training side,** copyrighted text is vacuumed up at a planetary scale, then access is sold.
+2. **On the output side,** “make a game like X” is blocked by a fence in the system prompt.
+3. **The trigger** is when Sony’s or Disney’s bottom line is in play. That is when it becomes a “problem.”
 
-“They can steal my art, but corporate products must be protected” isn’t a brief—it’s a verdict on asymmetry. Small creators feed the model; platform IP gets behavioral hard-coding.
+“They can steal my art, but corporate products must be protected” is not a legal brief. It is a verdict on the asymmetry. Small creators feed the model. Platform IP gets hard-coded into behavior.
 
 ## How principled is the ban?
 
-Two facts make “we respect copyright” sound like PR:
+Two observations make “we respect copyright” sound like public relations.
 
-**Trivial to bypass.** Ask another model for a GDD of the original, then feed Claude; or “blocks fall, lines clear, totally my idea.” The rule catches lazy prompts, not intent.
+**It is easy to bypass.** Ask another model for a game design document of the original, then feed that to Claude. Or say “blocks fall, lines clear, totally my idea.” The rule catches lazy prompts, not intent.
 
-**Collateral damage.** Coverage later said naming a game just to describe mechanics got false-positived; Anthropic loosened toward similar mechanics and “I’ll build something original in that genre instead.” Round one looked like an emergency brake; round two a product patch. Clear principles shouldn’t need a public diff after the backlash.
+**It hits legitimate requests.** Later coverage said that naming a game just to describe its mechanics was flagged. Anthropic then loosened the rule toward similar mechanics, and toward “I’ll build something original in that genre instead” when the request was an outright copy. Round one looked like an emergency brake. Round two looked like a product patch. A clear principle should not need a public revision after the backlash.
 
-Others noted the closed-model tax: arbitrary new rules anytime; even defensive security prompts get smothered by the same monitoring mood. Games are just the visible railing.
+Others noted the tax of a closed model: new rules can appear at any time. Even prompts about defensive security get smothered by the same monitoring mood. Games are just the railing that happened to show.
 
-## The real issue isn’t “should games be cloned”
+## The real issue is not “should games be cloned”
 
 ![Claude 的双标：训练时吞版权，输出时护大厂游戏 — detail](../../assets/inline-claude-ip-double-standard-02.jpg)
 
-Indie demos reverse-engineered overnight—and sometimes held hostage—are a real harm. Blocking one-click GTA clones is coherent risk management.
+Indie games reverse-engineered overnight, and sometimes held hostage, are a real harm. Blocking a one-click clone of GTA is coherent risk management.
 
-Stop the story at “Anthropic protects creators,” though, and you miss the power map:
+Stop the story at “Anthropic protects creators,” though, and you miss the map of power:
 
-- **Whose IP** gets system-prompt-grade constraints  
-- **Whose IP** stays a footnote in training-data fights  
-- **Who** lives in “steal first, apologize later—only to those who can sue”
+- **Whose IP** gets a hard constraint at the level of the system prompt.
+- **Whose IP** stays a footnote in fights over training data.
+- **Who** lives in “steal first, apologize later, and only to those who can sue.” That is the flavor of the original comments.
 
-The stronger the closed assistant, the more the rule list resembles a new EULA: not a constitution—an ops manual written for investors and litigation, not for your sense of fairness.
+The stronger the closed assistant, the more the rule list resembles a new EULA. It is not a constitution. It is an operations manual written for investors and for litigation, not for your sense of fairness.
 
 ## Three takeaways
 
-1. **Product signal:** policy moves serve sue-able mega-IP and viral abuse first, not universal copyright ethics.  
-2. **Engineering dependency:** wiring critical workflow to one closed model means accepting two new sentences that shrink your capability overnight.  
-3. **Creator strategy:** distribution, community, and law still beat hoping the company that trained on you will treat you like Disney at inference time.
+1. **Read it as a product signal.** Policy moves serve intellectual property that can sue, and abuse that can go viral, before they serve any universal ethics of copyright.
+2. **Read it as an engineering dependency.** Wiring a critical workflow to one closed model means accepting that two new sentences can shrink what you can do overnight.
+3. **Read it as a creator’s strategy.** Distribution, community, and the law still beat hoping the company that trained on your work will treat you like Disney at inference time.
 
-Claude can refuse to remake Tetris. Watch harder which names that “respect IP” speech actually protects—in the training log versus the system prompt.
+Claude can refuse to remake Tetris. What is worth watching is which names that “respect IP” speech actually protects, in the training log and in the system prompt.
 
 ## Related posts
 
