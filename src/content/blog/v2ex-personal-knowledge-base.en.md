@@ -1,6 +1,6 @@
 ---
 title: 'How to Build a Personal Knowledge Base: What 127 V2EX Replies Actually Agree On'
-description: 'A V2EX thread on PKM tools: Obsidian vs MD+Git vs Notion vs “just use AI.” The real consensus is backup first, store your context not the public web, and let AI organize—not replace—your notes.'
+description: '127 V2EX replies list many tools and agree on little: keep a second copy first. Store what is true for you, and let AI retrieve and tidy, not replace the notes.'
 pubDate: '2026-11-27'
 heroImage: '../../assets/cover-v2ex-personal-knowledge-base-en.jpg'
 tags: ['工具', '效率', '思考']
@@ -10,66 +10,76 @@ translationKey: 'v2ex-personal-knowledge-base'
 
 Source: [How should I run a personal knowledge base?](https://www.v2ex.com/t/1259889) (programmer node, 127 replies)
 
-The OP’s pain is concrete: years of Word notes vanished after reinstalls and machine swaps. Two questions—**which tools**, and **are your notes from years ago still there?**
+The original poster's pain is concrete. Years of Word notes vanished after reinstalls and machine swaps. Two questions follow. Which tools should they use, and are notes from years ago still there?
+
+The replies split quickly. The tool list is long. The consensus you can actually take away is short.
 
 ## Split the battlefield
 
 ![Tools vs content in personal knowledge bases](../../assets/inline-v2ex-personal-knowledge-base-01.jpg)
 
-| Camp | Claim |
+| Camp | What it claims |
 |------|--------|
-| Skip PKM / AI-only | Just ask AI; keep chat history; stop over-tooling |
-| PKM = *my* context | AI ≈ search; store what *you* learned, lived, and broke |
-| Obsidian | Local markdown + tags; AI/Skills; sync disk or Git |
-| MD + Git minimal | Plaintext private repo; sync when you remember |
-| Cloud notes | Notion / OneNote / Apple Notes / Yuque / Tencent ima |
-| Heavy DIY | SiYuan, Emacs+org-roam, sqlite, MCP notes, llm wiki |
+| Skip the vault, or use only AI | Just ask AI and keep the chat history. A personal knowledge base is outdated. Stop looking for nails because you own a hammer |
+| The vault is my context | AI is like a search engine. The vault should hold what you learned, what you lived through, and the pits you fell into |
+| Obsidian | Local Markdown plus tags, then AI, Skills, and a scheduled tidy. Sync with a disk or with Git |
+| Markdown plus Git, kept minimal | Plain text in a private repo. Do not chase real-time sync |
+| Cloud notes | Notion, OneNote, Apple Notes, Yuque, Tencent ima. Convenient on every device. Watch lock-in, and whether you can export |
+| Heavy do-it-yourself | SiYuan, Emacs with org-roam, sqlite, notes over MCP, an llm wiki, a static site |
 
-Rough mention density (overlapping): **MD+Git ~26, Obsidian ~25, sync/NAS ~17, Notion ~10**.
+A rough count of mentions, and one person can mention several: **Markdown plus Git about 26, Obsidian about 25, sync disk or NAS about 17, Notion about 10**. These are not votes. They only show how dense the discussion was.
 
-## The sentence the OP needed first
+## The sentence the original poster needed first
 
 ![Lost notes: single-disk problem, not Word](../../assets/inline-v2ex-personal-knowledge-base-02.jpg)
 
-> The lost files aren’t mainly because Word is bad—they lived on one machine’s local disk.
+Someone named the cause:
 
-Before worshipping Obsidian, put the folder on **Nutstore / OneDrive / NAS / Git**. “Findable and not lost” is P0. Whether notes from years ago still exist depends on a second copy, not how fancy the editor was.
+> The lost files are not mainly because Word is bad. They lived on one machine's local disk.
 
-## AI camp vs pushback
+Before treating Obsidian as the answer, put the folder on **Nutstore, OneDrive, a NAS, or Git**. You can change tools later. **Findable, and not lost**, is P0.
+
+That also answers the second question in the title. Whether notes from years ago still exist depends on whether you kept a second copy, not on how fashionable the editor was.
+
+## The AI camp and the pushback are not arguing about whether notes should exist
 
 ![Where AI ends and your vault begins](../../assets/inline-v2ex-personal-knowledge-base-03.jpg)
 
-“Why keep a vault when AI exists?” is loud. Pushback is sharp too:
+"Why keep a vault when AI exists?" is loud in the thread. The pushback is just as sharp:
 
-- Public web knowledge was never a good personal vault  
-- AI can walk you into a pit; after that, generate a runbook and **paste it into your vault**  
-- Preferences, decision context, relationship notes, counterintuitive workflows rarely live only in a model  
+- Knowledge that is all over the public web was never a good personal vault.
+- AI can walk you into a pit. After that, have it write a runbook and **paste the runbook into your vault**. That is where the compounding starts.
+- Another kind of note almost has to live with you: preferences, the context of a decision, notes about relationships, and workflows that run against intuition.
 
-Boundary: **AI diverges and retrieves; the vault stores what is true for you.** Chat logs without write-back leave the vault empty.
+The boundary fits in one line:
 
-## Pick by constraints
+**AI diverges and retrieves. The vault stores the context that is true for you.** Chat logs with nothing written back leave the vault empty.
 
-| Constraint | Sensible start |
+## Pick by constraint, not by faith
+
+| Your constraint | A sensible start |
 |------------|----------------|
-| Fear of loss / need portability | Local md or Obsidian + sync disk / private Git |
-| Unstable GitHub access | Sync disk or a domestic Git host—don’t self-host Git just for backup |
-| Often search on the go | Notion-like online + periodic md export |
-| Mostly for agents | Plain directory + MCP / scheduled cleanup |
-| Low writing volume | Flat md + tags + grep; skip heavy systems |
+| You fear loss, and you need to move the files | A local Markdown folder, or Obsidian, plus a sync disk or a private Git repo |
+| GitHub is unstable where you are | A sync disk, or Alibaba Codeup. Do not self-host Git only to keep a backup |
+| You often look things up away from your desk | Something online like Notion, plus a periodic Markdown export |
+| The notes are mostly for an agent | A plain directory, plus MCP or a scheduled cleanup. Spend less time making the graph pretty |
+| You do not actually write much | Flat Markdown, tags, and search. Start writing. Skip the heavy system |
 
-## A minimum recipe
+Obsidian shows up often not because it is sacred, but because it sits close to three things at once: plain text, AI, and sync. Notion wins on the front door and on having every device. It loses on the network, and on the anxiety of being locked in. Apple Notes wins when you want to jot something down. It loses when you are tied to one ecosystem.
+
+## A minimum recipe you can actually run
 
 ![A minimum viable personal knowledge setup](../../assets/inline-v2ex-personal-knowledge-base-04.jpg)
 
-1. One folder, markdown by default  
-2. One sync path—disk or Git  
-3. Only three content types: runbooks, personal prefs/decisions, sourced excerpts  
-4. AI does three jobs: tidy, index, write conclusions back  
-5. Revisit Zettelkasten / fancy graphs after three months of real output  
+1. **One folder**, Markdown by default. Screenshots are fine if they are backed up with the files.
+2. **One way to sync.** A sync disk or Git. Get one of them working first.
+3. **Only three kinds of content.** Runbooks from pits you fell into, personal preferences and decisions, and excerpts you have not digested yet, with the source attached.
+4. **AI does only three jobs.** Tidy, index, and write the conclusion back after a conversation.
+5. **Wait three months** before Zettelkasten, bidirectional links, or a wiki you build yourself. If you are not producing notes, those are a hammer looking for nails.
 
 Content beats form. The cleanest line in the thread:
 
-> Shouldn’t a knowledge base put content over tooling? Use the simplest way you can maintain.
+> Shouldn't a knowledge base put content over form? Maintain it in the simplest way you can keep up.
 
 ## Related posts
 

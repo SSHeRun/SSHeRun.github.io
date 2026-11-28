@@ -1,78 +1,78 @@
 ---
 title: 'Book to Agent Skill: Nie’s Grassroots China Logic Toolbox'
-description: "nie-grassroots-logic turns Nie Huihua's book on grassroots governance into a Cursor/Codex skill: no full text, just frameworks for news, careers and policy."
+description: "nie-grassroots-logic turns Nie Huihua's book into a Cursor and Codex skill. No full text: frameworks for local news and personal choices."
 pubDate: '2026-08-26'
 heroImage: '../../assets/cover-nie-grassroots-logic-skill-en.jpg'
 tags: ['Agent', 'Skills']
 lang: en
 translationKey: 'nie-grassroots-logic-skill'
 ---
-Someone distilled Nie Huihua’s book **The Operating Logic of Grassroots China** into an **Agent Skill**.
 
-Not by dumping a PDF into context — by turning recurring governance frameworks — **line-block relations, power-weight metrics, dual equilibrium, the “three mountains,” land-finance loops, government–enterprise quadrants** — into a reusable toolbox for Cursor, Claude Code, Codex, and Grok.
+Someone distilled Nie Huihua's book, **The Operating Logic of Grassroots China**, into an **Agent Skill**.
 
-[Appinn’s write-up](https://www.appinn.com/nie-grassroots-logic/) (by 青小蛙, recommended by 蚁工厂) points to [ayi-ai/nie-grassroots-logic](https://github.com/ayi-ai/nie-grassroots-logic) on GitHub — already past 500 stars.
+This is not a PDF dumped into the context window. Recurring frameworks from county, township, and village governance are turned into a toolbox you can call again. Those frameworks are line-and-block relations, a measure of how much power a post carries, dual equilibrium, the "three mountains," the land-finance loop, and the four quadrants of government and enterprise. Cursor, Claude Code, Codex, and Grok can all call it.
+
+[Appinn's write-up](https://www.appinn.com/nie-grassroots-logic/) is by 青小蛙, and 蚁工厂 recommended it. The repo is [ayi-ai/nie-grassroots-logic](https://github.com/ayi-ai/nie-grassroots-logic). It is already past 500 stars on GitHub.
 
 ## The book
 
 ![Grassroots governance framework](../../assets/inline-nie-grassroots-logic-skill-01.jpg)
 
-The book is on sale (ISBN 9787208197473, ~69 CNY). Author: Nie Huihua. Douban rating around **7.7** — respectable in an era when few people finish books.
+The book is on sale. The ISBN is 9787208197473, and the price is about 69 yuan. The author is Nie Huihua. The Douban rating is around **7.7**, which is respectable in a period when few people finish books.
 
-The skill **does not include the full text**. It ships **analytic language** for explaining phenomena and making choices.
-
+The skill **does not include the full text**. It ships a language for analysis, for explaining what happened and for making a choice.
 
 ![How Skills bound the analysis](../../assets/inline-nie-grassroots-logic-skill-03.jpg)
 
 ## What the skill does
 
-Two main uses:
+There are two main uses.
 
-1. **Decode news and power structure** — why poor counties still chase investment and land sales; who’s actually afraid of whom between a county party secretary and a provincial deputy director.
-2. **Personal decisions** — education, civil service paths, investment, retirement, entrepreneurship, housing, school districts. The more specific your question, the more useful the answer.
+1. **Take apart a news story and the power structure around it.** Why does a poor county still chase investment and sell land? Between a county party secretary and a provincial deputy director, who is actually more wary of whom?
+2. **Make a personal decision.** Schooling, the civil-service path, investment, retirement, starting a company, housing, and a child's school district all fit. The more specific the question, the more useful the answer.
 
 | Common confusion | How the skill helps |
 |------------------|-------------------|
-| Poor county, still aggressive on investment and land | “Three mountains + land-finance loop + hierarchy” |
-| Big county secretary, still fears a provincial deputy | “Line-block + graded resource allocation” |
-| Township vs ministry department; is a street office worth it? | “Three-factor power weight + city tier” path compare |
-| County merged into a district — housing, schools, staffing? | One-page district scenario: official / enterprise / household |
-| Subsidies and park projects — how not to step on mines? | “Gov–enterprise quadrant + incomplete contracts + project path” |
-| Strict accountability — can grassroots still innovate? | “Red/yellow/green fault-tolerance boundaries” |
+| The county is poor, yet it still pushes investment and land sales | Split the motive with the three mountains, the land-finance loop, and the hierarchy |
+| A county party secretary has a lot of power, yet fears a provincial deputy | Use line-and-block relations, plus resources allocated by rank, to draw the boundary |
+| How is a township different from a ministry department? Is a street office worth it? | Compare paths with the three factors of power-weight and the city's tier |
+| The county was merged into a district. What happens to housing, schools, and staffing? | One page, split into three scenes: officials, enterprises, and households |
+| Subsidies and park projects: how do you negotiate without stepping on a mine? | Use the government-enterprise quadrants, incomplete contracts, and the path for pushing a project |
+| Accountability is strict. Can the grassroots still try something new? | Use the red, yellow, and green boundaries of fault tolerance |
 
-## Example: county-to-district merger
+## Example: a county merged into a district
 
 ![County-level policy decisions](../../assets/inline-nie-grassroots-logic-skill-02.jpg)
 
-Feed the skill a merger scenario and the output reads like a toolbox — no pep talk, just mechanisms:
+青小蛙 handed the skill to Codex for a scenario. The output reads like a toolbox. There is no pep talk, only mechanisms:
 
-1. **School districts:** administrative change ≠ instant access to core-city seats  
-2. **Staffing:** institutions get reorganized; individuals don’t automatically “upgrade”  
+1. **School districts.** An administrative change is not the same as instant access to seats in the core city.
+2. **Staffing.** Institutions get reorganized. An individual does not automatically move up a grade.
 
-Then it asks: which county, approval timing, and whether you care about housing, schooling, or civil service — so it can sanity-check a local version.
+Then it asks which county, when the change was approved, and whether you care about housing, a child's school, or the civil service. With that, it can check a local version and judge the scenario.
 
-Students, parents, job seekers, founders, investors, or plain curiosity — **all fair questions; specificity wins**.
+Students, parents, job seekers, founders, people buying or investing in housing, and anyone who is simply curious: **all of these are fair questions, and specificity wins.**
 
-## Why a skill beats raw chat
+## Why a skill beats an unbounded chat
 
-Generic AI chat drifts, templates, and invents plausible-sounding institutional narratives.
+A generic AI chat drifts, reaches for a template, and invents an institutional story that sounds right.
 
-A skill **bounds the problem**: you ask in the book’s governance vocabulary; the model is steered to reason inside the same frame. Bounded beats unbounded for **repeatable analysis** instead of one-off hot takes.
+The skill's value is that it **bounds the problem**. You ask in the book's vocabulary of governance, and the model is steered to reason inside the same frame. A bounded conversation is closer to analysis you can reuse. An unbounded one is closer to a one-off hot take.
 
-This isn’t “watch the movie in five minutes” — it’s **turning a book into a callable tool**. Whether you still need the book depends on whether you want judgments or full argumentation; frameworks travel, edge cases often stay in print.
+This is not "watch the movie in five minutes." It is **turning a book into a tool you can call**. Whether you still need the book depends on whether you want a judgment or the full argument. The framework travels. Edge cases and counterexamples often stay in print.
 
 ## Install
 
-Clone the repo into your agent skills folder, e.g.:
+Clone the repo into your agent skills folder, for example:
 
 - `~/.cursor/skills/nie-grassroots-logic`
 - `~/.codex/skills/nie-grassroots-logic`
 
-Open source, no full book text — buy the book if you want depth.
+Then call it the way you call any other skill. The project is open source and does not include the book. Buy a legitimate copy if you want the depth.
 
 ---
 
-**Takeaway for agent builders:** “monograph → skill” is a pattern worth copying — extract **repeatable judgment frameworks** from long texts instead of pasting PDF chunks every session. Cheaper tokens, steadier outputs.
+**For people building their own agent workflow:** "monograph to skill" is a pattern worth copying. Pull **judgment frameworks you can reuse** out of a long text, instead of pasting chunks of a PDF every session. That spends fewer tokens, and the output is steadier.
 
 ## Related posts
 

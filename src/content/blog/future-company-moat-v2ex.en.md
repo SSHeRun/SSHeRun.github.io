@@ -1,6 +1,6 @@
 ---
 title: 'What’s a company’s moat in the AI era? V2EX drags the answer back to distribution, capital, and trust'
-description: 'Dario says untrained data; Yao Shunyu says the app layer. In 62 replies, tech is nearly sentenced: moats are relationships, money, and mindshare — or executive theater. Offense beats castle walls.'
+description: 'In 62 V2EX replies, almost nobody defends the model itself. Moats get named as relationships, money, and mindshare. Some call that executive theater.'
 pubDate: '2026-11-13'
 heroImage: '../../assets/cover-future-company-moat-v2ex-en.jpg'
 tags: ['创业', '思考', 'LLM']
@@ -10,7 +10,7 @@ translationKey: 'future-company-moat-v2ex'
 
 > Source: [未来公司的护城河是什么](https://www.v2ex.com/t/1256139) (V2EX, ~6210 views / 62 replies)
 
-The OP quotes two celebrity lines: Dario — the moat is **data AI hasn’t trained on**; Tencent’s Yao Shunyu — **not the foundation model, the application layer**. Then a guess: construction, elder care, personal care, healthcare, education, dining get hit less — so what’s left for software, internet, embedded?
+The original poster quotes two well-known lines. Dario says the moat is **data AI has not trained on**. Tencent’s Yao Shunyu says it is **not the foundation model, but the application layer**. Then a guess: construction, elder care, personal care, healthcare, education, and dining get hit less. So what is left to defend in software, the internet, and embedded systems?
 
 Across 62 comments, almost nobody defends “the model itself.”
 
@@ -18,27 +18,27 @@ Across 62 comments, almost nobody defends “the model itself.”
 
 ![Moats retreat from code to distribution](../../assets/inline-future-company-moat-v2ex-01-en.jpg)
 
-### 1. Relationships / channels / resources (loudest)
+### 1. Relationships, channels, and resources (the loudest)
 
 The densest one-liner:
 
-> Past, present, future — the moat was always relationships, channels, resources. Before AI, tech counted as half a moat; now it doesn’t.
+> Past, present, and future: the moat was always relationships, channels, and resources. Before AI, tech counted as half a moat. Now it does not.
 
-Licenses, politics-business ties, circles, local gatekeepers, compliance thresholds — bulk hardware and app-store listing as examples: play small and you’re ignored; scale up and someone makes “the top” notice you. Long-time internet folks see offline junk services still mint money and feel worldview whiplash — **product thinking doesn’t map onto relationship monetization**.
+Licenses, ties between officials and business, circles, local gatekeepers, and compliance thresholds all show up. Bulk hardware and app-store listing are the examples. Play small and you are ignored. Scale up and someone makes “the top” notice you. People who have spent years on the internet see offline services that look bad and still make money, and their sense of how business works takes a hit. **Product thinking does not map onto making money from relationships.**
 
-### 2. Capital = starve you out
+### 2. Capital means starving the other side out
 
-“The moat is money.” Raise, buy users, underprice rivals, wait for death. Food delivery, ride-hailing, mega sales get named on loop. Sharper take: these narratives are **executive job insurance** — Tencent blocked so many companies and Douyin still rose.
+“The moat is money.” Raise capital, buy users, underprice rivals, and wait for them to die. Food delivery, ride-hailing, and mega sales get named again and again. A sharper take: these stories are **insurance for an executive’s job**. Tencent blocked so many companies, and Douyin still rose.
 
-### 3. Trust / mindshare / ecosystem
+### 3. Trust, mindshare, and ecosystem
 
-Coca-Cola; boredom opens Douyin; first reflex for contact is WeChat. Consumer side summarized as **mindshare occupation**. Ecosystems are hard to clone short-term — a time gap, not an eternal wall.
+Coca-Cola is one example. Boredom opens Douyin. The first reflex for adding a contact is WeChat. The consumer side gets summarized as **occupying mindshare**. An ecosystem is hard to copy in the short term. That is a gap in time, not a wall that lasts forever.
 
-### 4. Data + service + “someone to take the fall”
+### 4. Data, service, and someone to take the fall
 
-Software isn’t valuable; what you guard is service, vertical exclusive data, and accountability when things break. Business know-how, product × ops, supply chain also show up. A Palantir-flavored paraphrase: let customers run open models on **their** data servers — data stays on the client side.
+Software is not what is valuable. What you guard is the service, data that only you have in a vertical, and a person who is accountable when something breaks. Business know-how, product plus operations, and the supply chain also come up. A line in the Palantir vein gets paraphrased like this: let customers run open models on their own data servers. **The data stays on the customer’s side.**
 
-### Chart: rough cut of 62
+### Chart: a rough cut of 62
 
 ```mermaid
 pie showData
@@ -51,39 +51,39 @@ pie showData
   "Other" : 7
 ```
 
-| Camp | What the floor said | Indie takeaway |
+| Camp | Core claim | One line of evidence |
 |---|---|---|
-| Relationships / channels / licenses | Always was relationships; tech was half a moat at best | Clones don’t steal distribution or local turf |
-| Capital / attrition | Moat = money; price war until rivals die | Don’t confuse fundraising theater with product moat |
-| No moat / theater | Obsessing over walls makes worse companies; offense is defense | Don’t buy “absolute castle” |
-| Trust / mindshare / ecosystem | Coke, Douyin, WeChat-as-default | Time gap, not forever |
-| Data / service / liability | Vertical exclusive data + someone to call when it breaks | Data must land as trust and responsibility |
+| Relationships, channels, licenses | The moat was never the model | “Tech used to be half a moat. Now it is gone.” |
+| Capital and attrition | Money buys a time gap | Raise, buy users, underprice until rivals die |
+| No moat, or theater | An “absolute moat” is a talking point | Tencent blocked so many, and Douyin still rose |
+| Trust, mindshare, ecosystem | Consumer business is occupying mindshare | Boredom opens Douyin; adding a friend defaults to WeChat |
+| Data, service, liability | Software is cheap; responsibility is not | Exclusive vertical data, plus someone to call when it breaks |
 
-## Cold water on “low-shock” industries
+## Cold water on the “low-shock” industries
 
 ![Education won’t hold; castles fall](../../assets/inline-future-company-moat-v2ex-02-en.jpg)
 
-- “Education won’t hold.”  
-- “No absolute moat — why only you?”  
-- “Moat my ass… the more you obsess over guarding, the worse the company.”  
-- Closing blade: if the moat pretends to be a castle, walls fall — **offense is the best defense**.
+- “Education will not hold.”
+- “There is no absolute moat. Why would only you know how?”
+- “Moat, my ass. The more you obsess over guarding one, the worse the company.”
+- The closing line is sharp. If the moat pretends to be a castle, the walls fall. **Offense is the best defense.**
 
-Someone offers three realistic paths: stay in the front row (hard); businesses AI barely touches but can still use AI for leverage (hard to get rich); price war (what most firms will choose).
+Someone offers three realistic paths. Stay in the front row, which is hard. Run a business that AI barely touches, and still use AI to work faster, which is hard to get rich from. Fight on price, which is what most companies will choose.
 
-## My take
+## How I read it
 
 ![A ticket is not a wall](../../assets/inline-future-company-moat-v2ex-03-en.jpg)
 
-Merge Dario, Yao, and the thread:
+Read Dario, Yao, and the thread together:
 
 ![A dry moat; the bridges and roads are what pay](../../assets/inline-future-company-moat-v2ex-04-en.jpg)
 
-| Misread | Steadier read |
+| Do not read it this way | A steadier reading |
 |---|---|
-| “Untrained data / app layer” = enough | Floor says incomplete: exclusivity, distribution, liability |
-| Tech is still half a moat | More like a **ticket**; what’s devalued is copyable implementation |
-| Stronger vibe = automatic moat | Channel, mindshare, “who do I call” don’t clone |
-| Absolute-moat theater | Ecosystem is a time gap; capital is attrition; steadier = continuous offense |
+| “Untrained data” or “the app layer” is enough | The thread says that is incomplete. It has to land as exclusivity, distribution, and liability |
+| Tech is still half a moat | It is more like a **ticket**. What got cheaper is the implementation you can copy, not the whole business |
+| A strong feel automatically creates a moat | Channels, mindshare, and “who do I call” do not clone |
+| The story of an absolute moat | An ecosystem is a time gap. Capital is a war of attrition. Continuous offense is steadier |
 
 ## Related posts
 
