@@ -1,6 +1,6 @@
 ---
 title: "Code Is Fast, Delivery Isn't: Muse and One Context"
-description: "Coding speed gains get eaten by specs, context gaps and handoffs. Muse puts Agent OS and Harness on one context line — product, eng and QA need one flow."
+description: "Time saved on coding gets eaten by specs, missing context, and handoffs. Muse puts requirements, design, and engineering on one shared context."
 pubDate: '2026-09-05'
 heroImage: '../../assets/cover-muse-fast-code-slow-delivery-en.jpg'
 tags: ['Agent', '工程', '效率']
@@ -8,101 +8,103 @@ lang: en
 translationKey: 'muse-fast-code-slow-delivery'
 ---
 
-> Source: [Why fast AI coding doesn’t speed up delivery — Xiaohongshu Muse](https://www.infoq.cn/article/l88X1azz8wfwphDyECoP)  
-> Speaker: Zheng Xinqi (AI Coding architect, Xiaohongshu) · InfoQ / AICon
+> Source: [Why fast AI coding doesn't speed up delivery — Xiaohongshu Muse](https://www.infoq.cn/article/l88X1azz8wfwphDyECoP)
+> Speaker: Zheng Xinqi, architect of AI coding at Xiaohongshu. Notes from InfoQ and AICon.
 
 ## Core takeaway
 
-AI can write code fast. End-to-end delivery often does not. Time saved in coding is spent again on design/engineering norms, enterprise assets, cross-repo context, security checks, and cross-role coordination.
+AI can write code fast. Delivery from end to end often does not get faster. Time saved in coding is spent again on design norms, engineering norms, the assets of the company, context that crosses repositories, security checks, and coordination across roles.
 
-Xiaohongshu’s Muse is not “another code agent.” It tries to put requirements co-creation, design, and engineering on **one context spine**: Agent Team orchestration, an Agent OS runtime, and Harness controls so human–AI collaboration can ship, recover, and audit—not just demo well.
+Muse, at Xiaohongshu, is not another code agent. It tries to put the co-creation of requirements, the design, and the engineering on **one spine of context**. An agent team orchestrates. An agent operating system is the runtime. A harness supplies the controls. Collaboration between people and AI has to ship, recover, and leave an audit trail. A good demo is not enough.
 
-My own end-state bet:
+My own bet about the end state:
 
-> **The future should collapse communication cost among product, engineering, and testing by putting them in one shared context. From an information-flow view, that beats role-silo handoffs.**
+> **The future should collapse the cost of communication among product, engineering, and testing, by putting them in one shared context. From the view of information flow, that beats handoffs between role silos.**
 
 ![Shared-context workspace metaphor](../../assets/inline-muse-fast-code-slow-delivery-01.jpg)
 
-## Why “fast code” ≠ “fast ship”
+## Why fast code is not a fast ship
 
-Enterprise AI coding fails in three recurring ways:
+Enterprise coding with AI fails in three ways that keep recurring.
 
-1. **No enterprise assets** — outputs miss design/engineering norms  
-2. **Fragmented context** — memory, domain knowledge, and task state live on different platforms  
-3. **Broken capability chains** — many skills/tools that conflict instead of compose
+1. **The enterprise assets are missing.** The output misses the norms of design and of engineering.
+2. **The context is fragmented.** Memory, knowledge of the domain, and the state of the task live on different platforms.
+3. **The chain of capabilities is broken.** There are many skills and tools. They conflict, instead of composing.
 
-Assistant-style agents also raise expectations: users want a few messages, not elaborate prompts. Local tools get faster; the path from idea to prod still dies in review, QA, fixes, and re-alignment.
+Agents built as assistants also raise expectations. People want a few messages, not an elaborate prompt. The local tools get faster. The path from an idea to production still dies in review, in testing, in fixes, and in aligning again.
 
-## Muse: “above” and “below” the engineering line
+## Muse: above the engineering line, and below it
 
-Old path: text PRD → meetings → design bake-offs → repo. The AI-era need is multi-option prototypes you can run, high-fidelity work that matches company style, and **downstream that can continue without re-briefing**.
+The old path is a text requirements document, then meetings, then a design bake-off, then the repository. What the AI era needs is several prototypes you can run, high-fidelity work that matches the company's style, and a **downstream that can continue without a new briefing**.
+
+Muse splits the work in two.
 
 | Stage | Job |
 | --- | --- |
-| **Above engineering** | Before the real repo: BI/data, option comparison, demos, PRDs |
-| **Below engineering** | Real repos: Dev Agents, compliant code, preview, delivery |
+| **Above engineering** | Before the real repository: data and analysis, comparing options, demos, and requirements documents |
+| **Below engineering** | The real repository: development agents, code that follows the norms, a preview, and delivery |
 
-Ideal loop: drop an idea in IM → co-creation panel emits a norms-compliant prototype → another agent **continues the same context** into engineering. Chat, Artifacts, and Editor share one Context—not three siloed features.
+The ideal loop is this. Drop an idea into chat. A co-creation panel emits a prototype that follows the norms. Another agent **continues the same context** into engineering. Chat, the artifacts, and the editor share one context. They are not three features in separate silos.
 
-Hard slogan: **One Context / One Workspace**. Microservices can stay split; task-relevant context must still land in one place.
+The slogan is hard. **One context. One workspace.** Services can stay split into small pieces. The context that belongs to the task still has to land in one place.
 
 ![One spine from idea to repo](../../assets/inline-muse-fast-code-slow-delivery-02.jpg)
 
-## Workflow → Pipeline → Agent Team
+## From a workflow, to a pipeline, to an agent team
 
-Control surfaces evolve in three coexisting modes:
+The control surface has three modes, and they can exist together.
 
-- **Workflow** — deterministic nodes for high-hallucination / must-recover paths  
-- **Pipeline** — route by input; “room” context so theme A only loads related skills/tools/prompts  
-- **Agent Team** — higher-level story planning and nested scheduling; more general, but risk of duplicated work and conflicting merges
+- **A workflow.** Deterministic nodes, for paths where hallucination is high and recovery is mandatory.
+- **A pipeline.** Route by the input. Context works like a room. Enter theme A, and only the related skills, tools, and prompts are loaded.
+- **An agent team.** Planning at the level of a story, and scheduling that nests. It generalizes more. It also risks duplicated work, and conclusions that conflict and then get merged by force.
 
-Measure more than success rate: **duplication, conflict, and merge-failure rates**. Multi-agent pays off only when subtasks are independent, parallelizable, and context-separable; otherwise a clear Pipeline wins.
+Measure more than the success rate. Measure **how often work is duplicated, how often it conflicts, and how often the merge fails.** Multiple agents pay off only when the subtasks are independent, can run in parallel, and can keep their context separate. When they fight to write the same thing that keeps changing, a clear pipeline is usually more stable.
 
-On Intelligence vs Steering, Muse’s rule is blunt: **Agent OS first; context engineering and harness as incremental patches**. Models set the ceiling; the control plane decides whether you can enter production.
+The industry argument is more intelligence, or more steering. Muse's rule is blunt. **The agent operating system comes first. Context engineering and the harness are incremental patches.** The model sets the ceiling. The control plane decides whether you can enter production.
 
-## Harness: verify, don’t pray
+## The harness: verify. Do not pray
 
-Stuffing rules into the system prompt rarely beats “the user’s latest instruction.” You need programmatic guardrails:
+Putting rules into the system prompt rarely beats the user's latest instruction. You need guardrails in the program.
 
-- Lifecycle hooks: prepare the “room,” decide HITL, verify each turn (framework + business)  
-- Checks in different places: block before the model, validate before exit, local tool I/O checks, pause before side effects  
-- Writes: idempotency keys + side-effect logs (who approved, params, resource versions, outcomes, rollback)  
-- **Don’t treat chat transcripts as runtime state**; persist goals, constraints, plan versions, steps, evidence, approvals, and budgets
+- Hooks on the lifecycle. Prepare the room. Decide whether a human stays in the loop. Verify each turn, at the level of the framework and at the level of the business.
+- Put the checks in different places. Block before the model. Validate before anything leaves the system. Check tool inputs and outputs locally. Pause before a side effect.
+- Writes need an idempotency key, and a log of side effects. Who approved it. The parameters. The version of the resource. The outcome. Whether it can be rolled back.
+- **Do not treat the chat transcript as the runtime state.** Persist the goals, the constraints, the versions of the plan, the steps, the evidence, the approvals, and the budget.
 
-Knowledge moves beyond “upload docs + RAG” toward business ontologies, expert-style research, evidence with source/time/permissions, and **ablation tests** for which context actually helps. Worth tattooing:
+Knowledge moves past "upload the documents and retrieve them." It moves toward a model of the business, research in the style of an expert, evidence with a source, a time, and a permission, and **tests that remove a piece of context** to see which context actually helps. One line is worth keeping.
 
 > Can you give the right knowledge to the right agent at the right time?
 
-## Humans: judgment, oversight, taste
+## People: judgment, oversight, and taste
 
-Under “vibe working,” designers judge which option is right instead of grinding ten comps; domain experts may get pulled into IM review to inject taste. Infra builds Agent Docs, human-in-the-loop, and reusable company taste data—not infinite plugins.
+In this way of working, designers judge which option is right, instead of grinding out ten versions. Domain experts may get pulled into a review in chat, to inject taste. Infrastructure builds documents for agents, a place for humans in the loop, and reusable data about the company's taste. It does not build an infinite pile of plugins.
 
-That rhymes with EPD shifts where implementation is cheap and **alignment + judgment** become the scarce bandwidth. See [[coding-agents-reshape-epd|How coding agents reshape engineering, product, and design]].
+That lines up with the shift in which implementation is cheap, and **alignment plus judgment** become the scarce bandwidth. See [[coding-agents-reshape-epd|How coding agents reshape engineering, product, and design]].
 
-## My take: information flow over role columns
+## My take: information flow, over columns of roles
 
-People argue “hire more QA” or “PMs must code.” Cleaner cut is information flow:
+People argue about hiring more testing, or about whether product managers must code. The cleaner cut is the flow of information.
 
-1. **Slow delivery is often translation tax** — the same intent rewritten (and degraded) across PRD, design, tickets, and test cases.  
-2. **One Context is not anti-specialization** — it kills “each silo gets its own lossy summary.” Product, eng, and QA can stay different people/agents on one task state.  
-3. **QA shouldn’t be a broken ticket stream** — validators, side-effect logs, and approval resume belong in the same runtime.  
-4. **For small teams** — fewer “assistant plugins”; more shared task state, knowledge flywheels, and recoverable harness. Same direction as [[accidental-blackboard-agents|an accidental blackboard]].
+1. **Slow delivery is often a tax on translation.** The same intent is rewritten, and degraded, across the requirements, the design, the tickets, and the test cases.
+2. **One context is not a ban on specialization.** It kills the habit of giving each silo its own lossy summary. Product, engineering, and testing can stay different people, or different agents, on one state of the task.
+3. **Testing should not be a broken stream of tickets.** Validators, logs of side effects, and resuming after an approval belong in the same runtime.
+4. **For a small team.** Fewer assistant plugins. More shared state of the task, a flywheel of knowledge, and a harness that can recover. The same direction as [[accidental-blackboard-agents|an accidental blackboard]].
 
-From an info-flow lens: bandwidth dies at handoff surfaces, not at typing speed. Collapsing product, engineering, and testing into one context turns translation tax into an observable state machine.
+From the lens of information flow, bandwidth dies at the surface where work is handed off. It does not die at typing speed. Collapsing product, engineering, and testing into one context turns the tax on translation into a state machine you can observe.
 
-## Decision checklist
+## A checklist for the decision
 
-1. Where does saved coding time go—norm checks or cross-role alignment? Fix that first.  
-2. Do Chat / artifacts / editors already share one Context? Connect that before adding agents.  
-3. Are multi-agent subtasks truly separable? If not, prefer Pipeline.  
-4. Do you evaluate results, trajectories, and components—or only success rate?  
-5. Do you cost by **fully loaded successful tasks** (retries, model upgrades, human rework)?
+1. Where does the time saved on coding go? Into checks against the norms, or into alignment across roles? Fix that first.
+2. Do chat, the artifacts, and the editors already share one context? Connect that before you add agents.
+3. Are the subtasks of multiple agents truly separable? If they are not, prefer a pipeline.
+4. Do you evaluate the result, the trajectory, and the components? Or only the success rate?
+5. Do you cost a task by the **full cost of a successful run**? Retries, a more expensive model, and human rework.
 
-Faster coding is the entry ticket. **Unbroken context, recoverable state, and near-zero cross-role translation** are what make delivery faster.
+Faster coding is the ticket in. **Context that does not break, state that can be recovered, and almost no translation across roles** are what make delivery faster.
 
 ## Related posts
 
 - [[forceful-systems-fly-off-multi-agent-illusion|Why "virtual company" multi-agent setups usually fail]]
 - [[worse-together-multi-agent|Worse Together: multi-agent teams vs a single coordinator]]
-- [[ai-organization-redesign|AI made people faster. Why didn’t the company get stronger?]]
+- [[ai-organization-redesign|AI made people faster. Why didn't the company get stronger?]]
 - [[ai-code-review-ratio|How much AI-written code should you review?]]
