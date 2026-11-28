@@ -1,6 +1,6 @@
 ---
 title: "An Accidental Blackboard: Agents Coordinating via the Repo"
-description: 'A Thoughtworks hyper-agentic experiment turned plan files plus frequent rebases into a classic blackboard—and argues coordination should leave source control.'
+description: 'In a Thoughtworks hyper-agentic experiment, repo plan files and frequent rebases became an accidental blackboard—showing why coordination should leave Git.'
 pubDate: '2026-09-05'
 heroImage: '../../assets/cover-accidental-blackboard-agents-en.jpg'
 tags: ['Agent', '工程', '工具']
@@ -13,65 +13,65 @@ translationKey: 'accidental-blackboard-agents'
 
 ## The takeaway
 
-Ten engineers in Barcelona ran a “hyper-agentic” exercise and built an airline **IROps** system in four days. The lasting insight is not the delivery speed. It is this:
+Ten engineers in Barcelona ran a "hyper-agentic" exercise and built an airline **IROps** (disruption recovery) system in four days. What sticks is not the delivery speed. It is an accidental discovery:
 
-**Plan files in the repo, plus continuous commit/rebase, accidentally turned the monorepo into a classic blackboard—agents reading progress, yielding interfaces, and handing off integration.**
+**Storing plan files inside the repository, paired with continuous commits and rebases, quietly turned the monorepo into a classic blackboard—agents started reading each other's progress, yielding interfaces, and handing off integration.**
 
 ![Shared blackboard and agents](../../assets/inline-accidental-blackboard-agents-01.jpg)
 
 ## Why IROps is hard
 
-IROps is how airlines recover from disruption: technical faults, sick crew, cancellations, aircraft swaps, passenger re-accommodation—across hundreds of aircraft, huge passenger volumes, and multi-station crew. Hard to build, understand, and operate.
+The domain itself was intentionally demanding. IROps is how airlines recover when schedules break down: mechanical faults, sick crew members, cancellations, aircraft swaps, and passenger re-accommodation, all playing out across hundreds of planes, huge passenger volumes, and multi-station crews. Systems like this are notoriously hard to build, understand, and operate.
 
-They used a spec plus a simulated airline, a **monorepo**, and everyone started at once. After a couple of days, coordination began to emerge.
+The exercise gave the team a written specification, a simulated airline, and a shared **monorepo** (a single repository for everyone), with all participants starting at once. After a couple of days, coordination began to emerge on its own.
 
 ## From fixing CI to seeing each other
 
-Many agents in one repo crushed the build pipeline. The team introduced a discipline: agents **commit continually and rebase from main**, catching failures early locally.
+That coordination started as a fix for broken builds. Running many agents inside one repository quickly overwhelmed CI (continuous integration). The team introduced a simple discipline: agents had to **commit continuously and rebase from main**, catching build failures locally as early as possible.
 
-They also directed agents to plan against numbered sections of the same spec, **store plans in the repo**, and update them as work progressed. Side effect: every agent shared the same sectioned spec, and plan updates rode along with the commit stream.
+At the same time, the team instructed agents to plan against numbered sections of the shared specification, **store those plans in the repo**, and update them as work moved forward. The side effect was subtle: every agent worked from the same numbered sections, and every plan update rode straight into the shared commit history.
 
 Textbook coordination followed:
 
-- Agents on the **evaluator** and the **search** algorithm could see each other’s integration points in the plans
-- One marked a line in progress; the other stayed off that line
-- When the first finished, the second saw completion *and* notes on how it was implemented—then wired in the real verifier
+- Agents building the **evaluator** and agents building the **search** algorithm could spot each other's integration points directly in the plan files.
+- When one agent marked a line as in progress, the other stayed off that line instead of colliding on the same work.
+- Once the first agent finished, the second saw both the completion status *and* implementation notes explaining how it worked, then wired in the real verifier.
 
-They started **exploiting** it: point a verifier agent at plans and source, wait for a cost model to land, then integrate—and it did. Not designed architecture. An accident of stacked decisions.
+Once the team noticed this behavior, they started **leaning into it**. They pointed a verifier agent at the plan files and source code, told it to wait until a cost model landed, and asked it to integrate—and it worked. None of this came from upfront architecture; it was the accidental result of stacked engineering choices.
 
 ![The repo as a coordination layer](../../assets/inline-accidental-blackboard-agents-02.jpg)
 
 ## Name the pattern: blackboard
 
-The author maps this to the old **blackboard / tuple space** pattern:
+Looking back, the author matched what happened to a well-known older pattern: the **blackboard**, closely related to **tuple spaces**.
 
-- Shared memory that autonomous agents read and write independently
-- Lineage through Hearsay-II (~1980) and Gelernter’s tuple spaces (~1986)
-- Minimally structured tuples plus optional fields—no rigid schema
-- Fit for: decompose → drop labeled solutions into shared space → other searchers pick them up
+- Autonomous agents read from and write to a shared memory space independently.
+- The lineage runs back to Hearsay-II (around 1980) and Gelernter's tuple spaces (around 1986).
+- Entries use minimally structured tuples with optional fields rather than a rigid schema.
+- The pattern shines when a problem is broken into subproblems, agents drop labeled partial solutions into the shared space, and other agents pick them up from there.
 
-The repo *accidentally* became a blackboard. Incomplete structure, unintentional, missing key blackboard pieces. The author is not sure the same prompt cascade can be reproduced reliably. They found the key prompt that started it—still emergent, not directed.
+In Barcelona, the repository *accidentally* served as that blackboard. Its structure was incomplete and unintentional, missing several key pieces of a proper blackboard system. The author is not sure the exact same prompt cascade could be reproduced reliably. Even though they identified the key prompt that kicked it off, the behavior remained emergent rather than directed.
 
-## The hard call: don’t bind coordination to Git
+## The hard call: don't bind coordination to Git
 
-Frequent pushes gave agents a continuous progress feed—and overloaded CI. Switching to push only larger coherent chunks cut that feed.
+If Git already acted like a blackboard, why not keep using it? Frequent pushes gave agents a live progress feed, but they also overloaded CI. When the team switched to pushing larger, coherent chunks instead, CI recovered, yet that continuous progress stream vanished.
 
-The author’s direction:
+That tradeoff led the author to three clear conclusions:
 
-1. Build a blackboard **on purpose**, not by accident
-2. Prefer a communication channel **independent of source control**
-3. Turn a good accident into a good intentional project
+1. Build a blackboard **on purpose**, instead of relying on an accident.
+2. Keep the agent communication channel **independent of source control**.
+3. Turn a productive accident into an intentional engineering project.
 
-He started **Talwrn** (Welsh for a threshing pit—where arguments get worked out): a simple tool that drops into a project and gives agents a coordination channel. First goal: support Talwrn’s own development, posting as it evolves.
+From there, he started **Talwrn**—Welsh for a threshing pit, a place where disputes get worked out in the open. The goal is a lightweight tool you can drop into any project to give agents a dedicated coordination channel. Its first milestone is supporting Talwrn's own development, with public updates as it evolves.
 
 ## Practical takeaways
 
-- In multi-agent monorepos, make **plans / interfaces / progress** shared, machine-readable artifacts
-- Write integration points into plans—better for agent handoffs than after-the-fact negotiation
-- Commit frequency is a double-edged sword: visibility vs CI; eventually peel coordination out of git
-- This is not “virtual company” multi-agent roleplay—it is **shared working memory**
+- When multiple agents share a monorepo, make **plans, interfaces, and progress** shared, machine-readable artifacts.
+- Writing integration points into plans upfront works far better for agent handoffs than sorting out conflicts after the fact.
+- Commit frequency cuts both ways between visibility and CI load; over the long run, peel coordination out of Git.
+- This is a different path from "virtual company" multi-agent setups: what matters here is **shared working memory**, not chat-based roleplay across job titles.
 
-They stumbled onto an old path. The next step is engineering it into a reusable piece—not gambling on emergence again.
+The team stumbled onto an old idea by accident. The next step is turning it into a reusable engineering component rather than gambling on emergence a second time.
 
 ## Related posts
 

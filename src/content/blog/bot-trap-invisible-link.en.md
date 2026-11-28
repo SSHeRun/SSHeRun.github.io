@@ -1,6 +1,6 @@
 ---
 title: 'Invisible links that catch bots: Eden’s blunt banhammer, adapted for a static blog'
-description: 'Terence Eden cut bandwidth ~80% with robots.txt Disallow + a hidden link + instant IP bans. GitHub Pages can’t ban at origin, so I shipped /ref/check/ as a sensor, log hits in PostHog, and surface them in the daily Feishu blog report.'
+description: 'Terence Eden cut crawler traffic over 80% with a hidden-link IP ban; on GitHub Pages, I adapted it into a /ref/check/ sensor tracked in PostHog.'
 pubDate: '2026-11-13'
 updatedDate: '2026-11-16'
 heroImage: '../../assets/cover-bot-trap-invisible-link-en.jpg'
@@ -11,28 +11,33 @@ translationKey: 'bot-trap-invisible-link'
 
 > Source: [Blunt Banhammer Blocks Basic Bots Ballistically](https://shkspr.mobi/blog/2026/11/blunt-banhammer-blocks-basic-bots-ballistically/) (Terence Eden, Nov 2026)
 
-Hobby site OpenBenches.org shoved 2.5TB in a month — not fame, AI crawlers chewing images. Eden built **B⁶**: no UA heuristics, no geo, no warning. Touch the trap, get banned.
+Hobby site OpenBenches.org burned through 2.5TB of bandwidth in a single month—not because it went viral, but because AI crawlers were chewing through its images. Terence Eden responded with a blunt tool he calls **B⁶**: no UA (User-Agent) heuristics, no geo filters, and no warnings. Touch the trap, and you get banned.
 
 ## The original five steps
 
 ![robots Disallow + hidden link + IP ban](../../assets/inline-bot-trap-invisible-link-01-en.jpg)
 
-1. Directory `/honeypot/` with PHP that rewrites `.htaccess`  
-2. `robots.txt`: `Disallow: /honeypot/`  
-3. **Every page** gets a link humans can’t see or tab to (ZWJ text + `display:none`)  
-4. Any request to the honeypot appends that IP to the ban block  
-5. Banned IPs get 402 forever after
+His blocking loop runs in five steps:
 
-Polite bots read robots and stay out; humans almost never click; greedy link-followers walk in. One week: 400+ IPs banned, daily transfer ~216GB → ~25GB — **over 80% cut**.
+1. Create a `/honeypot/` directory containing PHP that rewrites `.htaccess`.
+2. Add `Disallow: /honeypot/` to `robots.txt` so polite crawlers stay away.
+3. Place a link on **every page** that humans can neither see nor tab into, using zero-width joiner (ZWJ) text combined with `display:none`.
+4. Whenever a request hits the honeypot, append that IP address to the ban block in `.htaccess`.
+5. Serve HTTP 402 to any banned IP from then on.
 
-Caveats he lists: useful bots that ignore robots get collateral damage; rotating IPs re-ban; huge `.htaccess` lists may add parse cost; smarter bots may skip `display:none` or paths named honeypot. Blunt. Effective.
+Polite bots read `robots.txt` and steer clear, humans almost never stumble onto the link, and greedy link-following crawlers walk straight in. Within one week, Eden banned 400+ IPs and dropped daily transfer from around 216GB down to roughly 25GB—**a cut of over 80%**.
 
-## Why I can’t copy the ban layer
+He is upfront about the tradeoffs too: useful crawlers that ignore `robots.txt` become collateral damage; bots rotating IPs trigger repeated writes; an oversized `.htaccess` ban list can add parse overhead; and smarter bots may ignore `display:none` links or paths literally named honeypot. It is blunt, and it works.
 
-This blog is on **GitHub Pages**: static files, no PHP, no origin `.htaccess` bans.  
-So the goal shifts: **measure how many agents chase a hidden internal link**, then decide whether to put a real hammer on a CDN/Worker later.
+## Why I can't copy the ban layer
+
+This blog runs on **GitHub Pages**: pure static files, with no PHP runtime and no origin `.htaccess` file to ban IPs.
+
+So the goal shifts to something more realistic first: **measure how many crawlers blindly follow a hidden internal link**, and only then decide whether it is worth putting real blocking on a CDN (content delivery network) or edge Worker.
 
 ## What shipped here
+
+Adapting Eden's banhammer into a static-site sensor looks like this side by side:
 
 ![Sitewide footer trap → /ref/check/](../../assets/inline-bot-trap-invisible-link-02-en.jpg)
 
@@ -43,14 +48,16 @@ So the goal shifts: **measure how many agents chase a hidden internal link**, th
 | Touch → die | PostHog: `bot_trap_hit` + `$pageview` on that path (JS + 1×1 pixel) |
 | No ops report | Feishu blog daily gains a “Bot trap” section |
 
-Mechanics:
+The setup comes down to four pieces:
 
-- `robots.txt` Disallow `/ref/check/`  
-- Every `Footer` hides `<a aria-hidden href="/ref/check/">‍</a>`  
-- Landing page is `noindex`, with a note that humans aren’t banned  
-- Daily job queries 7-day trap hits; all-zero still shows “armed”
+- `robots.txt` disallows `/ref/check/`.
+- Every `Footer` includes a hidden link: `<a aria-hidden href="/ref/check/">‍</a>` (zero-width text with `display:none`).
+- The landing page sets `noindex` and prints a friendly note reassuring any stray human visitor that they are not banned.
+- The daily report script queries 7-day trap hits and distinct actors; even when counts are all zero, the card still reports the trap as "armed."
 
 ### Chart: who steps in
+
+Put those pieces together and incoming traffic splits like this:
 
 ```mermaid
 flowchart LR
@@ -64,15 +71,19 @@ flowchart LR
 
 ## How to read the number
 
+Before interpreting any count, it helps to be clear about what the sensor can and cannot see.
+
 ![Trap line in the daily card](../../assets/inline-bot-trap-invisible-link-03-en.jpg)
 
-- **Caught:** crawlers that parse HTML, follow `<a href>`, and load enough of the page to hit the pixel or analytics.  
-- **Missed:** extractors that grab main text, ignore hidden links, skip images/JS — they may still burn bandwidth without appearing in the trap count.  
-- **Humans:** vanishingly unlikely; if they land, they see a note, not a 402.
+- **Caught:** crawlers that parse HTML, follow `<a href>` links, and load enough of the destination page to fire the tracking pixel or analytics script.
+- **Missed:** extractors that grab main body text, skip hidden links, or ignore images and JavaScript altogether—they may still burn bandwidth without ever appearing in the trap count.
+- **Humans:** vanishingly unlikely to click it, and anyone who lands there simply reads a harmless note rather than hitting a 402.
 
-So “N trap hits” in the daily is a **lower bound**: how many badly behaved agents openly enter a Disallow zone. Not total bots, not “robot share of readers.”
+That makes "N trap hits" in the daily report a **lower bound**: it shows how many ill-behaved crawlers openly cross a Disallow boundary, not total bot traffic and certainly not the bot share of your readers.
 
 ## Reading a week of data
+
+After a full week of numbers, you can interpret the pattern using this table:
 
 | What you see | Likely explanation | Next step |
 |---|---|---|
@@ -81,9 +92,11 @@ So “N trap hits” in the daily is a **lower bound**: how many badly behaved a
 | A sudden spike one day | A burst of crawling | Compare with traffic for the same period to see if it is one source |
 | Hits look like normal browsers | Possibly prefetch extensions or security scanners | Don't assume malice yet; watch whether it persists |
 
-The measurement phase has a single goal: **collect enough evidence before deciding whether blocking is worth it.**
+The measurement phase has a single goal: **collect enough evidence before deciding whether blocking is worth the upkeep.**
 
 ## If you really want to block: three paths for a static site
+
+If the data later justifies real enforcement, a static site has three main options:
 
 | Option | Prerequisite | Cost |
 |---|---|---|
@@ -91,12 +104,13 @@ The measurement phase has a single goal: **collect enough evidence before decidi
 | An edge Worker records trapped IPs in a KV blocklist and rejects them | Same, plus some code | You must handle false-positive appeals and list expiry |
 | Move to a host that runs server code and copy the original approach | Migrate the site | Highest cost, and it abandons the pure-static setup |
 
-This site still uses the default `github.io` domain, so every path starts with "switch to a custom domain". That is why I only measure for now. If the data shows it is worth it, the domain and the edge block come next.
+Here WAF refers to a web application firewall and KV refers to a key-value store. Because this site still sits on the default `github.io` domain, every blocking option starts with switching to a custom domain. That is why I am only measuring for now—if the data proves it is worth the trouble, the custom domain and edge blocking come next.
 
 ## Takeaway
 
-Eden’s trick is incentive-compatible: good crawlers stay clean; bad ones self-select; humans feel nothing.  
-Static hosts can’t copy the ban layer, but they can copy the **sensor** — make the invisible link a probe, then choose how hard to swing. Counts here start showing up on the next blog daily.
+What makes Eden's approach clean is **incentive compatibility**: polite crawlers remain untouched, greedy ones self-select into the trap, and human readers feel nothing.
+
+Static hosts cannot copy the origin ban layer, yet they can copy the **sensor layer**—turn an invisible link into a probe first, then decide how hard to swing. If you also host a static site on GitHub Pages or object storage, try planting a disallowed hidden link for a week before committing to edge bans. Counts from this site will start appearing in the next blog daily report.
 
 ## Related posts
 
