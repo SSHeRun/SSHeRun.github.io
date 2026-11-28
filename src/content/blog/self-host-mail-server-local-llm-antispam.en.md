@@ -1,6 +1,6 @@
 ---
 title: "Self-hosting email in 2026, with local LLM spam filtering"
-description: "The advice not to self-host email is outdated. Home vs VPS, SPF/DKIM/DMARC, docker-mailserver, and Gmail-class antispam with rspamd plus a local Gemma model."
+description: "Self-hosting email in 2026 is workable. You need a static IP and PTR at home, and rspamd plus a local model so the full message never goes to a cloud API."
 pubDate: '2026-08-26'
 heroImage: '../../assets/cover-self-host-mail-server-local-llm-antispam-en.jpg'
 tags: ['教程', '工具', '开源']
@@ -10,76 +10,76 @@ translationKey: 'self-host-mail-server-local-llm-antispam'
 
 Spend a week in self-hosting circles and someone will say it: **self-host anything except email.**
 
-Blocklists, spam folders, delivery nightmares — the stories are real. In 2026, though, the last big blocker is mostly solved: **local LLMs + rspamd** can classify spam on par with big providers, without sending your mail to a cloud API.
+Blocklists, the spam folder, and mail that never arrives: those stories are real. In 2026, the last big blocker is mostly solved. **A local model plus rspamd** can classify spam at the level of a big provider, without sending your mail to a cloud API.
 
-This walkthrough follows [Christian Haschek](https://blog.haschek.at/2026/you-should-selfhost-your-mail.html), an MSP who migrates companies off Gmail and Microsoft — and moved his own Google Workspace to self-hosted mail.
+This walkthrough follows [Christian Haschek](https://blog.haschek.at/2026/you-should-selfhost-your-mail.html), who runs a managed-service practice, moves companies off Gmail and Microsoft, and moved his own Google Workspace to mail he hosts himself.
 
 ![Self-hosted mail and data sovereignty](../../assets/inline-self-host-mail-server-local-llm-antispam-01.jpg)
 
 ## Can you run it at home?
 
-A VPS is the safe default. **Home works if all of this is true:**
+A VPS is the safe default. **Home works when every row below is true:**
 
-| Requirement | Why |
+| Requirement | Why it matters |
 |-------------|-----|
-| **Static IPv4** | Dynamic IPs break MX/PTR; check [blocklists](https://mxtoolbox.com/blacklists.aspx) first |
+| **Static IPv4** | A dynamic IP breaks MX and PTR. Check [blocklists](https://mxtoolbox.com/blacklists.aspx) first |
 | **No CGNAT** | Carrier-grade NAT blocks inbound port 25 |
-| **Editable PTR** | Reverse DNS must resolve to `mail.yourdomain.com` — ISP ticket required |
+| **A PTR you can edit** | Reverse DNS must resolve to `mail.yourdomain.com`. That takes a ticket to the ISP |
 | **Open ports** | `25` `143` `465` `587` `993` |
 
-**Will a short outage lose mail?** Usually no. SMTP senders retry. The author’s rule of thumb: **<40% daily downtime still delivers fine.**
+**Will a short outage lose mail?** Usually no. The sender retries. The author's rule of thumb: **if the link is down less than 40% of the day, mail still arrives.**
 
 ## Which mail stack?
 
 | Option | Best for |
 |--------|----------|
-| **[docker-mailserver](https://docker-mailserver.github.io/)** | **Default pick** — Docker, sane defaults |
-| [Stalwart](https://stalw.art/) | Modern Rust stack |
-| [Mailcow](https://mailcow.github.io/) | All-in-one with web UI |
-| Hand-rolled Postfix+Dovecot | Learning / masochism |
+| **[docker-mailserver](https://docker-mailserver.github.io/)** | **The default pick.** Docker, and sane defaults |
+| [Stalwart](https://stalw.art/) | A modern Rust stack |
+| [Mailcow](https://mailcow.github.io/) | An all-in-one setup with a web UI |
+| Postfix and Dovecot, by hand | Learning, if you accept the maintenance |
 
-He runs legacy ISPConfig; **greenfield today → docker-mailserver.**
+He still runs an older ISPConfig install. **Starting today, he would pick docker-mailserver.**
 
-## DNS: miss one record, miss the inbox
+## DNS: miss one record, and you miss the inbox
 
-### SPF
+### SPF: who is allowed to send as you
 
 ```txt
 v=spf1 mx a ~all
 ```
 
-### DKIM
+### DKIM: a signature on every message
 
-Server generates keys; publish the public TXT:
+The server generates the keys. You publish the public key as a TXT record:
 
 ```txt
 v=DKIM1; t=s; h=sha256; p=MIGf[...]B;
 ```
 
-### DMARC
+### DMARC: a policy against forged mail from your domain
 
-Policy layer on SPF/DKIM — use a [DMARC generator](https://dmarcian.com/dmarc-xml/) if unsure.
+This is the policy layer on top of SPF and DKIM. If you are unsure, use a [DMARC generator](https://dmarcian.com/dmarc-xml/).
 
-### MX + A
+### The MX record and the A record
 
-1. `mail.yourdomain.com` → A record → server IP  
-2. MX priority `10` → `mail.yourdomain.com`
+1. `mail.yourdomain.com` gets an A record pointing at the server IP.
+2. The MX priority is `10`, and the value is `mail.yourdomain.com`.
 
-### PTR
+### PTR, meaning reverse DNS
 
-**Only your ISP or VPS provider can set this.** The IP must reverse to `mail.yourdomain.com` or major providers bounce you.
+**Only your ISP or your VPS provider can set this.** The IP must reverse to `mail.yourdomain.com`, or the big providers will bounce you.
 
 ![DNS records and deliverability](../../assets/inline-self-host-mail-server-local-llm-antispam-02.jpg)
 
-**Before go-live:** send a test message through [mail-tester.com](https://www.mail-tester.com/) — SPF, DKIM, DMARC, blocklists, content score in one place.
+**Before you go live:** send a test message through [mail-tester.com](https://www.mail-tester.com/). You get SPF, DKIM, DMARC, blocklists, and a content score in one place.
 
-## Antispam: local LLM changed the game
+## Antispam: a local model changed the rules
 
-Classic OSS antispam (IP lists, keywords, Spamhaus) was bad enough to drive people back to Gmail. Big tech wins on volume — billions of messages per day.
+Classic open-source antispam, meaning IP lists, keywords, and Spamhaus, was bad enough to send people back to Gmail. The big providers win because they see billions of messages a day.
 
-### Stack: rspamd GPT plugin + local llama.cpp
+### The stack: rspamd's GPT plugin, plus local llama.cpp
 
-[rspamd](https://rspamd.com/) already does DNS, Bayes, blacklists. The **GPT plugin** sends headers + subject + body to an LLM and expects JSON:
+[rspamd](https://rspamd.com/) already does DNS checks, Bayes, and blacklists. The **GPT plugin** sends the headers, the subject, and the body to a model and expects JSON:
 
 ```json
 {
@@ -88,11 +88,11 @@ Classic OSS antispam (IP lists, keywords, Spamhaus) was bad enough to drive peop
 }
 ```
 
-**Privacy rule:** never ship full mail to OpenAI. Run the model locally.
+**The privacy rule:** never send the full message to OpenAI. Run the model locally.
 
-### Model and install
+### The model, and how to install it
 
-**Model:** `unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL` — ~7GB RAM/VRAM, multilingual.
+**Model:** `unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL`. About 7GB of RAM or VRAM, and it handles more than one language.
 
 ```bash
 curl -LsSf https://llama.app/install.sh | sh
@@ -101,9 +101,9 @@ llama serve -hf unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL \
   --reasoning off -fa on -c 16000 --temp 0.7
 ```
 
-Hit `http://localhost:8080` — if the chat UI loads, the API is ready.
+Open `http://localhost:8080` and see whether the chat UI loads. If it does, the API is ready.
 
-### rspamd config
+### An rspamd config
 
 `/etc/rspamd/local.d/gpt.conf`:
 
@@ -133,42 +133,42 @@ context {
 }
 ```
 
-The `context` block stores per-recipient digests in Redis (14-day window) and injects them after **5+ messages** — classification adapts to your inbox, still 100% local.
+The `context` block stores a digest of recent mail per recipient in Redis, over a 14-day window, and injects it after **5 or more messages**. Classification starts to match how your inbox actually looks, and it stays local.
 
 ![Local LLM mail classification pipeline](../../assets/inline-self-host-mail-server-local-llm-antispam-03.jpg)
 
-**No GPU?** Raise `timeout`; CPU inference is slower but works.
+**No GPU?** Raise `timeout`. Inference on the CPU is slower, and it still works.
 
-Use rspamd’s web UI to paste messages and see how they would score — essential for tuning prompts and thresholds.
+rspamd's web UI lets you paste a message and see how it would have been scored. That is how you tune the prompt and the threshold.
 
 ## Clients
 
-Desktop: **[Thunderbird](https://www.thunderbird.net/)** — open source, solid search, Android app. Prefer webmail? Mailcow and similar bundles include a panel.
+On the desktop, **[Thunderbird](https://www.thunderbird.net/)**. It is open source, search is good enough, and there is an Android app. If you want webmail, Mailcow and similar bundles include a panel.
 
-## Ops: control means responsibility
+## Operations: control means you are responsible
 
-Modern stacks auto-apply security updates, but **backups and restore drills** are on you:
+A modern stack applies security updates on its own. **Backups, and a drill where you actually restore, are yours:**
 
-- Lost mail data = lost business and personal history  
-- Run at least one “pretend the disk died” recovery  
-- Remote access, key rotation, rspamd updates — put them on a checklist  
+- Lost mail data means lost business history and personal history.
+- Run at least one recovery where you pretend the disk died.
+- Remote access, key rotation, and rspamd rule updates belong on a regular checklist.
 
 ![Mail server ops and backups](../../assets/inline-self-host-mail-server-local-llm-antispam-04.jpg)
 
-## Quick decision table
+## A quick decision
 
-| Situation | Recommendation |
+| Your situation | What to do |
 |-----------|----------------|
-| Static IP + PTR, privacy-first | Home docker-mailserver + local LLM |
-| Shaky home network | VPS + same stack |
-| Just want `@mydomain.com`, no MTA | Cloudflare Workers path (e.g. Cloud-Mail) |
-| Team + compliance | Mailcow or managed host + strict backups |
+| Static IP, a PTR you can set, and privacy comes first | docker-mailserver at home, plus a local model |
+| The home network is shaky | A VPS, with the same stack |
+| You only want `@mydomain.com`, and you do not want to run a mail transfer agent | The Cloudflare Workers path, for example Cloud-Mail |
+| A team, plus compliance | Mailcow, or a managed host, with strict backups |
 
 ## Bottom line
 
-**It works.** Brief downtime rarely loses mail; DNS/PTR and spam — the hard parts — now have mature answers.
+**It works.** A brief outage rarely loses mail. DNS, PTR, and spam were the hard parts, and they now have mature answers.
 
-If you already run a homelab and a local LLM, wiring rspamd is probably the **highest-leverage next step**: Gmail-class filtering, data never leaves your network.
+If you already run a homelab and a local model, connecting rspamd is probably the **next step with the most leverage**: filtering at the level of Gmail, and the data never leaves your network.
 
 ---
 

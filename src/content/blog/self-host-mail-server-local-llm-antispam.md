@@ -1,85 +1,85 @@
 ---
 title: "自建邮件服务器：docker-mailserver + rspamd + 本地 LLM 反垃圾"
-description: '「邮件不能自建」是过时说法。本文拆解家里/VPS 部署条件、SPF/DKIM/DMARC 配置、docker-mailserver 选型，以及用 rspamd 接本地 Gemma 实现 Gmail 级反垃圾的完整路径。'
+description: '2026 年自建邮件不再只是恐怖故事。家里要静态 IP 和 PTR，反垃圾用 rspamd 接本地模型，全文不必发给云端。'
 pubDate: '2026-08-26'
 heroImage: '../../assets/cover-self-host-mail-server-local-llm-antispam.jpg'
 tags: ['教程', '工具', '开源']
 ---
 
-在自建社区里，有一句老生常谈：**「什么都能自建，就是别碰邮件服务器。」**
+在自建社区里，有一句老话：**什么都能自己搭，就是别碰邮件服务器。**
 
-黑名单、进不了收件箱、反垃圾形同虚设——这些 horror story 不假。但 2026 年情况变了：**本地 LLM + rspamd** 把最后一道坎（垃圾邮件）基本填平了。如果你在意数据主权，这篇值得认真看。
+进了黑名单、邮件进不了收件箱、反垃圾形同虚设，这些吓人的故事不是假的。到了 2026 年，情况变了。**本地的大语言模型，加上 rspamd**，把最后一道坎，也就是垃圾邮件，基本填平了。如果你在意数据留在自己手里，这篇值得认真看。
 
-原文来自 MSP 从业者 [Christian Haschek](https://blog.haschek.at/2026/you-should-selfhost-your-mail.html)，他自己帮企业从 Gmail / Microsoft 迁出，也把自己的 Google Workspace 换成了自托管。
+原文来自一位做托管服务的从业者 [Christian Haschek](https://blog.haschek.at/2026/you-should-selfhost-your-mail.html)。他帮企业从 Gmail 和 Microsoft 迁出来，也把自己的 Google Workspace 换成了自己托管的邮箱。
 
 ![自建邮件与数据主权](../../assets/inline-self-host-mail-server-local-llm-antispam-01.jpg)
 
 ## 先回答：家里能跑吗？
 
-通常建议 VPS，但**家里网络满足下面全部条件时，100% 可以**：
+通常建议用 VPS。但是**家里的网络如果下面几条全都满足，是可以跑的，而且可以认为 100% 能跑**：
 
 | 条件 | 为什么重要 |
 |------|-----------|
-| **静态 IPv4** | 动态 IP 会让 MX/PTR 失效；先查 [黑名单](https://mxtoolbox.com/blacklists.aspx) |
-| **非 CGNAT** | 运营商大内网 NAT 下，外网连不进 25 端口 |
-| **PTR 可改** | 反向 DNS 必须解析到 `mail.yourdomain.com`，只能找 ISP 开 |
+| **静态 IPv4** | 动态 IP 会让 MX 和 PTR 失效。先查 [黑名单](https://mxtoolbox.com/blacklists.aspx) |
+| **不是 CGNAT** | 运营商那层大内网 NAT 之下，外网连不进 25 端口 |
+| **PTR 可以改** | 反向 DNS 必须解析到 `mail.yourdomain.com`，这只能找运营商开 |
 | **端口开放** | `25` `143` `465` `587` `993` |
 
-**断网会丢信吗？** 一般不会。SMTP 发件方会重试；作者的经验是**每天断网 <40% 仍正常**。早期互联网 outages 多，协议就是为这个设计的。
+**断网会丢信吗？** 一般不会。SMTP 的发件方会重试。作者的经验是，**每天断网的时间少于 40%，仍然正常**。早期互联网经常中断，这套协议就是为这种情况设计的。
 
 ## 选什么邮件软件？
 
 | 方案 | 适合谁 |
 |------|--------|
-| **[docker-mailserver](https://docker-mailserver.github.io/)** | **从零开始首选**，Docker 一键、默认合理 |
-| [Stalwart](https://stalw.art/) | 现代 Rust 栈，性能党 |
-| [Mailcow](https://mailcow.github.io/) | 要 Web 管理面板的一体化方案 |
-| 纯手工 Postfix+Dovecot | 极客/学习用，维护成本高 |
+| **[docker-mailserver](https://docker-mailserver.github.io/)** | **从零开始的首选**。Docker 一键部署，默认值合理 |
+| [Stalwart](https://stalw.art/) | 现代的 Rust 技术栈，适合在意性能的人 |
+| [Mailcow](https://mailcow.github.io/) | 想要网页管理面板的一体化方案 |
+| 纯手工的 Postfix 加 Dovecot | 给极客和学习用，维护成本高 |
 
-作者因历史原因用 ISPConfig；**今天新开我会选 docker-mailserver**。
+作者因为历史原因用的是 ISPConfig。**如果今天新开一套，他会选 docker-mailserver。**
 
-## DNS：不配齐 = 进不了收件箱
+## DNS：不配齐，就进不了收件箱
 
-邮件软件通常会引导你，但核心就这几条：
+邮件软件通常会引导你，核心就是这几条。
 
-### SPF（谁有资格代你发信）
+### SPF：谁有资格代你发信
 
 ```txt
 v=spf1 mx a ~all
 ```
 
-### DKIM（每封邮件的加密签名）
+### DKIM：每封邮件的加密签名
 
-服务器生成密钥对，把公钥写进 DNS TXT，形如：
+服务器生成一对密钥，把公钥写进 DNS 的 TXT 记录，形状像这样：
 
 ```txt
 v=DKIM1; t=s; h=sha256; p=MIGf[...]B;
 ```
 
-### DMARC（防域名伪造）
+### DMARC：防止别人伪造你的域名
 
-SPF/DKIM 的「政策层」，不确定就用 [DMARC 生成器](https://dmarcian.com/dmarc-xml/)。
+它是 SPF 和 DKIM 上面的那一层政策。拿不准的话，用这个 [DMARC 生成器](https://dmarcian.com/dmarc-xml/)。
 
-### MX + A 记录
+### MX 记录和 A 记录
 
-1. `mail.yourdomain.com` → A 记录指向服务器 IP
-2. MX 记录：优先级 `10`，值 `mail.yourdomain.com`
+1. `mail.yourdomain.com` 的 A 记录指向服务器 IP。
+2. MX 记录的优先级是 `10`，值是 `mail.yourdomain.com`。
 
-### PTR（反向 DNS）
+### PTR，也就是反向 DNS
 
-**只能 ISP 或 VPS 商设置。** 你的 IP 反向解析必须回到 `mail.yourdomain.com`，否则大厂邮箱直接拒收。
+**只能由运营商或 VPS 商家来设置。** 你的 IP 反向解析必须回到 `mail.yourdomain.com`，否则大厂的邮箱会直接拒收。
 
 ![DNS 记录与邮件可达性](../../assets/inline-self-host-mail-server-local-llm-antispam-02.jpg)
 
-**上线前必做：** 去 [mail-tester.com](https://www.mail-tester.com/) 发一封测试信，看 SPF/DKIM/DMARC/黑名单/内容评分——作者说这条工具救过他很多次。
+**上线之前必做的一件事：** 去 [mail-tester.com](https://www.mail-tester.com/) 发一封测试信，看 SPF、DKIM、DMARC、黑名单和内容评分。作者说，这个工具救过他很多次。
 
-## 反垃圾：本地 LLM 改变了游戏规则
+## 反垃圾：本地模型改变了规则
 
-传统开源反垃圾靠 IP 黑名单、关键词、Spamhaus——**效果差到逼人回流 Gmail**。大厂的优势是「每天处理几亿封邮件」的集体智能。
+传统的开源反垃圾靠 IP 黑名单、关键词和 Spamhaus。**效果差到会把人逼回 Gmail。** 大厂的优势，是每天处理几亿封邮件攒下来的集体判断。
 
-### 方案：rspamd + GPT 插件 + 本地 llama.cpp
+### 方案：rspamd，加上 GPT 插件，再接本地的 llama.cpp
 
-[rspamd](https://rspamd.com/) 本身有黑名单、DNS、贝叶斯；真正质变的是 **GPT 插件**——把邮件 headers + subject + body 丢给 LLM，让它返回 JSON：
+[rspamd](https://rspamd.com/) 本身就有黑名单、DNS 查询和贝叶斯过滤。真正发生质变的是 **GPT 插件**。它把邮件的 headers、subject 和 body 交给模型，让模型返回一段 JSON：
 
 ```json
 {
@@ -88,11 +88,11 @@ SPF/DKIM 的「政策层」，不确定就用 [DMARC 生成器](https://dmarcian
 }
 ```
 
-**隐私前提：** 邮件是高敏数据，**不能**把全文发给 OpenAI API。答案是用**本地模型**。
+**隐私上的前提：** 邮件是高度敏感的数据，**不能**把全文发给 OpenAI 的接口。办法是用**本地模型**。
 
-### 推荐模型与安装
+### 推荐的模型和安装
 
-**模型：** `unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL` — 约 7GB RAM/VRAM，多语言，分类够用。
+**模型：** `unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL`。大约 7GB 的内存或显存，支持多语言，用来做分类够用。
 
 ```bash
 # macOS / Linux
@@ -103,9 +103,9 @@ llama serve -hf unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL \
   --reasoning off -fa on -c 16000 --temp 0.7
 ```
 
-浏览器打开 `http://localhost:8080` 能聊天，说明服务 OK。
+浏览器打开 `http://localhost:8080` 能聊天，就说明服务是好的。
 
-### rspamd 配置示例
+### rspamd 的配置示例
 
 `/etc/rspamd/local.d/gpt.conf`：
 
@@ -135,42 +135,42 @@ context {
 }
 ```
 
-`context` 块会在 Redis 里存收件人近期邮件摘要（14 天 digest），**5 封以上**后开始注入 prompt——分类会越来越「懂你的收件习惯」，且全程本地。
+`context` 这一段会在 Redis 里存每个收件人近期邮件的摘要，窗口是 14 天。**积到 5 封以上**之后，才开始把这些摘要放进提示词。分类会越来越懂你的收信习惯，而且全程都在本地。
 
 ![本地 LLM 邮件分类流水线](../../assets/inline-self-host-mail-server-local-llm-antispam-03.jpg)
 
-**无 GPU？** 把 `timeout` 调大；CPU 推理慢但能跑。
+**没有 GPU 怎么办？** 把 `timeout` 调大。用 CPU 推理会慢，但能跑。
 
-rspamd 自带 Web UI，可以粘贴任意邮件看「如果当时会怎么判」——调 prompt 和阈值时很有用。
+rspamd 自带网页界面。你可以粘贴任意一封邮件，看它当时会怎么判。调提示词和阈值的时候，这个界面很有用。
 
 ## 客户端用什么？
 
-作者桌面用 **[Thunderbird](https://www.thunderbird.net/)**——开源、搜索够用、Android 也有。Webmail 党可以选 Mailcow 等套件自带面板。
+作者在桌面上用 **[Thunderbird](https://www.thunderbird.net/)**。它开源，搜索够用，Android 上也有。喜欢网页邮箱的人，可以选 Mailcow 这类套件自带的面板。
 
 ## 运维：你掌控一切，也负责一切
 
-docker-mailserver 等现代方案支持自动安全更新，但**备份和恢复演练**是你自己的活：
+docker-mailserver 这类现代方案支持自动的安全更新。但是**备份，以及真的去演练恢复**，是你自己的事：
 
-- 邮件数据丢了 = 业务/个人通信全灭
-- 至少做一次「假装硬盘坏了」的恢复测试
-- 远程访问、密钥轮换、rspamd 规则更新——纳入常规 checklist
+- 邮件数据丢了，等于业务通信和个人通信一起没了。
+- 至少做一次「假装硬盘坏了」的恢复测试。
+- 远程访问、密钥轮换、rspamd 规则更新，放进常规的检查清单。
 
 ![邮件服务器运维与备份](../../assets/inline-self-host-mail-server-local-llm-antispam-04.jpg)
 
-## 快速决策表
+## 快速决策
 
 | 你的情况 | 建议 |
 |---------|------|
-| 有静态 IP + PTR，在意隐私 | 家里 docker-mailserver + 本地 LLM |
-| 网络条件一般 | VPS（Hetzner / 等）+ 同样栈 |
-| 只要 `@mydomain.com` 收发，不想养 MTA | 看 Cloudflare Workers 路线（如 Cloud-Mail） |
-| 企业合规、多人协作 | Mailcow / 托管 + 严格备份策略 |
+| 有静态 IP，也能改 PTR，而且在意隐私 | 在家里跑 docker-mailserver，再加本地模型 |
+| 家里的网络条件一般 | 用 VPS（例如 Hetzner），软件栈相同 |
+| 只要 `@mydomain.com` 能收发，不想养一套邮件传输系统 | 看 Cloudflare Workers 那条路线，例如 Cloud-Mail |
+| 要满足企业合规，而且是多人协作 | 用 Mailcow，或者托管服务，再加上严格的备份策略 |
 
 ## 结论
 
-**能建、能用、垃圾邮件可控。** 短时间的 server down 不会丢信；真正卡住人的 DNS/PTR 和反垃圾，现在都有成熟解。
+**能建起来，能用，垃圾邮件也可以控住。** 服务器短时间停机，不会把信弄丢。真正卡住人的是 DNS、PTR 和反垃圾，这些现在都有成熟的解法。
 
-如果你已经在跑 homelab、本地 LLM，把 rspamd 接上可能是**性价比最高的下一步**——Gmail 级的本地收件箱，数据不出家门。
+如果你已经在跑家庭实验室，也已经有本地模型，把 rspamd 接上去，可能是**下一步里性价比最高的一件事**。收件箱的过滤可以接近 Gmail，数据不出家门。
 
 ---
 
