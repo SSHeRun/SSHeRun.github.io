@@ -1,6 +1,6 @@
 ---
 title: 'The real pain of AI series production isn’t beauty — it’s “is that still the same person?”'
-description: 'A long r/aivideomaking write-up treats character and scene continuity as spatial data, not another prompt lottery. Drift across shots is what kills episodic AI film.'
+description: 'A long write-up treats character and scene continuity as spatial data, not another prompt lottery. Drift across shots is what kills an AI series.'
 pubDate: '2026-11-11'
 heroImage: '../../assets/cover-ai-series-consistency-pain-en.jpg'
 tags: ['LLM', '工具']
@@ -10,57 +10,55 @@ translationKey: 'ai-series-consistency-pain'
 
 > Source: [How I'm handling character + scene consistency…](https://www.reddit.com/r/aivideomaking/comments/1xo7upe/how_im_handling_character_scene_consistency/) (r/aivideomaking, ~50 upvotes / 32 comments)
 
-An 8-second AI clip is a beauty contest.  
-An episode — even a short run of connected shots — flips the metric: **is that still the same face? Is the lamp still where it was?**
+An 8-second AI clip is a beauty contest. An episode, even a short run of connected shots, flips the metric. **Is that still the same face? Is the lamp still where it was?**
 
-Someone on r/aivideomaking laid out a feature-length approach: 56 characters, 87 locations, 115 props, world-built in a Metropolis mood. The comments argue tactics. The pain point barely moves — **the hard part of AI series work isn’t generating; it’s matching.**
+Someone on r/aivideomaking laid out an approach at feature length: 56 characters, 87 locations, 115 props, a world built in a Metropolis mood. The comments argue tactics. The pain barely moves. **The hard part of an AI series is not generating. It is matching.**
 
 ## What the pain actually is
 
 ![Identity and set drift across cuts](../../assets/inline-ai-series-consistency-pain-01-en.jpg)
 
-Shorts can ride luck: one still, one extend.  
-Series can’t. The same character has to survive wides, close-ups, turned backs, and emotional inserts. The same room has to survive reverses, day/night, and “on fire.” The moment the model invents — a new painting, a relocated cereal box, a mushy stranger in the wide — the audience exits.
+A short can ride luck: one still, then one extension. A series cannot. The same character has to survive a wide shot, a close-up, a turned back, and an emotional insert. The same room has to survive a reverse angle, day and night, and being on fire. The moment the model invents something, a new painting, a cereal box that moved, a mushy stranger in the wide, the audience leaves.
 
 One comment said it cleanly:
 
-> Treat continuity as structured spatial data (shot → 3D stage → physical lens → verified still → video) rather than gambling with text prompts.
+> Treat continuity as structured spatial data. Go from the shot, to a 3D stage, to a physical lens, to a verified still, to video. Do not gamble with a text prompt.
 
-That’s the split from “good at prompting.” Prompts buy a single aesthetic hit. Series need **reusable identity and geography across cuts.**
+That is the split from being good at prompting. A prompt buys one aesthetic hit. A series needs **identity and geography you can reuse across cuts.**
 
 ## The pipeline skeleton worth stealing
 
 ![Layered path from clay to video](../../assets/inline-ai-series-consistency-pain-02-en.jpg)
 
-It isn’t one magic model. It’s layered assets, fetched per shot:
+It is not one magic model. It is layered assets, fetched per shot.
 
-1. **Story data as the spine:** every shot encodes who’s doing what and what they feel; expression libraries and framing emphasis grow from that.  
-2. **Character refs, not one sheet for everything:** wides lead with full-body (outfit, hair, build); close-ups lead with face. Expressions start from a neutral headshot and describe brows, lids, mouth, jaw, gaze — not just “sad.”  
-3. **Locations as plates, not re-descriptions:** keep an establishing frame; prompts lean on action. Text drifts; frames don’t. Stronger still: index camera solves against plates and crop to what that lens actually sees, so the model can’t invent from the whole room.  
-4. **3D clay / high-fidelity sets as geometry locks:** grey boxes invite redrawn set dressing every time. High-fidelity Blender, Gaussian splats, and hero props nail what must stay put. Several people found intermediate “cinematic” stills invent background detail that then poisons the video pass — sometimes animatic/plates straight to video holds better.  
-5. **Agents as harness, not director:** one agent does, another reviews; humans keep creative calls. The OP says consistency is the scalable side; what they watch for is whether **emotion lands** — consistent and dead still loses.
+1. **Story data is the spine.** Every shot encodes who is doing what, and what they feel. Expression libraries and framing emphasis grow from that.
+2. **Character references, not one sheet for everything.** A wide shot leads with the full body: outfit, hair, build. A close-up leads with the face. An expression starts from a neutral headshot and describes the brows, the lids, the mouth, the jaw, and the gaze. Do not only write "sad."
+3. **Locations as plates, not a re-description of the room.** Keep an establishing frame. Prompts lean on the action. Text drifts. Frames do not. Stronger still: index the camera solve against the plate, and crop to what that lens actually sees, so the model cannot invent from the whole room.
+4. **3D clay, or a high-fidelity set, as a geometry lock.** A grey box invites the image model to redraw the set dressing every time. High-fidelity Blender, Gaussian splats, and hero props nail what must stay put. Several people found that an intermediate "cinematic" still invents background detail that then poisons the video pass. Sometimes an animatic, or the plate, straight to video holds better.
+5. **Agents as a harness, not as the director.** One agent does the work. Another reviews it. Humans keep the creative calls. The original poster says consistency is the side that scales. What they watch for is whether **the emotion lands**. Consistent and dead still loses.
 
-The post’s scale is the point: ~500 character refs, 85 location states, 61 3D sets… a new story rebuilds data and assets. **What transfers is the workflow, not the Metropolis textures.**
+The scale in the post is the point. About 500 character references, 85 location states, 61 3D sets. A new story rebuilds the data and the assets. **What transfers is the workflow, not the Metropolis textures.**
 
 ## Field consensus from the thread
 
 ![Mushy wides and the per-shot triad](../../assets/inline-ai-series-consistency-pain-03-en.jpg)
 
-- **Small / turned / distant faces lose the lock first** — budget re-renders there; cut closer when the face must read; at distance people ID clothes and hair.  
-- **Per-shot sheet: reference / seed / prompt** — when it’s wrong, you know which line moved.  
-- **Crowds get their own ref sets**, defined once per scene (count, formation, entry/exit), not reshuffled every shot.  
-- **Lighting states are environment variants** (day / night / fire), not hope baked into grey clay.  
-- **Mannequins own pose; character sheets own morphology** — full depth/Canny lock at 100% makes people look like the doll; split kinematic intent from identity authority.
+- **A small face, a turned face, or a distant face loses the lock first.** Budget the re-renders there. Cut closer when the face must be readable. At a distance, people identify clothes and hair.
+- **Each shot keeps three things: the reference, the seed, and the prompt.** When it is wrong, you know which line moved.
+- **A crowd gets its own reference set**, defined once per scene: how many people, the formation, how they enter and leave. Do not reshuffle it every shot.
+- **Lighting states are variants of the environment**: day, night, and fire. Do not hope the grey clay figures it out.
+- **A mannequin owns the pose. A character sheet owns the morphology.** A full depth or Canny lock at 100% makes people look like the doll. Split the intent of the pose from the authority of the identity.
 
-(Also: mods hate LLM-soup posts. The pipeline itself is still the real problem with real answers.)
+Moderators also hate posts that are just soup from a language model. The pipeline itself is still a real problem with real answers.
 
 ## My take
 
-Shrink “the biggest pain of AI series production” to one line:
+Shrink the biggest pain of AI series production to one line:
 
-**Not resolution — cross-shot identity continuity. Not a stronger text-to-video model — indexable assets for characters, rooms, and camera solves.**
+**Not resolution. Continuity of identity across shots. Not a stronger text-to-video model. Indexable assets for characters, rooms, and camera solves.**
 
-Short-form trained us for one-shot surprise. Series force a different habit: engineer first, direct second — make continuity scalable, then play genre and emotion in previs. The OP’s bet is keepers for a whole film under roughly a grand if the system holds. The thread’s lasting line is simpler: **you don’t prompt your way into narrative length; you build spatial data, then generate.**
+Short form trained us to expect one surprise per generation. A series forces a different habit: engineer first, direct second. Make continuity something you can scale, then play genre and emotion in the previs. The original poster's bet is that keepers for a whole film can land under roughly a grand, if the system holds. The line from the thread that lasts is simpler. **You do not prompt your way into narrative length. You build spatial data, then you generate.**
 
 ## Related posts
 
