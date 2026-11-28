@@ -1,6 +1,6 @@
 ---
 title: 'Wide + Deep: why a 4B model can punch up'
-description: "DeepSeek taught models to think deep. A Tsinghua team says deep isn't enough — you also need wide. How a 4B setup can stand next to a 671B."
+description: "DeepSeek taught models to think in depth. A Tsinghua team says depth is not enough. A 4B setup can stand next to 671B by dividing the work."
 pubDate: '2026-03-27'
 heroImage: '../../assets/cover-wideseek-ai-cp-en.jpg'
 tags: ['LLM', 'Agent']
@@ -14,114 +14,105 @@ translationKey: 'wideseek-ai-cp'
 
 ---
 
-## The oldest couple in computer science is back
+## The oldest pair in computer science is back
 
-If you took data structures, you remember this pair:
+If you took a course in data structures, you remember this pair.
 
-- **Depth-first search (DFS)** — one path to the wall, no turning back
-- **Breadth-first search (BFS)** — lay out every possibility first
+- **Depth-first search, DFS.** One path, all the way to the wall. No turning back.
+- **Breadth-first search, BFS.** Lay out every possibility first.
 
-They are the yin and yang of the field:
+They are the yin and yang of the field.
 
-- DFS is good at **digging detail** — sudoku, mazes
-- BFS is good at **scanning the whole graph** — shortest path, social networks
+- DFS is good at **digging into detail.** Sudoku. Mazes.
+- BFS is good at **scanning the whole graph.** Shortest paths. Social networks.
 
-In 2026 that old couple "came back to life" in AI, and started a real argument.
-
----
-
-## DeepSeek-R1: the depth monster
-
-In 2025 DeepSeek-R1 landed and shocked the field with **depth scaling**:
-
-- make the model "think slowly," the way a person does
-- reason step by step, layer by layer
-- crush a lot of rivals on hard logical tasks
-
-Classic **DFS thinking**:
-
-> "To solve this, dig the first branch all the way. If it fails, backtrack. Repeat until you have an answer."
-
-DeepSeek-R1's proof: **bigger is not always better. Deeper is smarter.**
+In 2026 that old pair was picked up again in AI, and it started a real argument.
 
 ---
 
-## Is deep enough?
+## DeepSeek-R1: depth, taken to the end
 
-A Tsinghua + Infinigence team asked the awkward question:
+In 2025, DeepSeek-R1 landed. It shocked the field with depth scaling.
 
-> "If the job needs not only deep reasoning but *very wide* information gathering, is one giant model still the optimum?"
+- Make the model think slowly, the way a person does.
+- Reason one step at a time, one layer at a time.
+- Beat a lot of rivals on hard logical tasks.
 
-Example:
+That is classic **DFS thinking.**
 
-**Job: build a timeline of global AI events in 2025.**
+> To solve this, dig the first branch all the way. If it fails, backtrack. Repeat until you have an answer.
 
-- **DeepSeek-R1 (DFS):**
-  - dig January to the bottom, then February…
-  - strength: each month is complete
-  - cost: slow, and easy to get stuck in a hole
-
-- **The ideal (BFS):**
-  - send twelve small helpers, one month each
-  - gather in parallel, merge at the end
-  - strength: fast, wide coverage
-  - cost: you need a coordination mechanism
-
-That is the BFS advantage: **cast a wide net, catch more fish.**
+What DeepSeek-R1 argues is this. Bigger is not always better. Deeper can be smarter.
 
 ---
 
-## WideSeek-R1: teach the model to divide labor
+## Is depth enough?
 
-Tsinghua's answer: a **multi-agent system**.
+A team from Tsinghua and Infinigence asked the awkward question.
 
-The idea:
+> If the job needs deep reasoning and also very wide gathering of information, is one giant model still the best answer?
 
-1. **Do not send one giant model in alone**
-2. **Stand up an AI task force**
-3. **Each agent owns a slice; merge at the end**
+Here is an example. The job is to build a timeline of global AI events in 2025.
 
-Like a product squad:
+**DeepSeek-R1 does it as DFS.**
 
-- PM owns the need
-- design owns UI
-- engineering owns the build
-- QA owns quality
+- Dig January to the bottom, then February.
+- The strength is that each month is complete.
+- The cost is that it is slow, and easy to get stuck in a hole.
 
-**WideSeek-R1 = Deep (deep reasoning) + Wide (wide collaboration).**
+**The ideal is BFS.**
+
+- Send twelve small helpers, one month each.
+- Gather in parallel, and merge at the end.
+- The strength is speed, and wide coverage.
+- The cost is that you need a way to coordinate.
+
+That is the advantage of BFS. Cast a wide net. Catch more fish.
 
 ---
 
-## The number that stings: how does 4B stand next to 671B?
+## WideSeek-R1: teach the model to divide the work
 
-**WideSeek-R1's scorecard:**
+Tsinghua's answer is a multi-agent system.
+
+The idea has three parts.
+
+1. Do not send one giant model in alone.
+2. Stand up a small task force of AI.
+3. Each agent owns a slice. Merge at the end.
+
+It is like a product squad. The product person owns the need. Design owns the interface. Engineering owns the build. Testing owns quality.
+
+**WideSeek-R1 is deep reasoning, plus wide collaboration.**
+
+---
+
+## The number that stings: how 4B stands next to 671B
+
+**This is WideSeek-R1's scorecard.**
 
 | Model | Parameters | Performance |
 |-------|------------|-------------|
 | DeepSeek-R1 | 671B | baseline |
-| WideSeek-R1 | 4B × N agents | **close to, sometimes past** |
+| WideSeek-R1 | 4B × N agents | **close to it, and sometimes past it** |
 
 **A 100× gap in parameters, and a tie?**
 
-The secrets:
+Three secrets.
 
-1. **Parallelism** — many small models at once; total throughput can match a giant
-2. **Specialization** — each agent only has to be good at one slice
-3. **MARL (multi-agent RL)** — agents *learn* to coordinate
+1. **Parallelism.** Many small models at once. Total throughput can match a giant.
+2. **Specialization.** Each agent only has to be good at one slice.
+3. **Multi-agent reinforcement learning, MARL.** The agents learn to coordinate.
 
-An analogy:
-
-- one PhD (671B) vs a group of undergrads (4B × N)
-- the PhD knows everything and works slowly
-- the undergrads each own a specialty; together they can be faster
+An analogy. One PhD, which is 671B, against a group of undergraduates, which is 4B times N. The PhD knows a lot, and works slowly. The undergraduates each own a specialty. Together they can be faster.
 
 ---
 
 ## How do you teach models to cooperate?
 
-### 1. Task decomposition
+### 1. Split the task
 
-Split a large job:
+Break a large job into small ones.
 
 ```
 Job: write an AI survey
@@ -132,27 +123,23 @@ Agent C: organize technical trends
 Agent D: write the summary
 ```
 
-### 2. Multi-agent reinforcement learning (MARL)
+### 2. Multi-agent reinforcement learning
 
-Let agents evolve while they collaborate:
+Let the agents change while they collaborate.
 
-- **Reward:** finish fast → higher reward
-- **Penalty:** duplicate work, conflicting facts
-- **Objective:** maximize team return
+- **The reward.** Finish fast, and the reward is higher.
+- **The penalty.** Duplicate work, and facts that conflict.
+- **The objective.** Maximize what the team gets back.
 
-Like a game party:
+It is like a party in a game. At first everyone does their own thing, and they are bad at it. After enough runs they start to combo. Finally they have chemistry.
 
-- at first everyone does their own thing (bad)
-- after enough raids they start to combo (good)
-- finally they have chemistry (scary)
+### 3. Share information, and coordinate
 
-### 3. Share information and coordinate
+The agents need a channel.
 
-Agents need a channel:
-
-- **shared knowledge base** — do not scrape the same thing twice
-- **task queue** — idle agents pick up work
-- **conflict resolution** — vote when facts collide
+- **A shared base of knowledge.** Do not collect the same thing twice.
+- **A queue of tasks.** An idle agent picks up work.
+- **A way to resolve conflict.** When facts collide, vote.
 
 ---
 
@@ -160,105 +147,73 @@ Agents need a channel:
 
 ## Why this matters: three scenes
 
-### Scene 1: enterprise knowledge Q&A
+### Scene 1: questions over a company knowledge base
 
-**Classic (Deep):**
+The classic way is one large model reading every document. It is slow, and it mixes things up.
 
-- one large model reads every document
-- slow, and it mixes things up
+The WideSeek way: agent A owns the technical documents, agent B owns the commercial contracts, agent C owns HR policy. When a user asks, the relevant agents answer together.
 
-**WideSeek (Wide):**
+### Scene 2: writing in many languages
 
-- agent A owns technical docs
-- agent B owns commercial contracts
-- agent C owns HR policy
-- when a user asks, the relevant agents answer together
+The classic way is one model brute-learning ten languages. It is fluent in none.
 
-### Scene 2: multilingual generation
+The WideSeek way is ten agents, one language each. They collaborate when you need a translation.
 
-**Classic:**
+### Scene 3: analysis in real time
 
-- one model brute-learns ten languages
-- fluent in none
+The classic way is one model walking every data source in series. It is slow enough to make you doubt the setup.
 
-**WideSeek:**
-
-- ten agents, one language each
-- they collaborate when you need a translation
-
-### Scene 3: real-time analytics
-
-**Classic:**
-
-- one model walks every data source in series
-- slow enough to doubt your life choices
-
-**WideSeek:**
-
-- agent A watches markets
-- agent B watches news
-- agent C watches social
-- parallel ingest, live merge
+The WideSeek way: agent A watches markets, agent B watches news, agent C watches social media. They ingest in parallel, and merge live.
 
 ---
 
-## DFS vs BFS: the wrong fight
+## Depth-first or breadth-first: it depends
 
-Back to the opening: which is stronger, depth-first or breadth-first?
+Back to the opening. Which is stronger?
 
 **It depends on the scene.**
 
 | Scene | Best shape | Example |
 |-------|------------|---------|
-| **Hard logical reasoning** | Deep (DFS) | DeepSeek-R1 |
-| **Wide information gathering** | Wide (BFS) | WideSeek-R1 |
-| **Mixed work** | Deep + Wide | the next step |
+| **Hard logical reasoning** | Deep, which is DFS | DeepSeek-R1 |
+| **Wide gathering of information** | Wide, which is BFS | WideSeek-R1 |
+| **Mixed work** | Deep plus wide | The next step |
 
-Like:
+Sudoku uses DFS, one path to the end. A shortest path uses BFS, a scan of the graph. Go uses both. That is AlphaGo's Monte Carlo tree search.
 
-- sudoku → DFS (one path to the end)
-- shortest path → BFS (scan the graph)
-- Go → DFS + BFS (AlphaGo's MCTS)
-
-**The future of AI is not Deep *or* Wide. It is the fusion.**
+**The future here is the fusion. It is not a choice of one.**
 
 ---
 
-## Notes for indie developers
+## Notes for people building on their own
 
-Three lessons from WideSeek-R1:
+Three lessons from WideSeek-R1.
 
-### 1. Small and sharp > large and general
+### 1. Small and sharp, rather than large and general
 
-- do not chase "one model for everything"
-- several small models with a split of labor are often more efficient
-- microservices vs a monolith, again
+Do not chase one model for every problem. Several small models, with the labor split, are often more efficient. This is microservices against a monolith, again.
 
-### 2. Parallel > serial
+### 2. Parallel, rather than serial
 
-- if it can run in parallel, do not serialize it
-- threads, processes, agents
-- time is money
+If it can run in parallel, do not line it up. Threads, processes, agents. Time is money.
 
-### 3. Collaboration > solo
+### 3. A team, rather than one person carrying it
 
-- teach the AI to work as a team
-- design the comms and the reward
-- 1 + 1 > 2
+Teach the AI to work as a team. Design the communication, and the reward. 1 + 1 > 2.
 
 ---
 
-## The couple never went out of date
+## The pair never went out of date
 
-From 1970s graph algorithms to 2026 multi-agent AI:
+From graph algorithms in the 1970s, to multi-agent AI in 2026.
 
-**DFS and BFS have walked with computer science for fifty years.**
+**Depth-first and breadth-first have walked with computer science for fifty years.**
 
-They are not opposites. They complete each other:
+They are not opposites. They complete each other.
 
-- Deep teaches AI to think deeply
-- Wide teaches AI to collaborate widely
-- together, that is closer to "intelligence"
+- Depth teaches AI to think a thing through.
+- Width teaches AI to work with others.
+- Together, that is closer to what this article calls intelligence.
 
 **DeepSeek taught AI to think. WideSeek taught AI to cooperate.**
 
@@ -269,15 +224,15 @@ Next: who teaches it to create?
 ## References
 
 - Paper: WideSeek-R1: Multi-Agent System with MARL
-- Institutions: Tsinghua University × Infinigence
-- Comparison: 4B setup vs 671B DeepSeek-R1
+- Institutions: Tsinghua University, and Infinigence
+- Comparison: a 4B setup, against 671B DeepSeek-R1
 - Keywords: multi-agent systems, MARL, width scaling
 
 ---
 
 **If this was useful, pass it on.**
 
-**The future of AI is not a bigger model. It is smarter collaboration.**
+**The future of AI here is not a bigger model. It is smarter collaboration.**
 
 ---
 
