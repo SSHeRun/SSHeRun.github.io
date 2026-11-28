@@ -1,6 +1,6 @@
 ---
 title: 'The scarcest skill in the AI era: saying it clearly'
-description: "Why are 99% of the questions people ask AI garbage? We never learned to speak clearly. Clarity is what turns a model into a lever instead of a junk factory."
+description: '99% of questions to AI fail because the first sentence never says what you want. Clarity is what turns a model into a lever.'
 pubDate: '2026-04-04'
 heroImage: '../../assets/cover-ai-era-clarity-matters-en.jpg'
 tags: ['思考', '效率']
@@ -10,11 +10,9 @@ translationKey: 'ai-era-clarity-matters'
 
 > "What can be said at all can be said clearly; and whereof one cannot speak thereof one must be silent." — Wittgenstein
 
-Have you had this:
+You have probably had this. Twenty rounds with an AI. The conversation drifts. You finally close the window and start over.
 
-Twenty rounds with an AI. The conversation drifts. You finally close the window and start over.
-
-You think the model is dumb. The more uncomfortable truth: **the problem is not the model. You did not know what you wanted in the first sentence.**
+You think the model is dumb. The more uncomfortable reading is this. **The problem is not the model. You did not know what you wanted in the first sentence.**
 
 ## 1. Most people do not know what they want
 
@@ -22,100 +20,75 @@ You think the model is dumb. The more uncomfortable truth: **the problem is not 
 
 "Help me write a plan."
 
-I hear that a lot. That sentence hides at least five undefined variables:
+I hear that a lot. The sentence hides at least five variables that nobody defined. What kind of plan? Who is it for? What problem does it solve? What is the budget? When is it due?
 
-- what kind of plan?
-- who is it for?
-- what problem does it solve?
-- what is the budget?
-- when is it due?
+**Every word you were too lazy to define, the model will define at random.** Then you spend ten turns pulling back a direction that should never have existed.
 
-**Every word you were too lazy to define, the model will define at random.** Then you spend ten turns correcting a direction that should never have existed.
-
-Worse, the bill is quiet. No error. No red text. The output looks "pretty much like a plan" and is not what you wanted. You still have to spend time locating what is wrong. **That hidden cost is higher than rewriting from scratch.**
+The bill is quiet, which makes it worse. There is no error. There is no red text. The output looks pretty much like a plan, and it is not what you wanted. You still have to spend time finding what is wrong. **That hidden cost is higher than rewriting it from scratch.**
 
 ### A real case
 
-A friend told me he wanted to do "self-media." I asked a few questions:
+A friend told me he wanted to do self-media. I asked a few questions. Which platform? Who is it for? What problem does it solve? How many hours a week can you put in?
 
-- which platform?
-- who is it for?
-- what problem does it solve?
-- how many hours a week can you put in?
+After five questions he went quiet. He said he guessed he was not ready.
 
-After five questions he went quiet. "I guess I am not ready."
-
-He is not incapable. He had been driving himself with a **fuzzy wish**, treating "I want to do self-media" as if it were a plan. The sentence contains no concrete information.
+He is not incapable. He had been driving himself with a **fuzzy wish**, treating "I want to do self-media" as if the sentence were a plan. The sentence contains no concrete information.
 
 ## 2. Wittgenstein's prophecy
 
 ![A beam of light cutting fog](../../assets/inline-ai-era-clarity-matters-02.jpg)
 
-A hundred years ago Wittgenstein said something that reads like a prophecy for the AI era:
+A hundred years ago, Wittgenstein said something that reads like a prophecy for this era.
 
 > "What can be said at all can be said clearly; and whereof one cannot speak thereof one must be silent."
 
-The cut is this: "cannot say it clearly" is treated as the same thing as "have not thought it clearly."
+The cut is this. "I cannot say it clearly" is treated as the same thing as "I have not thought it clearly."
 
-**Language is not wrapping around thought. Language *is* thought.** How precise your words are is how precise your thinking is.
+**Language is thought. It is not a wrapper around thought.** How precise your words are is how precise your thinking is.
 
-Socrates did the same job — he asked into the places you thought you already understood:
-
-- "You said justice. What is justice?"
-- "You said a good education. Who defines good?"
+Socrates was doing the same job. He asked into the places you thought you already understood. You said justice. What is justice? You said a good education. Who defines good?
 
 By the end you discover you do not know what you are talking about.
 
-Two thousand years later the human bug is unchanged: **we always think we have already thought it through.**
+Two thousand years later, the human bug is unchanged. **We always think we have already thought it through.**
 
-## 3. AI is an amplifier of how clear you are
+## 3. A model amplifies how clear you already are
 
-When you talk to a person, they fill in.
+When you talk to a person, they fill in the gaps.
 
-You say "handle this." A colleague can usually guess. A manager says "tweak this." You can read about 30% of the intent.
+You say "handle this." A colleague can usually guess. A manager says "tweak this." You can read about 30% of what they meant.
 
-The unclear middle gets absorbed by manners, "chemistry," and rework. People treat that as normal communication loss.
+The unclear middle gets absorbed by manners, by what people call chemistry, and by doing the work over. People treat that as the normal loss in communication.
 
 **A model will not fill in.**
 
-It has no mind-reading, no reading the room, no "you know what I mean."
+It does not read your mind. It does not read the room. It does not assume "you know what I mean." It takes what you said. If you are vague, it stays vague. It is precise only when you are.
 
-- it takes what you said
-- if you are vague, it stays vague
-- it is precise only when you are
-
-Every conversation with an AI is a **live exam of how clearly you think.**
-
-If you fail it, it really is not the model's fault.
+Every conversation with an AI is a **live exam of how clearly you think.** If you fail it, that really is not the model's fault.
 
 ## 4. The same bug shows up with people
 
-In a meeting someone says "we need to improve user experience."
+In a meeting someone says "we need to improve the user experience."
 
-Six people in the same room hear six things:
+Six people in the same room hear six things. The product manager hears the flow of interaction. The designer hears visual style. Engineering hears how fast it loads. The boss hears daily active users.
 
-- the PM hears interaction flow
-- the designer hears visual style
-- engineering hears load time
-- the boss hears DAU
+The meeting ends. Everyone thinks there was agreement. Everyone goes and does a different job.
 
-The meeting ends. Everyone thinks there was consensus. Everyone goes and does a different job.
+Two weeks later the direction is wrong. There is another meeting.
 
-Two weeks later the direction is wrong. Another meeting.
+**A lot of the cost of communication is two sides discussing different objects without knowing it.** Disagreement is the smaller part.
 
-**A lot of communication cost is not disagreement. It is two sides discussing different objects without knowing it.**
-
-Wittgenstein again, a line I like:
+Wittgenstein again, a line I like.
 
 > "The limits of my language mean the limits of my world."
 
-How clearly you can speak is how much world you can reach.
+How clearly you can speak is how much of the world you can reach.
 
 ## 5. How to practice saying it clearly
 
 ### 1. A template before you talk to an AI
 
-Fill this before you open a chat:
+Fill this in before you open the chat.
 
 ```
 Context: [what is true right now]
@@ -125,93 +98,72 @@ Audience: [who uses this / who reads this]
 Acceptance: [what counts as done]
 ```
 
-### 2. A review habit
+### 2. A habit of looking back
 
-After every meeting, three questions:
+After every meeting, ask three questions. Which sentence did they clearly not catch? Which idea did I think I had explained, while they were still lost? What do I change next time?
 
-- which sentence did they clearly not catch?
-- which concept did I think I had explained, and they were still lost?
-- what do I change next time?
+Unclear speech is rarely a shortage of words. **You did not organize the sentence inside the other person's way of seeing.**
 
-Unclear speech is rarely a vocabulary problem. **You did not organize language in the other person's coordinate system.**
+### 3. Practice defining the word
 
-### 3. Train definition sharpness
-
-Every time you say an abstract word ("optimize," "improve," "upgrade"), ask:
+Every time you say an abstract word, such as optimize, improve, or upgrade, ask yourself immediately.
 
 **Can I give three concrete measures?**
 
-If not, you have not thought it through.
+If you cannot, you have not thought it through.
 
 ## 6. Language is a craft
 
-I have been in the study-abroad industry for almost seven years. The longer I do it, the more the job is "say it clearly."
+I have been in the study-abroad business for almost seven years. The longer I do it, the more the job is saying it clearly.
 
-A practical example:
+Here is a practical case. When a writing coach helps a student with a research proposal, the hard part is almost never the prose. It is getting an academic claim across to an undergraduate who may have no experience of research.
 
-When a writing coach helps a student on a research proposal, the hard part is almost never prose. It is getting an academic claim across to an undergrad who may have no research experience.
+You say they need a more focused research question. They hear "make the title shorter."
 
-You say "you need a more focused research question." They hear "make the title shorter."
+**The same sentence can put a galaxy between the person speaking and the person listening.**
 
-**The same sentence can put a galaxy between speaker and listener.**
+Or you are walking parents through a list of schools: one to reach for, one that is realistic, one that is safe. The same combination needs different speech. Some parents need numbers, admit rates and cases from past years. Some need the logic of why the gradient is designed that way. Some need a story: a student in a similar situation last year, and where they ended up.
 
-Or talking through a school list with parents — reach / target / safety:
+**Language is a craft.** The question is not what you want to say. It is what the other person can catch.
 
-- some parents need numbers: admit rates, past cases
-- some need the logic of why the gradient is designed that way
-- some need a story: a student in a similar situation last year, and where they landed
+## 7. Underneath, it is one skill
 
-**Language is a craft.** The question is not what *you* want to say. It is what the other person can catch.
-
-## 7. One underlying skill
-
-Talking to an AI, running a meeting, doing study-abroad work, managing a team, raising a child — the bottom skill is the same:
+Put the scenes next to each other. Talking to an AI. Running a meeting. Doing study-abroad work. Managing a team. Talking with the next generation. The skill at the bottom is the same.
 
 **Can you turn the blur in your head into an expression another person can catch.**
 
-That skill decides:
+That skill decides a few things. How much leverage a model gives you. How well the team carries the work out. How much clients trust you. Whether you can talk well with the people closest to you.
 
-- how much leverage AI gives you
-- how well your team executes
-- how much clients trust you
-- whether you can even talk well with the people closest to you
-
-A lot of people pay interest on "I cannot say it clearly" for a lifetime and never notice the bill.
+A lot of people pay interest, for a lifetime, on not being able to say it clearly. They never notice the bill.
 
 ## 8. The point
 
-> AI will not replace people who can use tools. AI replaces people who cannot think clearly.
-> And the first symptom of unclear thinking is unclear speech.
+> A model will not replace people who can use tools. A model replaces people who cannot think clearly.
+> The first symptom of unclear thinking is unclear speech.
 
-While everyone studies prompt tricks, memorizes templates, and hunts shortcuts, the real lever is not technique. It is clarity.
+While everyone studies tricks for prompts, memorizes templates, and hunts for shortcuts, the real lever is not technique. It is clarity.
 
 **Clarity is not a gift. It is a skill you can practice on purpose.**
 
-Before you open your mouth, ask one more question:
+Before you speak, ask one more question.
 
 > "In this sentence, is there a word I cannot define myself?"
 
 Not many people pass that gate.
 
----
-
 ## A list you can run
 
-If this landed, start today:
+If this was useful, start today.
 
-1. **Before the next AI chat**, spend five minutes on the template (context / goal / constraints / audience / acceptance)
-2. **After every meeting this week**, two minutes: which sentence did they not catch?
-3. **When you say three abstract words in a day**, immediately: can I give three concrete measures?
+1. **Before the next chat with an AI**, spend five minutes on the template. Context, goal, constraints, audience, and what counts as done.
+2. **After every meeting this week**, take two minutes. Which sentence did they not catch?
+3. **When you say three abstract words in a day**, ask immediately: can I give three concrete measures?
 
-In 30 days, conversations with AI should be at least 3× more efficient.
+In 30 days, conversations with an AI should be at least 3× more efficient.
 
-More important: conversations with people get more efficient too.
+What matters more is that conversations with people get more efficient too. **Clarity is an underlying skill you can carry from one setting to another.**
 
-**Clarity is a transferable underlying skill.**
-
----
-
-*Inspired by a post from @Jaden_riku, combined with my own practice.*
+*This piece started from a post by @Jaden_riku, then combined with my own practice.*
 
 ## Related posts
 
