@@ -1,6 +1,6 @@
 ---
 title: 'The New Stack：OpenClaw 一周年——首席架构师 Vincent Koc 访谈'
-description: 'Warelay→基金会；Meta Muse 抄同款 workspace 文件名；Enterprise + ClawScan；2.0 降摩擦与 Multiplayer。开源个人 agent 与消费托管不是一条路。'
+description: 'OpenClaw 首席架构师 Vincent Koc 一周年访谈：拆解从 Warelay 到基金会、Meta Muse 同名文件、企业治理与多人协作。'
 pubDate: '2026-11-27'
 heroImage: '../../assets/cover-tns-openclaw-year-one-vincent-koc.jpg'
 tags: ['OpenClaw', 'Agent', '开源']
@@ -10,43 +10,43 @@ translationKey: 'tns-openclaw-year-one-vincent-koc'
 
 来源：[OpenClaw at one: its chief architect on a year of explosive growth…](https://thenewstack.io/openclaw-vincent-koc-interview/)（The New Stack · Paul Sawers · 2026-11-24）
 
-恰逢 Warelay 首 commit 一周年，The New Stack 采访 OpenClaw Foundation 首席架构师 Vincent Koc：从龙虾狂热到企业试点，从 Meta Muse「抄文件名」到 Multiplayer。
+恰逢 Warelay 首次提交代码满一周年，The New Stack 采访了 OpenClaw Foundation 首席架构师 Vincent Koc。对话覆盖了过去一年从「龙虾狂热」到企业试点的起伏，也谈到了 Meta Muse 沿用同款文件名以及多人协作功能 Multiplayer。
 
-## 一年：中继 → 基金会
+## 一年：从中继工具到独立基金会
 
 ![个人 agent 与企业治理](../../assets/inline-tns-openclaw-year-one-vincent-koc-01.jpg)
 
-2025-11-24，Peter Steinberger 提交 Warelay——用 WhatsApp 遥控本机。短暂叫过 Clawd（Anthropic 礼貌要求改名）、Moltbot，2026 年 1 月底定名 OpenClaw。2 月 Peter 进 OpenAI，项目走独立基金会；7 月基金会成型，Koc 任首席架构师。赞助与参与方包括 OpenAI、GitHub、Nvidia，维护者来自 Microsoft、Tencent、Atlassian 等。吸引力常被概括成：独立、开源、非 VC——「另一个 Linux / Mozilla」。
+时间线从 2025-11-24 起步。那天 Peter Steinberger 提交了 Warelay，用来通过 WhatsApp 远程控制本机。项目随后短暂叫过 Clawd（后来 Anthropic 礼貌要求改名），又改名 Moltbot，直到 2026 年 1 月底才正式定名为 OpenClaw。2 月 Peter 加入 OpenAI，项目随之转向独立基金会运作；7 月基金会正式成型，由 Koc 出任首席架构师。目前赞助与参与方包括 OpenAI、GitHub 和 Nvidia，核心维护者来自 Microsoft、Tencent、Atlassian 等公司。外界常把它的吸引力概括为独立、开源、非 VC（风险投资）驱动——就像「另一个 Linux 或 Mozilla」。
 
-## Meta Muse：重度灵感，文件名照抄
+## Meta Muse：重度借鉴，文件名原样沿用
 
-Muse 被称「给普通人的个人 AI agent」。Vibecode CEO 截图显示它自比 workspace 与 OpenClaw 一致：`SOUL.md`、`MEMORY.md`、`USER.md`、`IDENTITY.md`、`TOOLS.md`、`HEARTBEAT.md`、`AGENTS.md`、`BOOTSTRAP.md`。Nat Friedman 承认 heavily inspired，并说 Peter「把那些东西想对了」。
+在开源社区之外，大厂也跟进了类似思路。Meta 的 Muse 被包装成「给普通人的个人 AI agent」。Vibecode CEO 贴出的截图显示，Muse 自己把工作区结构拿来和 OpenClaw 对照，文件名几乎一模一样：`SOUL.md`、`MEMORY.md`、`USER.md`、`IDENTITY.md`、`TOOLS.md`、`HEARTBEAT.md`、`AGENTS.md`、`BOOTSTRAP.md`。Nat Friedman 回应称 Muse 是从零构建的，但承认深受启发，还评价说 Peter「把那些东西想对了」。
 
-Koc 反而松一口气：hype 和 lobster fever 退了，才能专心做产品。
+对 Koc 来说，这反而让人松了一口气：外面的炒作和「龙虾热」退潮之后，团队终于能静下心来打磨产品。
 
 ## 为何上钩
 
-Koc 在 Comet 时装上试用：bug 多，但连用四五天。能按指令改自身代码；更重要的是手感——像 WhatsApp 聊朋友，不像跟 ChatGPT/Claude「还在跟 agent 说话」。他先报安全洞引起注意，后来成为第二大代码贡献者，再全职进基金会。Peter 仍深度参与工程方向。
+聊回自己入坑的经过，Koc 当时在 Comet 工作，出于好奇装上试用。早期版本 bug 不少，但他一连用了四五天就停不下来。它不仅能按指令修改自身代码，更关键的是交互手感——用起来像在 WhatsApp 上跟朋友聊天，不像在 ChatGPT 或 Claude 里那样总觉得「还在跟一个 agent 对话」。他最初因为提交安全漏洞引起项目注意，之后成长为第二大代码贡献者，最终全职加入基金会。Peter 至今依然深度参与工程方向的把控。
 
-## 企业：Autopilot、NemoClaw、ClawScan
+## 企业：Autopilot、NemoClaw 与 ClawScan
 
-Microsoft 的 Scout（后并入 Copilot 系 **Autopilot**）基于 OpenClaw 加身份与合规，并把 policy-conformance 送回上游。Nvidia 的 NemoClaw 叠加 OpenShell。基金会推出 **OpenClaw Enterprise**（开源、自托管、厂商中立，pre-1.0）：Control Plane 管多租户、权限与隔离；Slack/WhatsApp 等拆成插件——不用不装。
+当个人工具开始走进公司，治理与安全就成了必答题。Microsoft 的 Scout（后来并入 Copilot 系的 **Autopilot**）在 OpenClaw 之上补齐了身份与合规能力，并把策略合规性（policy-conformance）代码回馈给了上游；Nvidia 的 NemoClaw 则在其上叠加了 OpenShell。基金会自己也推出了 **OpenClaw Enterprise**——一款开源、可自托管、厂商中立的企业版（目前处于 pre-1.0 阶段），核心是用控制平面（Control Plane）管理多租户、权限与隔离，同时把 Slack 和 WhatsApp 等通道拆成插件，不用就可以不装。
 
-技能安全研究更扎心：VirusTotal / 静态分析 / SkillSpector 对公开 skill 的标记高度不一致——仅 **0.69%** 三者皆标，**81.9%** 只被一方标中。合并成 ClawScan 并公开数据集。企业起初像禁 ChatGPT：「关掉，危险」；现已有 Fortune 100 与政府侧使用。下一硬题：个人 agent 与工作 agent 如何协作日历又不越界——Koc 不想看到「买生态才能互操作」的世界。
+技能安全的排查结果则更让人警醒。团队对比了 VirusTotal、静态分析与 SkillSpector 三种检测方式，发现它们对公开 skill 的告警高度不一致：只有 **0.69%** 的样本被三者同时标出，高达 **81.9%** 只被其中一方命中。为此团队把多路信号合并成 ClawScan，并公开了数据集与溯源信息。企业态度的变化也很有意思：一开始像当年封禁 ChatGPT 一样直接喊「关掉，太危险」，如今已有 Fortune 100 企业和政府部门开始试用。接下来更硬的难题，是个人 agent 与工作 agent 如何在协作日历的同时不越过组织边界——Koc 并不希望看到一个「必须买同一套生态才能互操作」的世界。
 
-## 下一步：降摩擦，不做 Muse
+## 下一步：降低摩擦，但不做 Muse
 
 ![多人共驾同一 agent](../../assets/inline-tns-openclaw-year-one-vincent-koc-02.jpg)
 
-2.0 起持续朝 click-and-go：装、配、可选本地模型。不会做成 Muse 那种托管消费产品——开源、不背用户基建、你决定跑哪/用哪模型。**Multiplayer**：多人共驾同一 agent、共享上下文；基金会约 50 人已在用。3.0 仍模糊，原则清楚：**什么拖慢自己做 OpenClaw，就先解什么，再还给社区。**
+从 2.0 版本开始，团队的发力方向一直是降低上手门槛，做到即点即用（click-and-go）：安装、配置、可选本地模型尽量顺手。但 OpenClaw 不会做成 Muse 那种消费级托管产品——它坚持开源、不替用户背基础设施，由用户自己决定跑在哪里、接哪个模型。另一条主线是 **Multiplayer**，支持多人共驾同一个 agent 并共享上下文，基金会内部已有约 50 人在日常使用。至于 3.0 长什么样目前还比较模糊，但决策原则很明确：**什么拖慢了自己开发 OpenClaw，就先解决什么，再把成果回馈给社区。**
 
 ## 可拿走
 
-1. Workspace md 套件已被大厂验证为产品心智模型。  
-2. 开源个人 agent ≠ 消费托管；治理、插件化、扫描才是企业入场券。  
-3. 安全没有银弹——多信号合并优于迷信单一扫描器。  
-4. 个人 vs 工作 agent 边界，比再多一个 skill 更硬。  
-5. Dogfood 驱动路线图。
+1. 这套工作区 Markdown 文件套件，已经被大厂的跟进验证成了一套成立的产品心智模型。
+2. 开源个人 agent 和托管消费产品走的是两条不同的路；权限治理、插件化与安全扫描才是进企业的入场券。
+3. 安全检测没有银弹，把多种扫描信号合并起来，比迷信单一扫描器更靠谱。
+4. 厘清个人 agent 与工作 agent 之间的边界，比再多写一个 skill 难得多。
+5. 用内部重度自用（dogfood）来驱动产品路线图。
 
 ## 相关文章
 

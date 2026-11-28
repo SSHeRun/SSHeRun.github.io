@@ -1,6 +1,6 @@
 ---
 title: 'VS ATL exe template cannot generate a DLL'
-description: "When a Visual Studio ATL exe template fails MIDL with a DLLDATA.C error, the file is usually in the wrong folder, not missing an interface. Here's the fix."
+description: "When a Visual Studio ATL exe template hits a MIDL DLLDATA.C error, the file is in the main project folder, not missing an interface. Fix two paths to build."
 pubDate: '2021-04-29'
 updatedDate: '2026-11-16'
 heroImage: '../../assets/cover-vs-atl-exe-cannot-generate-dll-en.jpg'
@@ -11,13 +11,13 @@ translationKey: 'vs-atl-exe-cannot-generate-dll'
 
 ## The error
 
-The build reports:
+After creating an ATL (Active Template Library) `.exe` project in Visual Studio, building the companion proxy-stub project often fails with this error:
 
 ```
 EXEC : error : MIDL will not generate DLLDATA.C unless you have at least 1 interface in the main project.
 ```
 
-And the pre-build echo looks like this:
+Right alongside it, the pre-build script prints the logic that triggered the failure:
 
 ```
 if exist dlldata.c goto :END
@@ -30,6 +30,8 @@ Exit 1
 
 ## How you get here
 
+Reproducing the error takes just a few clicks through the default wizard:
+
 ```mermaid
 graph TB
 OpenVS["Open Visual Studio"]-->NewATL["New ATL project"]
@@ -41,21 +43,23 @@ RunPS-->Error["The error above"]
 
 ## What is actually wrong
 
-The message sounds like you forgot an interface. A stock Visual Studio template should generate that for you, so an "interface problem" is the wrong first guess.
+Taken at face value, the error makes it sound like you forgot to define an interface. A stock Visual Studio template should generate that automatically, so an interface bug is unlikely to be the real culprit.
 
-Look at `if exist` — this is a **pre-build event**. If `dlldata.c` is not next to the project that checks for it, the check fails even when MIDL already wrote the file.
+Look closely at `if exist` — this is a **pre-build event**. Because the script only checks whether the file is present, pointing it at the right folder for `dlldata.c` should clear the error.
 
-The proxy/stub (PS) project has a pre-build event that tests for `dlldata.c`. That file does not live in the same folder as the proxy/stub `.vcxproj`, so the check cannot see it. Change the pre-build event for every configuration/platform so it looks in the parent (main) project folder.
+That is indeed what happens here. The proxy-stub (PS) project runs a pre-build event that looks for `dlldata.c`, but the file does not live in the same folder as the PS `.vcxproj`. Update the pre-build event across all configurations and platforms so it checks the main project folder instead.
 
-Linking the proxy/stub project has the same shape of bug: the linker cannot find `ATLProject1ps.def` because it lives under `ATLProject1`.
+Linking the PS project hits the exact same directory mismatch: the linker cannot find `ATLProject1ps.def` because that module-definition file also sits inside the `ATLProject1` folder.
 
 ![Adjust the pre-build event and linker inputs](../../assets/inline-vs-atl-exe-cannot-generate-dll-02.jpg)
 
 ## The fix
 
+Since both failures come from looking in the wrong folder, the fix takes two path updates.
+
 ### Step one
 
-Point the pre-build event at the parent folder:
+Update the PS project's pre-build event so it checks the main project folder:
 
 ```
 if exist ../ATLProject1/dlldata.c goto :END
@@ -66,7 +70,7 @@ Exit 1
 
 ### Step two
 
-Fix the module-definition path:
+Next, update the linker's module-definition file path through Project Properties:
 
 ```mermaid
 graph TB
@@ -76,11 +80,11 @@ Input-->Def["Module definition file"]
 Def-->Path["Set it to ../ATLProject1/ATLProject1PS.def"]
 ```
 
-After both changes, the PS project can see `dlldata.c` and the `.def` file, and the MIDL error goes away.
+Once both paths are updated, the PS project can locate `dlldata.c` and the `.def` file, and the MIDL error disappears.
 
 ## Why it looks in the wrong folder
 
-When MIDL compiles the `.idl`, it writes `dlldata.c`, `*_p.c`, and `*_i.c` into the **main project** folder. The proxy/stub project's pre-build event and linker, however, resolve paths from **their own project folder**. The two disagree, so a file that was generated looks missing. Roughly:
+The reason this mismatch happens becomes clear once you check where each project operates. When MIDL (Microsoft Interface Definition Language compiler) compiles the `.idl` file, it writes `dlldata.c`, `*_p.c`, and `*_i.c` into the **main project** folder. The PS project's pre-build event and linker, however, resolve paths relative to their own project folder. Because the two directories disagree, a generated file looks missing. Roughly, the layout looks like this:
 
 ```
 ATLProject1/                  ← solution folder
@@ -91,11 +95,11 @@ ATLProject1/                  ← solution folder
 └── ATLProject1PS/            ← proxy/stub project: pre-build looks for dlldata.c here
 ```
 
-The message about "at least 1 interface" is just text hard-coded in the script. The pre-build event only checks whether the file exists; it never counts interfaces. **When you see this error, check which folder the script is searching before you suspect the IDL.**
+The message about "at least 1 interface" is simply hard-coded text in the script. The pre-build event checks whether the file exists and never counts interfaces. **When you see this error, check which folder the script is searching before you suspect the IDL.**
 
 ## A sturdier version: macros instead of bare relative paths
 
-`../ATLProject1/` works, but it depends on the current directory at build time. MSBuild macros are safer:
+The relative path `../ATLProject1/` works, yet it relies on the current working directory at build time. Using MSBuild (Microsoft Build Engine) macros is safer:
 
 ```
 if exist "$(ProjectDir)..\ATLProject1\dlldata.c" goto :END
@@ -104,11 +108,13 @@ Exit 1
 :END
 ```
 
-Use `$(ProjectDir)..\ATLProject1\ATLProject1PS.def` for the module-definition file too.
+Set the module-definition file to `$(ProjectDir)..\ATLProject1\ATLProject1PS.def` in the same way.
 
-`$(ProjectDir)` is deliberate here. If you build the `.vcxproj` alone with command-line `msbuild`, there is no solution context, `$(SolutionDir)` is undefined, and the path breaks again.
+Choosing `$(ProjectDir)` over `$(SolutionDir)` is deliberate here. If you build the `.vcxproj` directly from the command line with `msbuild`, there is no solution context, so `$(SolutionDir)` stays undefined and the path breaks again.
 
 ## Troubleshooting table
+
+If the build still fails after these edits, match the symptom against the table below:
 
 | Symptom | Real cause | Fix |
 |---------|------------|-----|
@@ -117,7 +123,7 @@ Use `$(ProjectDir)..\ATLProject1\ATLProject1PS.def` for the module-definition fi
 | `dlldata.c` really is missing from the main folder | The main project has not been built, so MIDL never ran | Build the main project first; make the PS project depend on it |
 | Works in the IDE, fails on the command line | The path uses `$(SolutionDir)` | Build the path from `$(ProjectDir)` |
 
-One last check: under Build Dependencies → Project Dependencies, make sure the PS project depends on the main project so MIDL runs first. Otherwise parallel builds can occasionally reproduce the same error.
+Do not skip one final check: open Project Dependencies under Build Dependencies and confirm that the PS project depends on the main project so MIDL always runs first. Otherwise, parallel builds can occasionally trigger the same error again.
 
 ## Related posts
 

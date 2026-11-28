@@ -1,6 +1,6 @@
 ---
 title: 'Is GEO really separate from SEO? Three Reddit threads say the quiet part out loud'
-description: 'r/seogrowth fights “new discipline?”; r/SEO_LLM asks what’s working; r/aeo adds dirty measurement and engine-specific pages. Shared base, forked goals; Google still feeds; mention ≠ citation.'
+description: 'Three Reddit threads unpack GEO versus SEO: shared technical base, split goals, Google still driving most traffic, and why mentions do not equal citations.'
 pubDate: '2026-11-11'
 heroImage: '../../assets/cover-geo-vs-seo-same-or-separate-en.jpg'
 tags: ['创业', 'LLM']
@@ -13,11 +13,11 @@ translationKey: 'geo-vs-seo-same-or-separate'
 > - [What's actually working for you in SEO right now?](https://www.reddit.com/r/SEO_LLM/comments/1xsinnw/whats_actually_working_for_you_in_seo_right_now/) (r/SEO_LLM, ~13 upvotes / 10 comments)
 > - [Is GEO actually a new discipline, or just good SEO with a new name?](https://www.reddit.com/r/aeo/comments/1xrbs5h/is_geo_actually_a_new_discipline_or_just_good_seo/) (r/aeo, ~9 upvotes / 32 comments)
 
-Someone posted in an SEO growth sub: they’re not sure whether **GEO (Generative Engine Optimization)** is actually a discipline separate from SEO.
+Someone posted in an SEO (search engine optimization) growth subreddit wondering whether **GEO (Generative Engine Optimization)** is genuinely a separate discipline from SEO.
 
-Small thread. Clear fight. One side: GEO is traditional SEO done properly. The other: the technical base overlaps, but what you win has changed — from “where do I rank?” to “do I get written into the answer?”
+The thread was small, yet the fault line was sharp. One camp argued that GEO is simply traditional SEO done properly. The other countered that even though the technical base overlaps, what you are trying to win has changed—from ranking on a results page to being written into the answer itself.
 
-Two neighbors joined: r/SEO_LLM asks what’s actually working; r/aeo asks almost the same question, then digs into **how you sell it, how you measure it, and which pages each engine eats**. Read all three and the theory, field notes, and measurement traps line up.
+Two neighboring threads rounded out the picture: r/SEO_LLM asked what is actually working right now, while r/aeo raised almost the same question and pressed deeper into **how you sell it, how you measure it, and which pages each engine prefers**. Put all three together, and the theory, field reports, and measurement traps line up neatly.
 
 ### Chart 1: one supply chain, two exits
 
@@ -34,31 +34,31 @@ flowchart TB
 
 ![GEO as SEO rebrand vs forked outcomes](../../assets/inline-geo-vs-seo-same-or-separate-01-en.jpg)
 
-### Camp A: GEO ≈ SEO done right (loudest)
+### Camp A: GEO is basically SEO done right (loudest)
 
-The top lines are almost the same sentence:
+The most upvoted replies almost repeat the same line:
 
 - “GEO is mostly just traditional SEO done properly.”
 - “GEO is Organic SEO, period.”
 - “Half the GEO strategies are just SEO basics with a new label.”
 - “People love inventing new acronyms just to sell the same old fundamentals.”
 
-The longer version: every time SEO “dies,” someone was gaming the algorithm without a foundation; Google takes out the trash; panic follows; agencies invent AEO / GEO / AIO to sell fear.
+Others spelled out the cycle behind it: every time people declare SEO “dead,” someone was gaming algorithms without building a foundation; Google cleans out the spam, panic spreads, and agencies invent AEO (Answer Engine Optimization), GEO, or AIO (AI Optimization) to sell fear.
 
-A sharper technical take: GEO is mostly a **rebrand of semantic SEO + digital PR**. Clean entity structure, solid schema, brand mentions on authoritative third-party sites — you’re already doing “GEO.”
+A sharper technical version calls GEO a **rebrand of semantic SEO combined with digital PR**. Clean entity structure, solid schema markup, and brand mentions on authoritative third-party sites already cover most of what gets sold as “GEO.”
 
 ### Camp B: same base, different outcome (worth keeping)
 
-This side doesn’t say SEO is useless. It says **intentional choices diverge**:
+This side does not claim SEO is obsolete; it argues that **deliberate trade-offs have diverged**:
 
-1. **Different prize:** SEO earns a ranked position; GEO earns a citation inside a written answer.  
-2. **Different metrics:** Rank and clicks won’t tell you if ChatGPT / Perplexity / AI Overviews named you.  
-3. **Off-site weights shifted:** One shop reported doing only technical fixes, structure, and clean content — AI visibility for a B2B client went from 0 to ~18, and they became the 2nd most mentioned brand on tracked prompts. What felt *new* was consistent brand info on directories and listing sites.  
-4. **Overlap, not identity:** One comment claimed ~**80%** of sources AI assistants cite are *not* in Google’s top 10 for the same prompt. Another anecdote: ChatGPT recommended a law firm; Googling “truck accident lawyer Denver” put that firm near the bottom of page five.
+1. **Different prize:** SEO earns a ranked position, whereas GEO earns a citation inside a generated answer.
+2. **Different metrics:** Rank and clicks will not tell you whether ChatGPT, Perplexity, or AI Overviews named your brand.
+3. **Shifting off-site weights:** One agency reported doing only technical fixes, site structure, and clean content for a B2B client—AI visibility climbed from 0 to roughly 18, and the client became the 2nd most mentioned brand across tracked prompts. What felt genuinely different was keeping brand details consistent across directories and listing sites.
+4. **Overlap, not identity:** One commenter cited experience suggesting roughly **80%** of sources cited by AI assistants sit outside Google’s top 10 for the same query. Another shared an example where ChatGPT recommended a law firm that ranked near the bottom of page five on Google for “truck accident lawyer Denver.”
 
-Their one-liner: **LLMs aren’t search engines.** They lean on search in part, but the weighting recipe differs.
+Their summary line is blunt: **LLMs aren’t search engines.** They lean on search in part, but the weighting recipe is not the same.
 
-### Chart 2: big overlap ≠ the same job
+### Chart 2: big overlap does not mean the same job
 
 ```mermaid
 flowchart LR
@@ -78,7 +78,7 @@ flowchart LR
 
 ![Shared foundation, forked goals](../../assets/inline-geo-vs-seo-same-or-separate-02-en.jpg)
 
-Merge the camps and the fake question is “Is GEO separate from SEO?” The real one is:
+Read both camps together and “Is GEO separate from SEO?” turns out to be the wrong question. The practical distinction sits in the table below:
 
 | | Classic SEO | GEO / AI visibility |
 |---|---|---|
@@ -87,25 +87,25 @@ Merge the camps and the fake question is “Is GEO separate from SEO?” The rea
 | Shared base | Crawlability, structure, UX, content quality | Same |
 | Extra levers | Internal links, backlinks, keyword maps | Quotable passages, entity consistency, authoritative third-party mentions, platform split |
 
-That matches a direction I’ve kept in notes before: search is drifting from ten blue links toward one answer; what GEO prioritizes is content that can be **understood, extracted, and cited** — not a religion that voids SEO.
+This lines up with a view I have kept in earlier notes: search is shifting from ten blue links toward a single synthesized answer, and GEO still comes down to making content easy to **understand, extract, and cite**—not throwing out SEO.
 
-Public research rhymes with the thread’s intuition: brand mentions often correlate more strongly with AI visibility than raw backlinks; domain overlap across AI platforms is low — so “top 3 on Google” does not automatically mean “ChatGPT names you.”
+Public research points in the same direction as the thread’s intuition: brand mentions often correlate more strongly with AI visibility than raw backlinks, and domain overlap across AI platforms stays low. Ranking in Google’s top 3 does not automatically mean ChatGPT will name you.
 
-So:
+That makes both extremes easy to dismiss:
 
-- “GEO is pure scam” — too hot. The measurement object really changed.  
-- “GEO is a brand-new field; old SEO is dead” — also too hot. Without the foundation, answer engines still can’t see you.  
-- Steadier line: **GEO is SEO retargeted for answer engines, plus extra weight on entities, off-site consistency, and citability** — neither magic rebrand nor parallel universe.
+- Calling GEO a pure scam goes too far, because what you measure really has changed.
+- Calling GEO a brand-new discipline that kills old SEO also goes too far; without a solid site foundation, answer engines cannot see you either.
+- A steadier framing: **GEO is SEO retargeted for answer engines, with extra weight on entity consistency, off-site mentions, and citability**—neither a magic rebrand nor a parallel universe.
 
 ## Thread two: what’s actually working
 
-The r/SEO_LLM post skips “is GEO a new field?” and asks “what are you living on?” The consensus is blunt and useful:
+The r/SEO_LLM thread skips labels and asks what practitioners are actually living on today. The consensus is plain and useful:
 
-1. **Google is still the main traffic driver.** Several practitioners said almost the same thing: Google remains the biggest source; ChatGPT and other AI tools show up, but as a smaller slice — more **discovery channel** than replacement.  
-2. **Most strategy didn’t flip:** backlinks, search intent, topical authority, useful content, clear site structure still matter. One person said the clearest add-on is **using schema more**, plus planning **article series** instead of one-off weekly posts — builds depth and removes topic panic.  
-3. **What changed is how content is structured:** fewer generic keyword piles; more **direct answers to specific questions**, original insight, topical clusters. One commenter credited that style with ChatGPT mentions.  
-4. **Off-site is more than backlinks:** brand mentions on relevant third-party sites, communities, and niche listicles keep coming up; local shops still lean on Google Business Profile + local SEO — a ChatGPT-sourced lead is nice, but advisors care more about calls and customers than mention vanity metrics.  
-5. **Measure down to leads:** a practical GA4 path — Traffic acquisition → Session source → search `chatgpt` / `perplexity` / `copilot` / `gemini`, then inspect landing pages (often how-to and comparison). Add a “how did you hear about us?” field — people often discover you in an AI answer, then return days later via Google or typed URL, and GA4 never joins the two.
+1. **Google is still the main traffic driver.** Several practitioners repeated the same point: Google remains the largest source of visits, while ChatGPT and other AI tools bring a much smaller share—acting more as a **discovery channel** than a replacement.
+2. **Core strategy has not flipped.** Backlinks, search intent, topical authority, genuinely useful content, and clear site structure still carry the load. One practitioner noted two concrete shifts: **leaning harder on schema** and planning **article series** instead of one-off weekly posts to build topical depth and ease topic fatigue.
+3. **Writing style has shifted.** Teams are publishing fewer generic keyword walls and more **direct answers to specific questions**, backed by original insight and topical clusters. One commenter credited that exact format with earning ChatGPT mentions.
+4. **Off-site reach goes beyond backlinks.** Brand mentions on relevant third-party sites, communities, and niche listicles keep showing up. Local businesses still rely heavily on Google Business Profile and local SEO—a ChatGPT-sourced lead is welcome, yet advisors still judge success by phone calls and closed customers rather than mention counts.
+5. **Tie tracking back to leads.** One practical GA4 (Google Analytics 4) workflow: open Traffic acquisition, switch to Session source, filter for `chatgpt`, `perplexity`, `copilot`, or `gemini`, and inspect the landing pages—which are frequently how-to guides and comparison pages. Adding a “how did you hear about us?” form field also helps, since many prospects spot you in an AI answer and return days later via Google or a direct URL that GA4 cannot connect.
 
 ### Chart 3: traffic weight (field sketch from the thread)
 
@@ -117,21 +117,21 @@ pie showData
   "Other / direct" : 10
 ```
 
-One line: thread two answers thread one’s fake question with field data — **not “abandon SEO”; “the SEO foundation still feeds you, and the AI exit needs its own writing, tracking, and proof.”**
+In one line, thread two answers thread one’s false dilemma with field data: the choice is not whether to abandon SEO, because **the SEO foundation still feeds the business while the AI exit requires its own writing, tracking, and proof**.
 
 ## Thread three (r/aeo): don’t spin a new service until you admit how dirty the numbers are
 
-r/aeo asks almost the same question, but comments sound like client diligence: **new discipline? how do you sell it? how do you measure it?**
+The r/aeo discussion asks nearly the same question, but the replies sound like client diligence: **is it a separate discipline, how do you package it, and how do you measure it?**
 
-The majority answer is isomorphic:
+Most commenters landed on the same view:
 
-- **Extension, not revolution** — many put overlap at ~70–80%; keep GEO under SEO strategy with **its own report line and experiments**, don’t rush a separate retainer.  
-- **Three real differences:** ① you can appear in an answer with **zero visit**; ② **unlinked brand mentions** (forums, reviews, roundups) weigh more; ③ **engines cite different page types**, so a win on one doesn’t auto-carry.  
-- **Selling:** only break it out when the work actually changes — chasing review/forum mentions, not relabeling old content. Verticals can diverge hard (healthcare compliance was named); horizontal industries look more like SEO.
+- **Extension, not revolution:** Many estimate roughly 70–80% overlap in fundamentals, advising teams to keep GEO inside an SEO strategy with **its own reporting line and experiments** instead of rushing out a separate retainer.
+- **Three genuine differences:** First, you can appear inside an answer with **zero visits**. Second, **unlinked brand mentions** across forums, reviews, and roundups carry more weight. Third, **each engine favors different page types**, so winning on one does not carry over automatically.
+- **How to sell it honestly:** Break it out as a distinct line item only when the actual work changes—such as pursuing review and forum mentions rather than relabeling existing content. Vertical markets can diverge sharply too (healthcare compliance came up as an example), while horizontal industries stay much closer to standard SEO.
 
 ### Chart 4: same buyer questions, different pages per engine
 
-One commenter ran 12 buyer questions as a snapshot (OpenAI via API, not the ChatGPT app — treat as illustrative):
+One commenter tested 12 buyer questions as a quick snapshot (querying OpenAI through the API rather than the consumer ChatGPT app, so treat it as illustrative):
 
 ```mermaid
 flowchart TB
@@ -144,7 +144,7 @@ flowchart TB
   P --> P2[Rest: other third-party pages]
 ```
 
-Same comment draws a sharper split: **mention ≠ citation**. With search on, the model named 54 brands and cited the brand’s site for 47; with search off it named 59 and cited **none** — memory can say a name without giving a source. Dashboards that blend both into one “AI visibility score” lie.
+The same comment highlighted an even sharper split: **a mention is not a citation**. With search enabled, the model named 54 brands and linked back to the brand’s site for 47 of them; with search turned off, it named 59 brands and cited **none**—memory can recall a name without giving a verifiable source. Dashboards that fold both into a single “AI visibility score” distort what is happening.
 
 ### Chart 5: three events, don’t mash into one score
 
@@ -163,7 +163,7 @@ flowchart LR
 
 ### Chart 6: why the metrics are dirty — eight estimand problems
 
-One commenter listed eight reasons most “AI visibility / share of voice” numbers **describe your invented prompt list, not the market**:
+One skeptical commenter laid out eight structural flaws showing why most “AI visibility” or share-of-voice dashboards **describe your own handmade prompt list rather than the market**:
 
 ```mermaid
 flowchart TB
@@ -186,11 +186,13 @@ flowchart TB
   Bad --> Fix[Defensible narrow report:<br/>fixed cared-about prompts × repeated samples<br/>mentions vs citations split × label it as list-only]
 ```
 
-The skeptics finish; the pragmatists agree: don’t call it market share. Promise only — **the questions the client actually cares about, run several times, log mention vs citation separately, watch competitors appear and pages start getting cited**. Revenue tie-back is the weakest link; GA4 source dimensions plus a “how did you hear about us?” field still patch the hole.
+Once the skeptics finished, the pragmatists largely agreed: stop calling it market share. Promise only what is defensible—**take the specific questions a client cares about, run repeated samples, log mentions and citations separately, and track when competitors show up or which pages begin earning citations**. Tying any of this back to revenue remains the weakest link, leaving GA4 source filters plus a “how did you hear about us?” form field as the most practical patch.
 
 ## A practical split (for people drowning in acronyms)
 
 ![Shared first, then the GEO extras](../../assets/inline-geo-vs-seo-same-or-separate-03-en.jpg)
+
+If you want a concrete plan rather than another acronym debate, here is a four-step workflow you can run this week:
 
 ### Chart 7: a workflow you can run this week
 
@@ -203,24 +205,24 @@ flowchart TB
   S1 --> S2 --> S3 --> S4
 ```
 
-1. **Fix the SEO foundation first:** crawlable, clear IA, page experience, content that states answers. The B2B case in thread one moved AI visibility mostly with that; thread two confirms Google is still the main engine.  
-2. **Add GEO-specific moves:** entity consistency across site / directories / wiki-like pages, short extractable answer blocks, authoritative third-party mentions and listicle presence, platform-by-platform citation checks (AI Overviews ≠ ChatGPT ≠ Perplexity); prefer topical series over scattershot keyword posts; respect engine skew (OpenAI leaning on first-party product pages, Perplexity leaning on listicles).  
-3. **Split dashboards, land on money:** keep rank/click for SEO; GEO uses “fixed cared-about prompts × repeated samples × mention/citation split” — and say aloud that it only describes that list; verify AI landings in GA4 by source; patch attribution with a form self-report; watch leads and closes, not mention dashboards alone.  
-4. **Ignore acronym racketeering:** “Learn GEO or die / old SEO is worthless” usually sells fear. “Change nothing” ignores the citation funnel. Thread three adds: don’t carve the same work into a “GEO service” for another retainer — unless the deliverable actually changed.
+1. **Fix the SEO foundation first:** keep the site crawlable, sharpen IA (information architecture) and page experience, and write clear answers. The B2B case in thread one lifted AI visibility mostly on this foundation alone, and thread two confirms Google still carries the bulk of traffic.
+2. **Add GEO-specific moves:** keep entity details consistent across your own site, directories, and wiki-style pages; include short, extractable answer blocks; earn authoritative third-party mentions and listicle coverage; and inspect citations platform by platform, since AI Overviews, ChatGPT, and Perplexity each behave differently. Favor topical series over scattered keyword posts, and account for engine skew—such as OpenAI leaning heavily on first-party product pages while Perplexity leans on listicles.
+3. **Split dashboards and tie back to money:** track rankings and clicks on the SEO dashboard, while running repeated samples on a fixed set of priority prompts for GEO—logging mentions and citations separately and stating explicitly that the numbers describe only that list. Check AI landing pages in GA4 by source, patch attribution with self-reported form fields, and judge performance by leads and closed deals rather than mention charts alone.
+4. **Ignore acronym racketeering:** anyone claiming “learn GEO or die, old SEO is worthless” is usually selling fear, while claiming “nothing needs to change” ignores the citation funnel. Thread three adds one more check: avoid splitting the same work into a separate “GEO service” just to bill another retainer unless the deliverables actually change.
 
-The first OP asked whether GEO and SEO are separate. The best answer in that thread is the compromise said clearly:
+Returning to the first OP’s question—are GEO and SEO separate?—the strongest answer in the thread was a clear compromise:
 
-> The technical base is shared — crawlability, structured data, experience still matter. The outcome is different — a good ranking does not carry over on its own.
+> The technical base is shared, so crawlability, structured data, and page experience still matter. The outcome is different, so a strong ranking does not automatically become a citation.
 
-Thread two adds the street version:
+Thread two adds the street-level view:
 
-> Google still feeds you; AI is already a discovery door — write more like answers, earn off-site mentions, and prove it with leads, not a new religion.
+> Google still feeds you, while AI is already a discovery door—write more like direct answers, earn off-site mentions, and prove results with leads rather than switching religions.
 
-Thread three adds the cold version:
+Thread three closes with the coldest reality check:
 
-> Most “AI visibility” isn’t market share; at best it’s a sampled log of the prompts you care about — and mentions still aren’t citations.
+> Most “AI visibility” scores are not market share; at best they are sampled logs of the prompts you care about, and mentions still are not citations.
 
-Not a new religion. Same content supply chain — **with one more exit that has to be measured on its own (and the measurement is dirty).**
+This is not a new religion. It is the same content supply chain—**with one additional exit that has to be measured on its own, even though the measurement is still messy**.
 
 ## Related posts
 

@@ -1,6 +1,6 @@
 ---
 title: 'The New Stack: OpenClaw at One—Chief Architect Vincent Koc'
-description: 'Warelay→foundation; Meta Muse copies the same workspace filenames; Enterprise + ClawScan; 2.0 friction cuts and Multiplayer. Open-source personal agents ≠ hosted consumer apps.'
+description: 'OpenClaw chief architect Vincent Koc reflects on year one: moving to a foundation, Meta Muse adopting its workspace filenames, ClawScan, and Multiplayer.'
 pubDate: '2026-11-27'
 heroImage: '../../assets/cover-tns-openclaw-year-one-vincent-koc-en.jpg'
 tags: ['OpenClaw', 'Agent', '开源']
@@ -10,43 +10,43 @@ translationKey: 'tns-openclaw-year-one-vincent-koc'
 
 Source: [OpenClaw at one: its chief architect on a year of explosive growth…](https://thenewstack.io/openclaw-vincent-koc-interview/) (The New Stack · Paul Sawers · 2026-11-24)
 
-On the anniversary of Warelay’s first commit, The New Stack talks with OpenClaw Foundation chief architect Vincent Koc—lobster fever to enterprise pilots, Meta Muse’s filename homage to Multiplayer.
+On the first anniversary of Warelay’s initial commit, The New Stack spoke with OpenClaw Foundation chief architect Vincent Koc. The conversation traces a wild year—from early “lobster fever” to enterprise pilots, Meta Muse mirroring OpenClaw’s workspace filenames, and the push toward Multiplayer collaboration.
 
-## One year: relay → foundation
+## One year: from relay to foundation
 
 ![Personal agent vs enterprise governance](../../assets/inline-tns-openclaw-year-one-vincent-koc-01.jpg)
 
-2025-11-24: Peter Steinberger ships Warelay—WhatsApp remote control for your machine. Brief Clawd (Anthropic politely asks for a rename), Moltbot, then OpenClaw by late January 2026. February: Peter joins OpenAI; the project goes independent foundation. July: foundation staffed, Koc as chief architect. Sponsors/participants include OpenAI, GitHub, Nvidia; maintainers from Microsoft, Tencent, Atlassian. The pitch: independent, open source, not VC-backed—“another Linux / Mozilla.”
+The timeline starts on 2025-11-24, when Peter Steinberger shipped Warelay to remote-control his local machine over WhatsApp. The project briefly ran as Clawd until Anthropic politely asked for a rename, moved to Moltbot, and finally settled on OpenClaw in late January 2026. In February, Peter joined OpenAI and the project transitioned toward an independent foundation; by July, the foundation was staffed with Koc as chief architect. Sponsors and participants include OpenAI, GitHub, and Nvidia, alongside maintainers from Microsoft, Tencent, and Atlassian. Its appeal is often summed up in four traits—independent, open source, and not VC-backed (venture-capital backed)—making it feel like “another Linux or Mozilla.”
 
 ## Meta Muse: heavily inspired, filenames intact
 
-Muse is sold as a personal agent for everyone. Vibecode’s CEO screenshots Muse comparing its workspace to OpenClaw: `SOUL.md`, `MEMORY.md`, `USER.md`, `IDENTITY.md`, `TOOLS.md`, `HEARTBEAT.md`, `AGENTS.md`, `BOOTSTRAP.md`. Nat Friedman: built from scratch, but heavily inspired—and “Peter got those things exactly right.”
+Big tech quickly noticed the pattern too. Meta’s Muse is pitched as a personal AI agent for everyone, and a screenshot shared by Vibecode’s CEO showed Muse comparing its own workspace structure directly to OpenClaw’s filenames: `SOUL.md`, `MEMORY.md`, `USER.md`, `IDENTITY.md`, `TOOLS.md`, `HEARTBEAT.md`, `AGENTS.md`, and `BOOTSTRAP.md`. Nat Friedman noted that Muse was built from scratch while acknowledging it was heavily inspired by OpenClaw, adding that “Peter got those things exactly right.”
 
-Koc is relieved the spotlight and lobster fever cooled so they can ship product.
+Koc actually feels relieved. Once the hype and lobster fever cool down, the team can focus on shipping product.
 
 ## Why he got hooked
 
-At Comet he installed it for curiosity: buggy, yet used for days. It could rewrite itself on instruction; more importantly it felt like chatting a mate on WhatsApp, not “talking to an agent.” He started by filing security issues, became #2 contributor, then full-time. Peter still shapes engineering direction.
+Koc first installed the project out of curiosity while working at Comet. Early builds were buggy, yet he kept using it for days straight. It could rewrite its own code on command, and just as importantly, it felt right—more like messaging a friend on WhatsApp than “talking to an agent” inside ChatGPT or Claude. He first caught the team’s attention by reporting security bugs, rose to become the #2 code contributor, and eventually joined the foundation full-time. Peter remains deeply involved in shaping engineering direction.
 
-## Enterprise: Autopilot, NemoClaw, ClawScan
+## Enterprise: Autopilot, NemoClaw, and ClawScan
 
-Microsoft’s Scout (later Copilot-family **Autopilot**) wraps OpenClaw with identity and compliance and upstreamed policy-conformance. Nvidia’s NemoClaw adds OpenShell. The Foundation’s **OpenClaw Enterprise** (open, self-hosted, vendor-neutral, pre-1.0) centers a Control Plane for multi-tenancy, permissions, isolation; Slack/WhatsApp/etc. moved to plugins—unused means uninstalled.
+As personal agents enter workplaces, governance and security become non-negotiable. Microsoft’s Scout (later folded into the Copilot-family **Autopilot**) layered identity and compliance onto OpenClaw and upstreamed policy-conformance work. Nvidia’s NemoClaw paired it with OpenShell. The Foundation also introduced **OpenClaw Enterprise**—an open, self-hosted, vendor-neutral pre-1.0 release built around a Control Plane for multi-tenancy, permissions, and isolation. Channels like Slack and WhatsApp were split into plugins so teams never have to install integrations they do not use.
 
-Skill scanning is sobering: VirusTotal / static analysis / SkillSpector rarely agree—only **0.69%** flagged by all three; **81.9%** by just one. Signals merge into ClawScan plus provenance. Enterprises first reacted like early ChatGPT bans; usage now includes Fortune 100 and governments. Next hard problem: personal vs work agents sharing calendars without leaking org boundaries—Koc doesn’t want an ecosystem lock-in world where agents can’t collaborate.
+Research into skill security delivered a sobering finding. Across public skills, VirusTotal, static analysis, and SkillSpector rarely agreed: only **0.69%** of flagged skills were caught by all three, while **81.9%** were flagged by just one. The team merged those signals into ClawScan and published both the dataset and provenance data. Enterprise attitudes shifted alongside it—moving from early ChatGPT-style “shut it down, it’s dangerous” bans to active use inside Fortune 100 firms and governments. The next tough challenge is letting personal and work agents coordinate something like a calendar without leaking across organizational lines. Koc wants no part of an ecosystem lock-in world where agents cannot collaborate across vendors.
 
 ## Next: less friction, not Muse
 
 ![Multiplayer shared agent](../../assets/inline-tns-openclaw-year-one-vincent-koc-02.jpg)
 
-Since 2.0, the push is click-and-go: install, configure, optional local model. Not a Muse-style hosted consumer app—open source, you keep infra/model/control. **Multiplayer**: many people steer one agent with shared context (~50 people already inside the Foundation). 3.0 is fuzzy; the rule isn’t: **whatever slows building OpenClaw gets fixed next and given back.**
+Since 2.0, the priority has been click-and-go onboarding—smoothing installation, setup, and optional local models. What OpenClaw will not become is a hosted consumer app like Muse: it stays open source, avoids running users’ infrastructure, and leaves where it runs and which model it uses in your hands. Another focus is **Multiplayer**, where multiple people steer one agent with shared context—already used daily by around 50 people inside the Foundation. While 3.0 remains open-ended, the rule guiding it is clear: **whatever slows down building OpenClaw gets fixed next and given back to the community.**
 
 ## Steal this
 
-1. The workspace markdown kit is now a validated product mental model.  
-2. Open personal agent ≠ hosted consumer; governance, plugins, scanning are the enterprise ticket.  
-3. No security silver bullet—merge signals.  
-4. Personal/work agent boundaries beat another skill.  
-5. Dogfood drives the roadmap.
+1. The workspace markdown kit has been validated by big-tech adoption as a workable product mental model.
+2. Open-source personal agents and hosted consumer apps are different paths; governance, plugins, and scanning are the price of entry for enterprises.
+3. There is no security silver bullet—combining multiple scanning signals beats trusting any single scanner.
+4. Defining clean boundaries between personal and work agents is a harder problem than adding yet another skill.
+5. Let dogfooding (using the product internally first) drive the roadmap.
 
 ## Related posts
 

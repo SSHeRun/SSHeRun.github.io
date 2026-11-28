@@ -1,6 +1,6 @@
 ---
 title: 'TuringPost: 25 Ways to Make VLA Robots Faster'
-description: 'Latency hides in the model, action generation, gaps between chunks, and device hops. Faster inference ≠ faster reaction ≠ shorter tasks—pick RTC, cache, OFT, or edge split by bottleneck.'
+description: '25 ways to speed up VLA robots across four bottlenecks: model internals, action generation, chunk gaps, and device hops. Match each fix to the bottleneck.'
 pubDate: '2026-11-27'
 heroImage: '../../assets/cover-turing-25-ways-vla-robots-faster-en.jpg'
 tags: ['Agent', '工程', '产品']
@@ -10,44 +10,48 @@ translationKey: 'turing-25-ways-vla-robots-faster'
 
 Source: [25 Ways to Make VLA Robots Faster](https://www.turingpost.com/p/ways-to-make-vla-robots-faster) (Turing Post · Alyona Vert. · 2026-11-22)
 
-Mid-reach, the target moves—and the camera frame your next action chunk was built on is already stale. VLA slowness is not only “the model is slow”; often the robot is **waiting** on the model. TuringPost buckets 25 speedups by where time disappears.
+Mid-reach, the target shifts—and by the time the next action chunk comes back, the camera frame it was computed from is already stale. When a VLA (vision-language-action) robot feels sluggish, the model itself is only part of the story; often the robot is simply **waiting** on the model. TuringPost groups 25 acceleration methods into four buckets based on where time actually disappears.
 
 ## Three kinds of “fast”
 
 ![Dynamic grasp and stale observations](../../assets/inline-turing-25-ways-vla-robots-faster-01.jpg)
 
-- **Faster inference** — a shorter model call  
-- **Faster reaction** — fresh observations change motion sooner  
-- **Shorter tasks** — more completed work per unit time (path speed, fewer stops)
+Before optimizing anything, separate three metrics that are easy to conflate:
 
-They are not the same. VLALagBench: on some moving-target tasks, **100 ms** of delay nearly halves success. Async recovers some loss—and can mean more inference requests.
+- **Faster inference** means each individual model call finishes sooner.
+- **Faster reaction** means fresh observations change the robot’s motion earlier.
+- **Shorter tasks** mean completing more work per unit time through faster paths and fewer pauses.
+
+Those three are not the same thing. On VLALagBench, adding **100 ms** of delay to certain moving-target tasks nearly cuts success in half. Asynchronous execution recovers some of that drop, though it can also generate more inference requests.
 
 ## A. Inside the model (1–6)
 
-APS-VLA learns which visual tokens to keep (~137→93 ms, success roughly flat). ActPrune drops patches from the last action chunk—OpenVLA-OFT up to 1.61×, π0.5 barely moves. EfficientVLA prunes layers/tokens/caches (~1.93×). **VLA-Cache** reuses visual KV across frames, no training, up to ~1.7× CUDA. QuantVLA mainly shrinks memory; SmolVLA starts small (~450M, 64 tokens/image).
+The first group trims compute inside the model itself. APS-VLA learns which visual tokens to keep, dropping latency from around 137 ms to 93 ms while holding success roughly flat. ActPrune uses the previous action chunk to prune image patches, reaching up to 1.61× on OpenVLA-OFT while barely moving π0.5 because its streaming action head still dominates compute. EfficientVLA prunes layers, tokens, and caches together for roughly 1.93×. **VLA-Cache** reuses visual KV (key-value) caches across frames without retraining, reaching up to roughly 1.7× on CUDA. QuantVLA focuses mainly on shrinking memory, whereas SmolVLA starts from a small backbone of about 450M parameters and 64 tokens per image.
 
 ## B. While moving (7–14): overlap beats another 10% FLOP
 
-RTC overlaps the next prediction with current execution and freezes the committed prefix—the call can get slower while tasks finish faster because the arm stops less. TT-RTC bakes that into training. DASH runs backbone and action head on separate clocks (~20 Hz across sizes). PTS speeds along the same path. VLASH trains for where the arm will be when inference returns; A2C2 corrects with a small head on fresh observations.
+Even fast single calls stall out if the arm pauses between action chunks. RTC overlaps the next inference call with ongoing execution while freezing the committed prefix—even if the model call itself slows down slightly, the task finishes faster because the arm stops less. TT-RTC bakes committed actions directly into training to save compute at inference. DASH decouples the slow backbone and fast action head onto separate clocks, keeping control around 20 Hz across backbone sizes. PTS moves faster along the same trajectory, VLASH trains with time offsets for where the arm will be when inference returns, and A2C2 adds a small correction head that reads fresh observations.
 
 ## C. Action generation (15–20)
 
 ![Cloud–edge split and scheduling](../../assets/inline-turing-25-ways-vla-robots-faster-02.jpg)
 
-Zora retrieves trajectory drafts; VSpark does speculative decoding. OpenVLA-OFT predicts continuous chunks in parallel (~26× throughput class). SnapFlow distills multi-step flow to one step—better success than naively sampling once. FlashVLA streams buffered chunks at ≥30 Hz in the wild. Caveat: FAST’s training win ≠ inference win; some flow VLAs already tolerate one-step sampling—**try the simple baseline before distillation**.
+The third bottleneck sits inside action decoding. Zora retrieves similar trajectories as drafts, while VSpark applies speculative decoding. OpenVLA-OFT predicts continuous action chunks in parallel for roughly 26× throughput. SnapFlow distills multi-step flow down to a single step, holding success better than naively sampling once. FlashVLA streams buffered chunks at ≥30 Hz on real hardware. Two cautions apply here: FAST’s training speed does not automatically translate into faster inference, and some flow VLAs already tolerate single-step sampling—**test the simple baseline before reaching for distillation**.
 
-## D. Robot ↔ server (21–25)
+## D. Between robot and server (21–25)
 
-ULAP fills gaps with a local predictor (−70%+ remote calls). Robion overlaps VL/action stages across requests and prioritizes near-deadline work. Handover tries local first—great request cuts on short suites, painful success drops on Long. CloudEdgeVLA keeps control local with slightly stale cloud semantics; ComVLA ships a bandwidth-limited token subset.
+Once inference moves off the robot, round trips and shared-GPU contention take over. ULAP fills gaps with a local predictor, cutting remote calls by 70%+. Robion overlaps vision-language and action stages across requests on shared GPUs and prioritizes near-deadline work. Handover tries local execution first and escalates to the cloud on failure, cutting requests sharply on short suites while risking steep success drops on Long suites. CloudEdgeVLA keeps control local while feeding slightly stale cloud semantics, and ComVLA adapts to bandwidth by sending a selected subset of visual tokens.
 
 ## Steal this order
 
-1. **Locate the four buckets** (model / generate / inter-chunk / network)  
-2. **Start with no-train or orchestration**: cache, async RTC, one-step flow  
-3. **Then** distill, retrieve, edge-split  
-4. **Report three numbers together**: observation→action-that-uses-it, task time, success (plus network tails when remote)
+Putting these methods into practice works best in four steps:
 
-Overlapping execution often beats shaving FLOPs—the same lesson as software agents that shouldn’t leave the user waiting.
+1. **Locate the four buckets**—measure whether time is lost inside the model, during action generation, in inter-chunk gaps, or across network hops.
+2. **Start with training-free or orchestration wins**, such as cache reuse, async RTC, and a one-step flow baseline.
+3. **Layer on heavier changes next**, including distillation, trajectory retrieval, or edge-cloud splitting.
+4. **Report three numbers together**: latency from an observation to the action that uses it, total task time, and success rate—plus network tail latency whenever inference runs remotely.
+
+Overlapping execution cleanly often pays off more than shaving another slice of FLOPs (floating-point operations)—the same principle behind keeping software agents from leaving users waiting.
 
 ## Related posts
 
