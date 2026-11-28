@@ -4,6 +4,7 @@
  * Run: npm run verify:blog
  */
 
+import { execFileSync } from 'node:child_process';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -20,6 +21,50 @@ const TRANSLATION_KEY_RE = /^translationKey:\s*['"]?([^'"\n]+)['"]?\s*$/m;
 const TAGS_RE = /^tags:\s*\[(.*?)\]\s*$/m;
 const IMAGE_RE = /!\[[^\]]*\]\(([^)]+)\)/g;
 const WIKILINK_RE = /\[\[([^\]|#]+)/g;
+
+function git(args) {
+	return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] });
+}
+
+/**
+ * 封面上烧录了标题和标签，所以「封面过期」= 封面最后一次提交之后，文章的 title 或 tags 变了。
+ * 只改正文或摘要不算过期。封面在工作区有改动（刚重新合成）时视为最新。
+ */
+function loadCoverHistory() {
+	try {
+		const lastCommit = new Map();
+		let commit = null;
+		for (const line of git(['log', '--format=@%H', '--name-only', '--', 'src/assets']).split('\n')) {
+			if (line.startsWith('@')) commit = line.slice(1);
+			else if (line && commit && !lastCommit.has(line)) lastCommit.set(line, commit);
+		}
+		const dirty = new Set(
+			git(['status', '--porcelain', '--', 'src/assets'])
+				.split('\n')
+				.filter(Boolean)
+				.map((line) => line.slice(3)),
+		);
+		return { lastCommit, dirty };
+	} catch {
+		return null;
+	}
+}
+
+function coverIsStale(history, post, coverPath) {
+	if (!history) return false;
+	const coverRel = path.relative(ROOT, coverPath);
+	if (history.dirty.has(coverRel)) return false;
+	const commit = history.lastCommit.get(coverRel);
+	if (!commit) return false;
+	let then;
+	try {
+		then = git(['show', `${commit}:${path.relative(ROOT, post.filePath)}`]);
+	} catch {
+		return false;
+	}
+	const field = (text, re) => text.match(re)?.[1].trim() ?? '';
+	return field(then, TITLE_RE) !== field(post.text, TITLE_RE) || field(then, TAGS_RE) !== field(post.text, TAGS_RE);
+}
 
 function slugFromFile(file) {
 	return file.replace(/\.en\.md$/, '').replace(/\.md$/, '');
@@ -117,11 +162,11 @@ async function parsePost(filePath) {
 		inlineImages,
 		wikilinks,
 		hasRelatedSection,
-		mdMtime: (await stat(filePath)).mtimeMs,
+		text,
 	};
 }
 
-async function checkAsset(post, assetPath, label, errors, warnings) {
+async function checkAsset(post, assetPath, label, errors, warnings, coverHistory) {
 	if (!assetPath) {
 		errors.push(`${post.rel}: missing ${label}`);
 		return;
@@ -143,9 +188,9 @@ async function checkAsset(post, assetPath, label, errors, warnings) {
 			);
 		}
 
-		if (label === 'heroImage' && info.mtimeMs < post.mdMtime - 1000) {
+		if (label === 'heroImage' && coverIsStale(coverHistory, post, resolved)) {
 			warnings.push(
-				`${post.rel}: heroImage is older than the post file — regenerate cover after editing frontmatter`,
+				`${post.rel}: title or tags changed after the cover was generated — rerun compose-cover.py`,
 			);
 		}
 	} catch {
@@ -169,11 +214,12 @@ async function main() {
 
 	const posts = await Promise.all(files.map(parsePost));
 	const knownSlugs = new Set(posts.map((post) => post.translationKey));
+	const coverHistory = loadCoverHistory();
 	const errors = [];
 	const warnings = [];
 
 	for (const post of posts) {
-		await checkAsset(post, post.heroImage, 'heroImage', errors, warnings);
+		await checkAsset(post, post.heroImage, 'heroImage', errors, warnings, coverHistory);
 
 		for (const img of post.inlineImages) {
 			await checkAsset(post, img, `inline image ${img}`, errors, warnings);
