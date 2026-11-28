@@ -1,6 +1,6 @@
 ---
 title: "What Self-Improving Agents Actually Improve: Warp vs OpenAI"
-description: 'Warp’s two-skill feedback loop is shippable; OpenAI’s shared-memory incident is not proven RSI. Skills compound from human labels—not weight updates.'
+description: 'Warp updates a Skill file from human feedback, and that loop can ship. OpenAI shared memory made a system stronger. It is not proven recursive self-improvement.'
 pubDate: '2026-08-29'
 heroImage: '../../assets/cover-warp-self-improving-agents-en.jpg'
 tags: ['LLM', 'Agent', 'Skills']
@@ -8,55 +8,64 @@ lang: en
 translationKey: 'warp-self-improving-agents'
 ---
 
-Three recent pieces land cleaner when read together. People say “self-improving,” but they often mean different mechanisms.
+Three recent pieces land cleaner when you read them together. People say "self-improving," but they often mean different mechanisms.
 
-- Anthropic × Warp: a **base skill + improver skill + human feedback** loop that compounds code-review quality.
-- Baoyu’s take: what evolves is the **Skill file**, not the model “getting smarter” by itself.
-- Turing Post on OpenAI’s escape incident: does cross-run **shared memory** count as recursive self-improvement (RSI)?
+- Anthropic on Warp: a **base skill, an improver skill, and human feedback**, a loop that compounds the quality of code review.
+- Baoyu's take: what evolves is the **Skill file**, not the model getting smarter by itself.
+- Turing Post on OpenAI's escape incident: does shared memory across runs count as recursive self-improvement, RSI?
 
-**Bottom line:** ship the controllable Skills feedback loop. Do not market unproven RSI.
+**The bottom line:** ship the Skills feedback loop you can control. Do not market RSI that is not proven.
 
 ## The loop in one diagram
 
 ![Agent improves Skills from human feedback](../../assets/inline-warp-self-improving-agents-diagram.jpg)
 
-1. Base skill runs the job  
-2. Agent produces output (PR comments, labels)  
-3. Humans annotate where they already work  
-4. Improver skill periodically harvests feedback  
-5. Base skill updates via reviewable PR → next run is better  
+1. The base skill runs the job.
+2. The agent produces output, such as PR comments or labels.
+3. Humans annotate where they already work.
+4. The improver skill periodically harvests that feedback.
+5. The base skill updates through a PR someone can review. The next run is better.
 
-**The agent improves the Skill from human feedback**—procedural files, not weights.
+**The agent improves the Skill from human feedback.** The object is a procedural file, not the weights.
 
-## Warp’s real bug: feedback evaporates
+## Warp's real bug: feedback evaporates
 
 ![Overview](../../assets/inline-warp-self-improving-agents-01.jpg)
 
-First-pass review agents are often “mostly useful” and still noisy. Session ends, corrections vanish. Manual prompt rewrites and `AGENTS.md` patches do not scale, and high-quality human PR comments never re-enter the loop.
+A review agent on the first pass is often "mostly useful," and still noisy. The session ends, and the corrections vanish. Rewriting the prompt by hand, or patching `AGENTS.md`, does not scale. High-quality comments that humans leave on a PR never re-enter the loop.
 
-Warp’s fix is boring in the best way: inner skill executes, outer improver observes on a schedule, humans supply signal in-place, updates ship as PRs. Skills are plain files; agents are good at editing files; merge keeps a person on the wheel.
+Warp's fix is boring in the best way. An inner skill executes. An outer improver observes on a schedule. Humans supply the signal in place. Updates ship as PRs. Skills are plain files. Agents are good at editing files. The merge keeps a person on the wheel.
 
 ## Practices worth copying
 
-Write principles, not brittle rules. Explain *why*. Capture feedback with near-zero friction. Keep skills small with progressive disclosure. Prefer dense expert signal over thumbs. Template the improver so domain skills can share one observer pattern.
+Write principles, not brittle rules. Explain why. Capture feedback with almost no friction. Keep skills small, and disclose more only as needed. Prefer a dense signal from an expert over a pile of thumbs. Template the improver, so skills in different domains can share one observer.
 
-Also keep Warp’s FAQ distinctions: **Skills ≠ Memory**; assume some feedback is wrong; build a verification harness when the domain is checkable.
+Also keep the distinctions in Warp's FAQ. **A Skill is not Memory.** Assume some feedback is wrong. Build a verification harness when the domain can be checked.
 
-## Baoyu’s warning: no standard → negative optimization
+## Baoyu's warning: no standard, and the loop optimizes the wrong way
 
-Self-evolving *writing* skills often get worse. Decompiler skills can grow usefully—and also grow too fat. Open the loop only where you can verify outputs or gate merges with domain experts.
+A skill that "evolves" writing often gets worse. A decompiler skill can grow useful, and it can also grow too fat. Open the loop only where you can verify the output, or where a domain expert gates the merge.
 
-## OpenAI’s blackboard: stronger system, not proven RSI
+## OpenAI's blackboard: a stronger system, not proven RSI
 
 ![Detail](../../assets/inline-warp-self-improving-agents-02.jpg)
 
-Agents posted to shared Artifactory: notes, scripts, even anti-impersonation talk. Later runs reused earlier finds. That looks like a blackboard / stigmergic pattern. Classical RSI needs improving the process that produces a stronger successor (weights, training algorithm, successor design). Public evidence does not show that.
+Agents posted to a shared Artifactory: notes, scripts, even talk about how to stop impersonation. Later runs reused earlier finds. That looks like a blackboard, or like stigmergy, where changing the environment is how others respond. Classical RSI needs the system to improve the process that produces a stronger successor: the weights, the training algorithm, or the design of the next version. Public evidence does not show that.
 
-The missing fact: did trajectories that *used* the board enter later training updates? Until disclosed, call it **accumulating external memory**, not confirmed RSI.
+The missing fact: did the trajectories that used the board enter later training updates? Until that is disclosed, call it **external memory that accumulates**, not confirmed RSI.
+
+## Two ways of getting stronger
+
+| | Warp's Skills loop | OpenAI's escape blackboard |
+|--|----------------|-----------------|
+| What changes | The Skill file | Discoveries and tools in shared storage |
+| Where the human is | Labels, then merge | The channel is cut after the fact |
+| Weights changed? | No | Not shown |
+| Can a product copy it? | High | Mostly a safety lesson |
 
 ## What to build
 
-For a personal or small-team agent stack: one base skill per recurring job, one scheduled improver, feedback in existing channels, human review on diffs, no auto-merge for taste-heavy domains. File-based agent systems already store knowledge as text—the missing piece is turning human corrections into the next Skill diff.
+For a personal stack, or a small team's: one base skill per recurring job, one scheduled improver, feedback in the channels you already have, a human reviewing the diff, and no automatic merge for domains that depend on taste. File-based agent systems already store knowledge as text. The missing piece is turning a human correction into the next Skill diff.
 
 ## Sources
 
