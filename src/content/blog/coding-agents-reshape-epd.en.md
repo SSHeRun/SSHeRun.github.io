@@ -1,6 +1,6 @@
 ---
 title: 'How coding agents reshape engineering, product, and design'
-description: 'Coding agents made writing code strangely easy. What happens to EPD roles? From "the PRD is dead" to a new split: builders vs reviewers.'
+description: 'Coding agents made writing code strangely easy. The PRD conveyor died, but writing requirements down did not. Roles are splitting into builders and reviewers.'
 pubDate: '2026-04-02'
 heroImage: '../../assets/cover-coding-agents-reshape-epd-en.jpg'
 tags: ['Agent', '产品', '组织']
@@ -14,7 +14,7 @@ translationKey: 'coding-agents-reshape-epd'
 
 ## The claim
 
-EPD in a software company — engineering, product, design — exists to make good software. The roles differ. The goal does not: ship functional software that solves a business problem and that people use. The output, in the end, is code.
+EPD in a software company means engineering, product, and design. It exists to make good software. The roles differ. The goal does not. Ship functional software that solves a business problem, and that people actually use. The output, in the end, is code.
 
 **Coding agents suddenly made writing that code strangely easy.** So how do the roles move?
 
@@ -22,101 +22,93 @@ EPD in a software company — engineering, product, design — exists to make go
 
 ## What happens to the process
 
-- **The PRD is dead** — the old PRD → mock → code conveyor belt is over
-- **The bottleneck moved from implementation to review** — generating code is cheap; review is the new queue
-- **Long live the PRD** — the *process* died; the need to write down requirements did not
+The old conveyor is over. A PRD, then a mock, then code. In that sense, the PRD is dead.
+
+Generating code is cheap. The bottleneck moved from implementation to review. Review is the new queue.
+
+The process died. The need to write the requirements down did not. In that sense, long live the PRD.
 
 ## What happens to roles
 
 ### Generalists are more valuable than they used to be
 
-People with a decent feel for product, engineering, *and* design have always been valuable. With coding agents they thrive.
+People with a decent feel for product, for engineering, and for design have always been valuable. With coding agents, they thrive.
 
-**Why**: communication is the hardest part of almost everything. One person who can do product, design, and engineering is faster than a team of three because the coordination tax disappears. Implementation used to be the bottleneck, so even a generalist still had to talk to other people to finish. Now they only have to talk to an agent.
+The reason is communication. Communication is the hardest part of almost everything. One person who can do product, design, and engineering is faster than a team of three, because the cost of coordinating disappears. Implementation used to be the bottleneck, so even a generalist still had to talk to other people to finish. Now they only have to talk to an agent.
 
 ### Using coding agents is not optional
 
-Implementation cost collapsed. Using the tools is table stakes. People who are good with coding agents can finish more alone:
+The cost of implementation collapsed. Using these tools is the baseline. People who are good with coding agents can finish more on their own.
 
-- PMs can stay in a prototype to test an idea instead of writing a spec and waiting
-- Designers can iterate in code, not only in Figma
-- Engineers can spend time on systems thinking instead of implementation
+A product manager can stay inside a prototype and test an idea, instead of writing a spec and then waiting. A designer can iterate in the code, not only in Figma. An engineer can spend the time on systems thinking, instead of on implementation.
 
-### Good PMs get better; bad PMs get worse
+### Good product managers get better, and bad ones get worse
 
-Good product taste is more valuable than ever — you can make something actually useful. Bad product taste wastes more than ever.
+Good product taste is more valuable than it used to be. You can make something that is actually useful. Bad product taste wastes more than it used to.
 
-A bad idea used to die in a doc. Now it can show up as a prototype of a useless or half-thought feature. Those prototypes still need review — engineering, product, design all have to look. That eats time and attention. And the inertia to ship is stronger ("it's already built — just merge it"). The product gets worse or fatter.
+A bad idea can now show up as a prototype. That prototype shows a feature that is useless, or a feature that was only half thought through. Those prototypes still need review. Engineering, product, and design all have to look. That eats time and attention. The pull to ship is stronger, too. It is already built, so just merge it. The product can get worse because of that, or it can get fatter.
 
-### Systems thinking is the skill to grind
+### Systems thinking is the skill to work on
 
-In a world where execution is cheap, systems thinking is the real differentiator. Build a clear mental model of your domain:
+In a world where execution is cheap, systems thinking is the real difference. Build a clear mental model of the domain you are in.
 
-- **Engineering**: how you would design services, APIs, and the database
-- **Product**: what users actually need, not what they say they want
-- **Design**: why something *feels* right when you use it
+In engineering, that model is how you would design the services, the APIs, and the database. In product, it is what users actually need, rather than what they say they want. In design, it is why something feels right when you look at it and when you use it.
 
-Systems thinking was always important. What changed is implementation cost. Making a thing is easier than it has ever been — that does not mean the thing is good. Good systems thinking lets you be right *before* you start, and sharper when you review someone else's work.
+Systems thinking was always important. What changed is the cost of implementation. Making a thing is easier than it has ever been. That does not mean the thing is good. Good systems thinking lets you get the direction right before you start. It also makes you sharper when you review someone else's work.
 
 ### Everyone needs product sense
 
-A coding agent still needs someone to tell it what to do. If you tell it the wrong thing, you are manufacturing review trash for other people.
+A coding agent still needs a person to tell it what to do. If you tell it the wrong thing, you are making more trash for other people to review.
 
-Knowing what to ask the agent to do — product sense — is a baseline requirement, or you drag the org. That applies to engineering, design, and (obviously) product.
+Knowing what to ask the agent to do, which is product sense, is a baseline. Without it, you drag the organization. That applies to engineering. It applies to design. It obviously applies to product.
 
 ### The bar for specialization went up
 
-You need to use coding agents. You need product sense. Roles are blending.
+You need to use coding agents. You need product sense. The roles are blending.
 
-Specialization still has a place. A senior engineer who lives in system architecture is still valuable. So is a PM who never learned vibe coding but has a razor-clear model of the customer problem and what to do. So is a designer who can understand and design journeys and interaction.
+Specialization still has a place. A senior engineer who stays with system architecture is still valuable. So is a product manager who never learned to code by feel, but who has a very clear model of the customer's problem and of what to do. So is a designer who can understand a journey and design the interaction.
 
-The bar is just much higher. You have to be excellent in your domain *and* review extremely fast *and* communicate extremely well. There will not be many of these seats in any company.
+The bar is just much higher. You have to be excellent in your own domain, and you have to review extremely fast, and you have to communicate extremely well. Any given company will not have many of these seats.
 
-## A new split: builders vs reviewers
+## A new split: builders and reviewers
 
-Two roles are forming inside EPD.
+Two kinds of roles are forming inside EPD.
 
 ![Builders and reviewers](../../assets/inline-coding-agents-reshape-epd-02.jpg)
 
 ### Builders
 
-Decent product sense, can drive a coding agent, enough design intuition. With guardrails (test suites, component libraries) they can take a small feature from idea to production, and a large feature to a usable prototype.
+These people have decent product sense. They can drive a coding agent. They have enough design intuition. With guardrails, such as a test suite and a component library, they can take a small feature from an idea to production. They can take a large feature to a prototype that someone can use.
 
 ### Reviewers
 
-Large, complex work still needs deep EPD review. The bar is high — you have to be a top systems thinker in your domain. And you have to be fast. There is too much to review.
+Large and complex work still needs a deep review across engineering, product, and design. The bar is high. You have to be a top systems thinker in your domain. And you have to be fast. There is too much to review.
 
-### Career paths
+### How a career can go
 
-**If you are an engineer today**:
+If you are an engineer today, there are two paths. One is to work on system design until you can review an architecture calmly, and move toward being a reviewer. The other is to raise your product and design ability, and become a builder.
 
-- Grind system design until you can review architecture calmly, and move toward reviewer
-- Or raise your product and design game and become a builder
+If you do product or design, there are two paths as well. One is to build a top-tier mental model of product or of design, and mostly review. The other is to invest in coding agents, and raise your floor in engineering.
 
-**If you do product or design**:
+The interesting part is that roles are collapsing. They are starting to blend. Engineers have more time to think about product and about design. People in product and design can write code.
 
-- Build a top-tier product/design mental model and mostly review
-- Or invest in coding agents and raise your engineering floor
+## Everyone thinks their own role benefits the most, and they may all be right
 
-The interesting part: roles are collapsing. Engineers have more time to think about product and design. Product and design can write code.
+The rarest person has an intuitive grasp of the product that already exists. They know where it is weak, where it is sharp, and how to iterate so that it gets sharper. The rarest version of that person sits where culture and deep technology cross. A true bilingual. They know what is technically possible, and they can tell which cultural currents are real, rather than a passing fad. That combination is what makes a product feel as if it had to be this way, instead of feeling assembled.
 
-## Everyone thinks their role benefits the most — and they may all be right
+The original thread summed up this new world accurately. It spread, in part, because every reader thought it was about them, or about their role. Product people forwarded it. Designers forwarded it. Design engineers forwarded it. Founders forwarded it. Everyone felt it was about them.
 
-The rarest person has an intuitive grasp of the existing product — where it is weak, where it is sharp, how to iterate so it gets sharper. The rarest version of that person sits at the intersection of culture and deep tech. A true bilingual. They know what is technically possible *and* which cultural currents are real rather than a fad. That combination is what makes a product feel inevitable instead of assembled.
-
-The original thread spread in part because every reader thought it was about *them*. Product people forwarded it. Designers forwarded it. Design engineers, founders… everyone felt seen.
-
-They may all be right. The exciting part of this world is that pedigree matters less. True generalists are rare, but they can come from product, design, *or* engineering.
+They may all be right. The exciting part of this world is that where you came from matters less. True generalists are rare. A person like that can come from product, from design, or from engineering.
 
 **It is a good time to be a builder.**
 
 ## What to take from this
 
-1. **Systems thinking > execution speed**: agents already solved speed; depth of thinking is the game
-2. **Product sense is a baseline skill**: every seat needs "why," not only "how"
-3. **Generalists rise**: people who can cross the EPD boundary will have outsized impact
-4. **Review becomes scarce**: people who can review code / design / product quickly and accurately get more expensive
-5. **Role blend is the trend**: future orgs may not be strict functions so much as a mix of builders + reviewers
+1. **Systems thinking matters more than speed of execution.** Agents already solved the speed. The game now is depth of thinking.
+2. **Product sense is a baseline skill.** Every seat needs the why, not only the how.
+3. **Generalists rise.** People who can cross the boundary of engineering, product, and design will have a larger effect.
+4. **Review becomes scarce.** People who can review code, design, and product quickly and accurately get more expensive.
+5. **Blended roles are the trend.** A future organization may not be strict functions. It may be a mix of builders and reviewers.
 
 ## Related posts
 
