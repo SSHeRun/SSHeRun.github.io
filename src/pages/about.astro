@@ -6,6 +6,7 @@ import { t } from '../i18n/ui';
 import SitePage from '../layouts/SitePage.astro';
 
 const locale = currentLocale(Astro.currentLocale);
+const analyticsOn = Boolean(import.meta.env.PUBLIC_POSTHOG_KEY);
 ---
 
 <SitePage title={`${t(locale, 'navAbout')} - ${t(locale, 'siteTitle')}`} description={t(locale, 'aboutMeta')}>
@@ -65,6 +66,7 @@ const locale = currentLocale(Astro.currentLocale);
 						<li><a href="https://astro.build" target="_blank">Astro</a> — {t(locale, 'aboutStackAstro')}</li>
 						<li><a href="https://pages.github.com" target="_blank">GitHub Pages</a> — {t(locale, 'aboutStackPages')}</li>
 						<li><a href="https://giscus.app" target="_blank">Giscus</a> — {t(locale, 'aboutStackGiscus')}</li>
+						{analyticsOn && <li><a href="https://posthog.com" target="_blank">PostHog</a> — {t(locale, 'aboutStackPosthog')}</li>}
 					</ul>
 
 					<h2>{t(locale, 'aboutAuthorTitle')}</h2>
