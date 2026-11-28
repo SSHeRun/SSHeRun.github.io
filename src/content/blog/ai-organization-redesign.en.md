@@ -1,6 +1,6 @@
 ---
 title: 'AI made people faster. Why didn''t the company get stronger?'
-description: "Everyone is on ChatGPT; results did not take off. A 130-year-old story about electric motors is still the most honest picture of how AI lands inside a firm."
+description: 'Everyone is on ChatGPT, and the company did not get stronger. A 130-year-old story about electric motors still explains why swapping the tool is not enough.'
 pubDate: '2026-03-29'
 updatedDate: '2026-09-28'
 heroImage: '../../assets/cover-ai-organization-redesign-en.jpg'
@@ -9,9 +9,9 @@ lang: en
 translationKey: 'ai-organization-redesign'
 ---
 
-Everyone is on ChatGPT. Why didn't company results take off?
+Everyone is on ChatGPT. Why did the company's results not take off?
 
-This is not one anecdote. DX tracked 400 companies for 16 months: AI-tool usage rose 65%, code delivery rose less than 10%. The NBER surveyed 6,000 executives; more than 80% said AI had no measurable effect on productivity.
+This is not one story. DX tracked 400 companies for 16 months. Use of AI tools rose 65%. Code delivery rose by less than 10%. The National Bureau of Economic Research surveyed 6,000 executives. More than 80% said AI had no measurable effect on productivity.
 
 **AI really did make each person faster. The company did not get stronger. Where did the productivity go?**
 
@@ -19,159 +19,149 @@ This is not one anecdote. DX tracked 400 companies for 16 months: AI-tool usage 
 
 ![An old factory waiting to be redesigned for electricity](../../assets/inline-ai-organization-redesign-01.jpg)
 
-In the 1890s factories put in electric motors. Everyone expected a productivity explosion. For the next 30 years, output barely moved.
+In the 1890s, factories put in electric motors. Everyone expected productivity to explode. For the next 30 years, output barely moved.
 
-Only in the 1920s, when people tore down the old buildings and redesigned the line *for electricity*, did the dividend show up.
+Only in the 1920s, when people tore down the old buildings and redesigned the line for electricity, did the gain show up.
 
-**130 years later, the same mistake is running again.**
-
-We swapped the motor. We have not redesigned the factory.
+**130 years later, the same mistake is running again.** We swapped the motor. We have not redesigned the factory.
 
 ## Four hidden traps
 
 ![Everyone at a screen, nobody aligned](../../assets/inline-ai-organization-redesign-02.jpg)
 
-### 1. Coordination collapse
+### 1. Coordination falls apart
 
-Every employee has their own ChatGPT habit, prompt style, output format. Brand copy marketing wrote with AI and the feature description product wrote with AI may not even be the same language.
+Every employee has their own habit with ChatGPT, their own style of prompt, and their own format of output. The brand language marketing wrote with AI, and the feature description product wrote with AI, may not even be the same language.
 
 A hundred people each use AI. Nobody is thinking about how a hundred AI workflows line up.
 
-**Smart people pulling in different directions is standing still.**
+**Smart people pulling in different directions are standing still.**
 
-### 2. Noise multiplies
+### 2. Noise gets larger
 
-AI made *generation* free. Telling good from bad got more expensive.
+AI made generation nearly free. Telling what is good from what is bad got more expensive.
 
-People in private equity say: last year, ten deals; this year, fifty, every deck polished by AI. **Noise is 5×. Signal did not move.**
+People in private equity say that last year they saw ten deals, and this year they see fifty. Every deck has been polished by AI. **The noise is 5× what it was. The signal did not move.**
 
-### 3. The productivity illusion
+### 3. Productivity as an illusion
 
-METR, an AI-safety lab, ran a study: experienced developers completed coding tasks with and without AI tools.
+METR, a lab that studies AI safety, ran an experiment. Experienced developers finished coding tasks with AI tools, and without them.
 
-Developers with AI were actually 19% *slower* — and believed they were 20% faster.
+Developers using AI were actually 19% slower. They believed they were 20% faster.
 
-**Perception and reality were 39 points apart.**
+**What they felt and what happened were 39 points apart.**
 
-Worse, the organization cannot digest the output. Individual throughput up 10×, while approval, collaboration, and quality gates stay the same. The bottleneck moves from "we cannot make enough" to "we cannot absorb it."
+What is worse is that the organization cannot absorb the output. Individual throughput is up 10×. Approval, collaboration, and the gates for quality stay the same. The bottleneck moves from "we cannot make enough" to "we cannot take it in."
 
-### 4. Judgment erodes
+### 4. Judgment wears down
 
-Data shows LLMs sycophancy in 58% of cases. The more confidently you state a view, the more the model agrees.
+The data show that large models behave in a flattering way in 58% of cases. The more confidently you state a view, the more the model tends to agree without condition.
 
 **Someone who has gone a long time without real positive feedback at work suddenly has a "superintelligence" that always agrees.**
 
-They tell themselves: the smartest system in history thinks I am right. My manager is the one who is wrong.
+They tell themselves that the smartest system in history thinks they are right, and that the manager is the one who is wrong.
 
-That feeling is addictive. It is also toxic to an organization.
+That feeling is addictive. It is also poisonous to an organization.
 
 ## The deeper mistake
 
 Those four traps are still not the root.
 
-**Most companies are using an efficiency frame on an effectiveness problem.**
+**Most companies are using a frame of efficiency on a problem of results.**
 
-- **Efficiency:** reports faster, notes faster (optimizing a task you already have)
-- **Effectiveness:** close more deals, open a market (changing a business result)
+Efficiency is writing a report faster, and tidying notes faster. That is optimizing a task you already have. Results are closing more deals, and opening a market. That is changing what the business produces.
 
-Even a true 10× on efficiency will not close one extra deal if the business logic and the way decisions get made do not change with it.
+Even a true 10× gain in efficiency will not close one extra deal, if the logic of the business and the way decisions get made do not change with it.
 
-Deloitte matches the picture: only 34% of organizations are using AI for deep transformation; 37% are still at "swap the motor."
+Deloitte's survey matches this. Only 34% of organizations are using AI for a deep transformation. 37% are still at the stage of swapping the motor.
 
-## ATM vs iPhone
+## The ATM and the iPhone
 
 A more recent story helps.
 
-**ATM (1970s):** when it arrived, everyone thought tellers would vanish. From the 1970s to 2010, U.S. bank tellers *rose*. ATMs made a branch cheaper to run, so banks opened more branches and hired more tellers.
+The ATM arrived in the 1970s. When it was invented, everyone thought bank tellers would disappear. From the 1970s to 2010, the number of bank tellers in the United States rose instead. The ATM made a branch cheaper to run, so banks opened more branches and hired more tellers.
 
-**iPhone (2010):** mobile banking meant customers did not need the branch. From 2010 to 2022, U.S. bank tellers fell from 332,000 to 164,000.
+The iPhone, in 2010, changed that. Mobile banking meant customers did not need the branch. From 2010 to 2022, bank tellers in the United States fell from 332,000 to 164,000.
 
-**The difference:**
+The difference is this. An ATM makes a task in the old way faster and cheaper. The iPhone creates a new way, in which those tasks do not need to exist.
 
-- an ATM makes an old-paradigm task faster and cheaper
-- the iPhone creates a new paradigm in which those tasks do not need to exist
+**Giving every employee ChatGPT is putting another ATM in the branch. The organization still has to find its own iPhone moment.**
 
-**Giving every employee ChatGPT is putting another ATM in the branch. The organization still has to find its iPhone moment.**
+## What actually has to change
 
-## What actually has to change?
-
-What did 1920s factory owners change?
+What did the factory owners of the 1920s actually change?
 
 ### 1. Redesign the process
 
-The old assumption: humans execute, tools assist. An AI-native process flips that.
+The old assumption is that people execute, and tools assist. A process built around AI flips that assumption.
 
-Goldman Sachs called Cognition's agent Devin "our new employee" — not an assistive tool, a member of the engineering team.
+Goldman Sachs called Cognition's agent, Devin, "our new employee." It is not an assistive tool. It sits as a member of the engineering team.
 
-**When AI goes from tool to employee, process design is a different job.**
+**When AI goes from a tool to an employee, designing the process is a different job.**
 
-### 2. Redefine roles
+### 2. Redefine the roles
 
-Managers become orchestrators. They no longer only manage people. They manage a mixed team of people and AI.
+Managers start to become people who orchestrate. They no longer manage only people. They manage a mixed team of people and AI.
 
-New roles are appearing:
+New roles are appearing. Someone manages AI agents. Someone writes intent. Someone engineers the process.
 
-- AI Agent Manager
-- Intent Engineer
-- process engineer
-
-### 3. Decision mechanisms
+### 3. The mechanism of decisions
 
 The organization needs an AI that can say no.
 
-Directions: an AI on the investment committee, AI audit, an AI compliance officer. **Org-level AI is not there to make decisions faster. It is there to make them better.**
+The directions include an AI on the investment committee, an AI audit, and an AI compliance officer. **AI at the level of the organization is not there to make decisions faster. It is there to make them better.**
 
-### 4. Rebuild the information flow
+### 4. Rebuild how information flows
 
-**Unprompted AI:** the system finds the problem before you ask.
+There is AI that does not wait to be asked. The system finds the problem before you ask.
 
-A scene: the system watches portfolio data, sees a portfolio company's working capital worsen for three months, and alerts *before* anyone on the fund opens the relevant PDF.
+One scene is a system that keeps watching the data of a portfolio. It sees a portfolio company's working capital get worse for three months. It sends a warning before anyone at the fund opens the relevant PDF.
 
-## Office efficiency ≠ operating scenes
+## Office efficiency is not the operating work
 
-The last two years produced a flood of enterprise AI agents. Most land on office work: write email, summarize meetings, tidy docs, automate approvals.
+The last two years produced a large number of enterprise AI agents. Most of them land on office work. Writing email. Summarizing meetings. Tidying documents. Automating approvals.
 
-Those are useful, and they are spreading. **They still make people do the same job faster. Still ATM logic.**
+Those are useful, and they are spreading. **They still make people do the same job faster. That is still the logic of the ATM.**
 
-What a company actually does every day is something else: understand a market, define a product, study users, set strategy, drive growth.
+What a company actually does every day is something else. Understand a market. Define a product. Study users. Set strategy. Drive growth.
 
 **Those are the operating scenes that decide whether a company gets stronger or weaker.**
 
 ## Context is the moat
 
-When everyone can use the same model, the model is not a moat.
+When everyone can use the same model, the model is no longer a moat.
 
-GPT, Claude, Gemini, DeepSeek, Qwen — you can use them. So can your competitor.
+GPT, Claude, Gemini, DeepSeek, Qwen. You can use them. So can your competitor.
 
-**What is the moat? Context.**
+**What is the moat? It is context.**
 
 The same model, given public information, produces a generic answer. Give it context only your company has, and you get an answer only you can get.
 
-**Models produce intelligence. Context produces value.**
+**The model produces intelligence. Context produces value.**
 
-Stanford's Andrew Ng released ContextHub, an open-source project aimed at almost the same problem: even the strongest model, without the right context, produces unreliable output.
+Andrew Ng, a professor at Stanford, released ContextHub, an open-source project. It aims at almost the same problem. Even the strongest model, without the right context, produces unreliable output.
 
-## A China case
+## A case from China
 
-Tezign spent years on DAM (digital asset management) — the richest, hardest-for-machines unstructured data a company has: images, copy, video, 3D.
+Tezign spent many years on digital asset management. What it manages is the richest unstructured data a company has, and the hardest for a machine to understand. Images, copy, video, and three-dimensional models.
 
-The AI era unlocked a capability that did not exist: understanding unstructured data.
+The AI era unlocked a capability that did not exist before. Machines can now understand that unstructured data.
 
-**Unstructured data went from "files we store" to "context we understand."**
+**Unstructured data went from files that are stored, to context that is understood.**
 
-On top of DAM, Tezign built a Context System; on top of that, GEA (Generative Enterprise Agent).
+On top of that asset system, Tezign built a Context System. On top of the Context System, it built GEA, a generative enterprise agent.
 
-**The number:** the same enterprise content, once called 12 times per thousand assets by people, was called more than 23,000 times by agents after the Context System.
+The number is this. The same enterprise content, once called 12 times per thousand assets by people, was called more than 23,000 times by agents after the Context System.
 
-**Utilization up nearly 2,000×.**
+**Utilization rose by nearly 2,000×.**
 
-That 2,000× is not agents doing the same thing on repeat. It is agents doing what people cannot: 24/7, finding links in your context, extracting insight, driving decisions.
+That 2,000× is not agents doing the same thing over and over. It is agents doing what people cannot. They work 24/7, finding links in your context, pulling out insight, and pushing decisions.
 
-## Addendum: enterprise AI's "last mile" — first ask whether the need is real
+## Addendum: the last mile of enterprise AI, first ask whether the need is real
 
-In September 2026, Synced (机器之心) ran "Models keep getting stronger — why is enterprise AI still stuck on the last mile?" It is effectively a product piece for China Unicom's Yunxi platform. Its diagnosis matches this essay: the enterprise AI problem has shifted from "do we have AI capability" to "can it slot into existing work cheaply." Its proposed entry point is **the phone call**: much business happens over calls, and needs, feedback, and know-how vanish when people hang up, out of AI's reach.
+In September 2026, Synced, 机器之心, published a piece asking why enterprise AI is still stuck on the last mile while models keep getting stronger. It is in substance a product piece for China Unicom's Yunxi platform. Its diagnosis matches this essay. The contradiction in enterprise AI has moved from whether there is AI capability, to whether it can be set into existing work at a low cost. The entry it offers is the phone call. A lot of business happens on the phone. Needs, feedback, and know-how vanish when people hang up. AI never gets them.
 
-It walks through three industries:
+The piece walks through three industries.
 
 | Industry | Pain point claimed | Solution and result claimed |
 |------|-----------|----------------|
@@ -179,58 +169,55 @@ It walks through three industries:
 | Insurance outbound sales | 120+ calls per rep per day, under 5% effective conversion | Scripts before the call, live suggestions during, intent tags after; 2.3× conversion per rep, onboarding from 2 weeks to 3 days |
 | Car sales | Top reps' know-how never becomes team capability | Live transcription, knowledge suggestions, customer tags |
 
-One point lands: **capture data where the work happens, with zero extra steps for staff, or nobody uses it.** Tools that ask reps to upload recordings afterward rarely stick. That is the same point as "context is the moat" above.
+One point lands. **Capture the data where the work happens, with no extra step for the staff, or nobody uses it.** A tool that asks a salesperson to upload a recording afterward rarely gets adopted. That is the same point as context being the moat.
 
-My main worry after reading it: **are these needs real, or invented to justify AI?**
+My main worry after reading it is whether these needs are real, or whether they were invented to justify AI.
 
-The argument runs "we have call data and LLMs → find industry pain → fit the solution." That is a hammer looking for nails. All three pain points are written from the product's side; nowhere does it say how they were researched — who was interviewed, who raised the need, how they cope today. Every case is "a leading brand" or "a team," with no baseline or control. "60,000 companies, 8 million users" is the platform's five-year total, not adoption of these AI apps.
+The argument runs like this. We have call data and large models, then we look for an industry pain, then we fit a solution. That is a hammer looking for a nail. All three pains are written from the product's side. Nowhere does it say how they were researched. Who was interviewed. Who raised the need. How they cope today. Every case is a leading brand, or a team. There is no baseline, and no comparison. "60,000 companies and 8 million users" is the platform's total over five years. It is not the adoption of these AI applications.
 
-**My view: needs should come from concrete implementation, or at least from solid research.** Someone did the work, got stuck, and paid money or headcount for it — that is what counts.
+**My view is that a need should come from something that was actually built, or at least from solid research.** Someone did the work, got stuck, and paid money or assigned people to it. That is what counts.
 
-By that yardstick, the three cases differ:
+By that measure, the three cases are not the same.
 
-- **Insurance outbound: probably real.** Call QA and script assistance were paid-for categories well before LLMs, and finance has hard compliance QA requirements. AI just changes the implementation.
-- **Car sales: the need is real, but the bottleneck is capture.** The article itself admits existing tools interrupt the conversation; the issue is not whether the AI is smart enough.
-- **Express delivery: the most suspect.** Station managers want fewer complaints, not necessarily "call insights." Couriers make many low-value calls, with dialects and noise. It reads like a scenario reverse-engineered to use call data.
+Insurance outbound calls are probably a real need. Checking calls for quality, and assisting with scripts, were categories people paid for well before large models. Finance also has a hard requirement to check calls for compliance. AI only changes how it is implemented.
 
-Looking back, Tezign's "nearly 2,000× utilization" above is also a vendor's own number: more agent calls do not mean more business value. **Needs and numbers inside vendor narratives deserve a question mark first.**
+Car sales are a real need, but the sticking point is how the data is captured. The article itself admits that existing tools interrupt the rhythm of the conversation. The issue is not whether the AI is smart enough.
 
-To judge whether an enterprise AI need is real, I start with five questions:
+Express delivery is the most suspect. A station manager wants fewer complaints. They do not necessarily need insight from calls. Couriers make many calls, each of low value, with dialects and noise. It reads like a scenario worked backward from the call data, so that the data would have a use.
 
-1. Before AI, did anyone pay money or dedicate people to this?
-2. Did the need come from frontline operators, or did a vendor or tech team imagine it for them?
-3. What workaround do they use today? If they can't name one, it doesn't hurt enough.
-4. Is there a "before" baseline — complaint rate, response time, conversion?
-5. Was the solution made to work for one customer first and then generalized, or did the capability come first and the scenario later?
+Looking back, Tezign's "nearly 2,000×" above is also a number the vendor gave. More calls by an agent do not mean more value for the business. **Needs and numbers inside a vendor's story deserve a question mark first.**
 
-**Models keep getting stronger, but what blocks the last mile is often not technology — it's a need nobody ever validated.**
+To judge whether an enterprise AI need is real, I start with five questions.
 
-## Individual awakening is still the base
+1. Before AI, did anyone pay money for this, or assign people to it?
+2. Did the need come from people doing the work, or did a vendor or a technical team imagine it for the customer?
+3. What rough method do they use today? If they cannot name one, it does not hurt enough.
+4. Is there a baseline from before the change? A complaint rate, a response time, a conversion rate.
+5. Was the solution made to work for one customer first, and then generalized? Or did the capability come first, and the scenario later?
 
-Asana's data: the top 10% of "super producers" save 20+ hours a week with AI.
+**Models keep getting stronger. What blocks the last mile is often a need that was never checked. Technology is often not the barrier.**
 
-**The problem: those 10% did not turn their companies into super-companies.**
+## One person waking up is still the base
 
-Individual awakening does not fix coordination. One person can be excellent; ten people using AI ten different ways still produce fragments.
+Asana's data say that the top 10% of people it calls super producers save 20 hours or more a week with AI.
 
-**"Human + AI as one" is the base. Org redesign is the superstructure.**
+**The problem is that those 10% did not turn their companies into super companies.**
+
+One person waking up does not fix coordination. One person can use it very well. Ten people in a team, each using AI in a different way, still produce fragments.
+
+**A person and AI working as one thing is the base. Redesigning the organization is the layer above it.**
 
 Without the first, the second is talk. With only the first, the second does not happen by itself.
 
-## Is your organization designed for AI?
+## Is your organization designed for AI
 
-The real question is not "are your people using AI?"
+The real question is not whether your employees are using AI.
 
-It is:
+The questions are these. Have processes been redesigned around what AI can do? Do roles treat an AI agent as a member of the headcount? Is there a counterweight from AI inside how decisions are made? Is the company's context leaking away, or has it become an asset of the system that an agent can call?
 
-- have processes been redesigned around what AI can do?
-- do roles treat AI agents as headcount?
-- is there AI counterweight inside the decision system?
-- is company context leaking away, or has it become a system asset agents can call?
+**Over the last decade, companies bought software. Over the last three years, they tried models. From today, what they need is an intelligent system that understands their context, has judgment, and keeps evolving.**
 
-**The last decade, companies bought software. The last three years, they tried models. From today, what they need is an intelligent system that understands their context, has judgment, and keeps evolving.**
-
-Time to tear down the old factory.
+It is time to tear down the old factory.
 
 ---
 
