@@ -1,6 +1,6 @@
 ---
 title: 'Five design patterns for Agent Skills'
-description: "Google Cloud's five design patterns for Agent Skills: how to organize what goes inside one. From Tool Wrapper to Pipeline, each solves a different problem."
+description: "Five Agent Skill patterns from Google Cloud: wrap a tool, generate from a template, review against a checklist, ask before you build, and gate each step."
 pubDate: '2026-03-19'
 heroImage: '../../assets/cover-agent-skills-five-design-patterns-en.jpg'
 tags: ['Agent', 'Skills']
@@ -10,7 +10,7 @@ translationKey: 'agent-skills-five-design-patterns'
 
 Google Cloud Tech, in the "Advent of Agents Season 2" series, published something useful: five design patterns for Agent Skills.
 
-The Agent Skills spec (agentskills.io) defines the package — `SKILL.md` plus `references/`, `assets/`, `scripts/`. Format is only a container. The real question is: what goes inside?
+The Agent Skills spec, at agentskills.io, defines the package. A `SKILL.md`, plus `references/`, `assets/`, and `scripts/`. The format is only a container. The real question is what goes inside.
 
 The five patterns answer that.
 
@@ -18,19 +18,19 @@ The five patterns answer that.
 
 ## What is an Agent Skill?
 
-A common mix-up: Tool and Skill are not the same thing.
+A common mix-up: a Tool and a Skill are not the same thing.
 
-A Tool is a function: `readFile()`, `calculator()`, `gitCommit()`. Stateless, deterministic. Told what to do, it does it.
+A Tool is a function: `readFile()`, `calculator()`, `gitCommit()`. It has no state, and it is deterministic. Tell it what to do, and it does that.
 
-A Skill is a cognitive pattern. It includes judgment, memory, and self-correction. A Skill knows when to ask, when to stop, when to read from cache instead of recomputing.
+A Skill is a cognitive pattern. It includes judgment, memory, and the ability to correct itself. A Skill knows when to ask, when to stop, and when to read from a cache instead of computing the answer again.
 
 ## The five patterns
 
 ### 1. Tool Wrapper
 
-The simplest and most widely used.
+This is the simplest pattern, and the one people use most.
 
-Package a library or framework's conventions as on-demand knowledge. The instructions say which rules to follow; `references/` holds the long docs. No templates, no scripts.
+Package the conventions of a library or a framework as knowledge the agent can pull on demand. The instructions say which rules to follow. `references/` holds the long documentation. There are no templates, and there are no scripts.
 
 Google's ADK Core Skills, Vercel's React best practices, and Supabase's Postgres guide are this pattern.
 
@@ -38,95 +38,95 @@ Use it when you only need the agent to use a tool correctly.
 
 ### 2. Generator
 
-Fill reusable templates in `assets/` to produce structured output; `references/` holds quality rules.
+Fill reusable templates in `assets/` to produce structured output. `references/` holds the rules for quality.
 
-Same structure every time, different content. Tech reports, API docs, commit messages — repetitive structured output is a Generator job.
+The structure stays the same. The content changes. A technical report, API documentation, a commit message: repetitive output with a fixed shape is a job for a Generator.
 
 Use it when you need the agent to generate in a fixed format.
 
 ### 3. Reviewer
 
-Evaluate code against a checklist in `references/`, group findings by severity.
+Evaluate the code against a checklist in `references/`, and group the findings by how severe they are.
 
-The key split: "what to check" (the checklist file) vs "how to check" (the review protocol). Swap the checklist and the same Skill produces a completely different review.
+The key split is this. "What to check" lives in the checklist file. "How to check" lives in the review protocol. Swap the checklist, and the same Skill produces a completely different review.
 
 A real case: Giorgio Crivellari used an ADK governance Skill to move code quality from 29% to 99%.
 
-Use it when you need the agent to score code or content against a standard.
+Use it when you need the agent to score code, or content, against a standard.
 
 ### 4. Inversion
 
 The Skill interviews you before it acts.
 
-Structured questions through defined stages, plus a hard gate: "Do not start building until every stage is done."
+It asks structured questions through defined stages, and it sets a hard gate: "Do not start building until every stage is done."
 
-This fixes a common failure: agents rush, then generate a pile of output from assumptions instead of real requirements. Inversion forces questions first.
+This fixes a common failure. Agents rush, then generate a pile of output from assumptions instead of from real requirements. Inversion forces the questions to come first.
 
 Use it on complex work that needs a complete brief.
 
 ### 5. Pipeline
 
-Sequential steps with explicit gates. "Do not enter step 3 until the user confirms."
+The steps run in order, and each one has an explicit gate. "Do not enter step 3 until the user confirms."
 
-The most complex pattern, and the only one that reliably stops an agent from skipping a verification step.
+This is the most complex pattern. It is also the only one that reliably stops an agent from skipping a verification step.
 
-Use it on multi-step flows where each step must be confirmed.
+Use it on a flow with many steps, where each step has to be confirmed.
 
 ## Patterns combine
 
-These five are not exclusive. A Pipeline can contain a Reviewer step. A Generator can use Inversion to collect inputs.
+These five are not mutually exclusive. A Pipeline can contain a Reviewer step. A Generator can use Inversion to collect the inputs.
 
-An arXiv paper found production systems use about two patterns per Skill on average.
+An arXiv paper found that production systems use about two patterns per Skill, on average.
 
 ## Three cognitive modes
 
-Shuva Jyoti Kar on Google Cloud Community maps Skills onto three cognitive modes, which make the Skill vs Tool difference concrete:
+Shuva Jyoti Kar, writing on the Google Cloud Community, maps Skills onto three cognitive modes. The scenes make the difference between a Skill and a Tool concrete.
 
 ### The Scout
 
-Problem: a developer says "map the codebase." The agent runs `ls -R`. Five thousand paths flood the context. Hallucinations start.
+The problem: a developer says "map the codebase." The agent runs `ls -R`. Five thousand paths flood the context. Hallucinations start.
 
-Fix: progressive disclosure. Show the top-level directories first. Ask "which one to go into?" Explore layer by layer. If a new layer looks like the last one, stop — you hit the bottom.
+The fix is progressive disclosure. Show the top-level directories first. Ask which one to go into. Explore one layer at a time. If a new layer looks like the last one, stop. You have hit the bottom.
 
 The agent is no longer reading files. It is navigating.
 
 ### The Resilient Patcher
 
-Problem: a config file has a syntax error. The tool crashes.
+The problem: a config file has a syntax error. The tool crashes.
 
-Fix: the Skill does not reject bad input. It repairs it. Try strict JSON first; on failure, a loose parser fixes common mistakes (single quotes, trailing commas).
+The fix: the Skill does not reject the bad input. It repairs it. Try strict JSON first. If that fails, a loose parser fixes the common mistakes, such as single quotes and trailing commas.
 
-The user may never notice there was a problem. That *is* capability.
+The user may never notice there was a problem. That is what capability means here.
 
 ### The Librarian
 
-Problem: analyzing a 500MB CSV takes 30 seconds. The user asks a second question. The agent reads the file again.
+The problem: analyzing a 500MB CSV takes 30 seconds. The user asks a second question. The agent reads the file again.
 
-Fix: keep a local cache. Check the file hash. If you have already analyzed it, read from cache. Thirty seconds becomes zero.
+The fix is a local cache. Check the hash of the file. If you have already analyzed it, read from the cache. Thirty seconds becomes zero.
 
-The agent can answer "what do you already know?" — that is long-term memory.
+The agent can answer "what do you already know?" That is long-term memory.
 
 ![Exploring a layered archive](../../assets/inline-agent-skills-five-design-patterns-02.jpg)
 
 ## A decision tree
 
-- Only need to pass knowledge / conventions? → Tool Wrapper
-- Need structured output? → Generator
-- Need to evaluate / review code? → Reviewer
-- Need to collect requirements before acting? → Inversion
-- Need multi-step work with verification? → Pipeline
+- You only need to pass on knowledge or conventions. Use a Tool Wrapper.
+- You need structured output. Use a Generator.
+- You need to evaluate or review code. Use a Reviewer.
+- You need to collect requirements before acting. Use Inversion.
+- You need several steps, with a check at each one. Use a Pipeline.
 
 ## Why this matters
 
-Agent Skills are becoming a cross-platform standard. The spec on agentskills.io has been adopted by 26+ platforms, including Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, and Cursor.
+Agent Skills are becoming a standard that crosses platforms. The spec on agentskills.io has been adopted by 26 or more platforms, including Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, and Cursor.
 
-Google's official ADK Skills install in one line:
+Google's official ADK Skills install with one line:
 
 ```bash
 npx skills add google/adk-docs -y -g
 ```
 
-When you upgrade an agent from "a faster CLI" to "a teammate with cognition," design patterns are the middle layer. They say: do not write more code. Design better patterns so the agent acts like a senior engineer — look before you leap, fix your own mistakes, learn from experience.
+When you upgrade an agent from a faster command line to a teammate that can think, design patterns are the layer in the middle. They say: do not write more code. Design better patterns, so the agent acts like a senior engineer. Look before you leap. Fix your own mistakes. Learn from experience.
 
 ## References
 
