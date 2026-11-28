@@ -41,7 +41,7 @@
 	--shadow-glow: 0 0 20px rgba(8, 145, 178, 0.12);
 	--header-height: 64px;
 	--max-width: 720px;
-	--max-width-wide: 860px;
+	--max-width-wide: 960px;
 }
 
 [data-theme="dark"] {

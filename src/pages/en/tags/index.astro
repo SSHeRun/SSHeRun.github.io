@@ -22,12 +22,15 @@ const groups = TAG_CLUSTERS.map((cluster) => ({
 		.filter((item) => item.count > 0),
 })).filter((group) => group.items.length > 0);
 
+const sep = locale === 'en' ? ' ' : '';
+const description = `${t(locale, 'tagsIntro', { n: counts.size })}${sep}${t(locale, 'knowledgeGraph')}${t(locale, 'tagsSeeRelations')}`;
+
 const extras = [...counts.keys()]
 	.filter((tag) => !TAG_CLUSTERS.some((c) => c.tags.includes(tag)))
 	.map((tag) => ({ tag, count: counts.get(tag) ?? 0 }));
 ---
 
-<SitePage title={`${t(locale, 'tagsTitle')} - ${t(locale, 'siteTitle')}`} description={t(locale, 'tagsIntro', { n: counts.size })}>
+<SitePage title={`${t(locale, 'tagsTitle')} - ${t(locale, 'siteTitle')}`} description={description}>
 		<main>
 			<div class="page-header">
 				<h1>{t(locale, 'tagsTitle')}</h1>

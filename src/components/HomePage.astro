@@ -172,11 +172,17 @@ const blogPath = localizedPath(locale, '/blog/');
 	/* ── Hero ── */
 	.hero {
 		position: relative;
-		padding: 5rem 0 3.5rem;
+		isolation: isolate;
+		margin-top: 0.5rem;
+		padding: clamp(3rem, 6vw, 4.75rem) clamp(1.5rem, 5vw, 3.25rem);
 		overflow: hidden;
-		min-height: clamp(300px, 40vw, 440px);
+		min-height: clamp(320px, 38vw, 440px);
 		display: flex;
 		align-items: center;
+		border-radius: var(--radius-xl);
+		border: 1px solid var(--glass-border);
+		background: var(--bg-surface);
+		box-shadow: var(--shadow-md);
 	}
 	.hero-visual {
 		position: absolute;
@@ -189,11 +195,12 @@ const blogPath = localizedPath(locale, '/blog/');
 		height: 100%;
 		object-fit: cover;
 		object-position: 70% 40%;
-		opacity: 0.42;
-		filter: saturate(1.05) contrast(1.02);
+		border-radius: 0;
+		opacity: 0.6;
+		filter: saturate(1.15) contrast(1.05);
 	}
 	:global([data-theme='dark']) .hero-scene {
-		opacity: 0.55;
+		opacity: 0.6;
 	}
 	.hero-fade {
 		position: absolute;
@@ -201,16 +208,15 @@ const blogPath = localizedPath(locale, '/blog/');
 		background:
 			linear-gradient(
 				90deg,
-				var(--bg-base) 0%,
-				color-mix(in srgb, var(--bg-base) 82%, transparent) 42%,
-				color-mix(in srgb, var(--bg-base) 35%, transparent) 72%,
+				var(--bg-surface) 0%,
+				color-mix(in srgb, var(--bg-surface) 88%, transparent) 38%,
+				color-mix(in srgb, var(--bg-surface) 40%, transparent) 70%,
 				transparent 100%
 			),
 			linear-gradient(
 				180deg,
-				color-mix(in srgb, var(--bg-base) 20%, transparent) 0%,
-				transparent 35%,
-				color-mix(in srgb, var(--bg-base) 55%, transparent) 100%
+				transparent 55%,
+				color-mix(in srgb, var(--bg-surface) 50%, transparent) 100%
 			);
 	}
 	.hero-mesh {
@@ -314,7 +320,7 @@ const blogPath = localizedPath(locale, '/blog/');
 	.stats {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		margin: 0 0 1rem;
+		margin: 1rem 0;
 		padding: 1.1rem 0.5rem;
 		border-radius: var(--radius-lg);
 	}
@@ -372,6 +378,7 @@ const blogPath = localizedPath(locale, '/blog/');
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
+		margin: 0 -1rem;
 	}
 	.post-card {
 		display: flex;
@@ -575,7 +582,8 @@ const blogPath = localizedPath(locale, '/blog/');
 
 	@media (max-width: 720px) {
 		.hero {
-			padding: 3rem 0 2rem;
+			padding: 2.5rem 1.35rem 2.25rem;
+			border-radius: var(--radius-lg);
 		}
 		.subtitle {
 			font-size: 1.02rem;
@@ -584,8 +592,11 @@ const blogPath = localizedPath(locale, '/blog/');
 			grid-template-columns: repeat(2, 1fr);
 			row-gap: 1rem;
 		}
-		.stats div:nth-child(3) {
+		.stats div + div:nth-child(3) {
 			border-left: none;
+		}
+		.post-list {
+			margin: 0;
 		}
 		.post-card {
 			flex-direction: column;
@@ -593,7 +604,8 @@ const blogPath = localizedPath(locale, '/blog/');
 		}
 		.post-image {
 			width: 100%;
-			height: 160px;
+			height: auto;
+			aspect-ratio: 2 / 1;
 		}
 		.featured {
 			grid-template-columns: repeat(2, 1fr);
@@ -601,7 +613,7 @@ const blogPath = localizedPath(locale, '/blog/');
 	}
 	@media (max-width: 480px) {
 		.hero {
-			padding: 2rem 0 1.5rem;
+			padding: 2rem 1.1rem 1.75rem;
 		}
 		.hero-pill {
 			font-size: 0.7rem;
@@ -626,9 +638,6 @@ const blogPath = localizedPath(locale, '/blog/');
 		}
 		.post-card h3 {
 			font-size: 1rem;
-		}
-		.post-image {
-			height: 140px;
 		}
 		.featured {
 			grid-template-columns: 1fr;
