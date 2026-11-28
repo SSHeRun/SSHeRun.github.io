@@ -1,6 +1,6 @@
 ---
 title: 'A programmer''s survival guide in the AI era'
-description: "AI isn't here to take senior programmers' jobs. The 35-year-old crisis story flips: experience gets more valuable, if you can decide, constrain, and verify."
+description: "If a job fits in a short context, AI is a one-hit kill. Past 35, the value left is defining the need, setting limits, and verifying the result."
 pubDate: '2026-03-24'
 updatedDate: '2026-09-28'
 heroImage: '../../assets/cover-ai-era-programmer-survival-guide-en.jpg'
@@ -9,7 +9,7 @@ lang: en
 translationKey: 'ai-era-programmer-survival-guide'
 ---
 
-> **A warning:** this piece will fight the usual "35-year-old programmer crisis" story. AI is not here to steal senior jobs. It is here to assist them.
+> **A warning.** This piece will fight the usual story of a 35-year-old programmer crisis. AI is here to assist senior programmers. It is not here to steal their jobs.
 
 ## 1. The cruel fact: CRUD boy is dead
 
@@ -17,27 +17,22 @@ translationKey: 'ai-era-programmer-survival-guide'
 
 I could not sleep. I thought about what AI does to programmers.
 
-**The fact is blunt:** if your job can be fully described inside 200K tokens, AI is a one-hit kill.
+**The fact is blunt.** If your job can be fully described inside 200K tokens, AI is a one-hit kill.
 
-Meaning:
+Here is what that means. CRUD is dead. UI interaction logic is dead. A simple business flow is dead. Standard API work is dead.
 
-- **CRUD** — dead
-- **UI interaction logic** — dead
-- **simple business flows** — dead
-- **standard API work** — dead
+ChatGPT arrived in 2023. Cursor and Windsurf arrived in 2024. Claude Code, Codex, and OpenClaw arrived in 2025.
 
-ChatGPT in 2023. Cursor and Windsurf in 2024. Claude Code, Codex, OpenClaw in 2025.
+**Agents flipped the old programming mode. People no longer have to write the code by hand.**
 
-**Agents flipped the old programming mode — people no longer have to write the code by hand.**
-
-From "hand-write code" to "drive the AI," the center of gravity moved:
+The center of gravity moved from hand-writing code to driving the AI.
 
 ```
 Old:  need → understand → design → hand-write → test → ship
 AI:   need → understand → design a Skill → generate → verify → ship
 ```
 
-**So: is a programmer still worth anything? Where do 35+ engineers go?**
+**So the question is this. Is a programmer still worth anything? Where do engineers past 35 go?**
 
 ---
 
@@ -47,9 +42,7 @@ AI:   need → understand → design a Skill → generate → verify → ship
 
 In the AI era, **experience did not depreciate. It spiked.**
 
-Why?
-
-AI changed *how* we write code. **It did not change the nature of deciding.**
+Why? AI changed how we write code. **It did not change the nature of deciding.**
 
 AI can replace people who solve problems. **It still cannot replace people who pose them.**
 
@@ -65,7 +58,7 @@ AI can replace people who solve problems. **It still cannot replace people who p
 | **Strategy** | Deep feel for people, orgs, an industry | 35+ |
 | **Judging the result** | "It runs" ≠ "we did the right thing" | 35+ |
 
-**The point:** AI is smart. It is an *executor*, not a *decider*.
+**The point is this.** AI is smart. It is an executor. It is not a decider.
 
 ---
 
@@ -82,14 +75,13 @@ AI can replace people who solve problems. **It still cannot replace people who p
 | Directing / supervising | low | very high | new |
 | Quality verification | high | very high | ↑ |
 
-**The era changed the ask:**
+**The era changed the ask.**
 
-- **Then:** clean split — PM owns the need, architect owns design, programmer owns implementation
-- **Now:** fused — one person has to understand the need, the architecture, and the algorithms, then drive the AI
+Then, the split was clean. A product manager owned the need. An architect owned the design. A programmer owned the implementation. Now, the skills fuse. One person has to understand the need, the architecture, and the algorithms, and then drive the AI.
 
 ### Example: an order API
 
-**Wrong — ask the model directly:**
+Ask the model directly, and you get this.
 
 ```
 Prompt: "Implement an order API that updates inventory and writes a log."
@@ -100,9 +92,9 @@ updateInventory(order);
 writeLog(order);
 ```
 
-**Problem:** under concurrency every request blocks. The bottleneck is obvious.
+**The problem is this.** Under concurrency, every request blocks. The bottleneck is obvious.
 
-**Right — ask with direction:**
+Ask with a direction, and the result changes.
 
 ```
 Prompt: "High-concurrency order API. Inventory and logs must be async. Core path under 200ms."
@@ -113,7 +105,7 @@ You get:
 // the API returns fast and stays stable
 ```
 
-**The difference** is not more implementation detail. It is **constraints and direction** from system design and algorithmic thinking.
+**The difference is constraints and direction.** Those come from system design and from algorithmic thinking. The difference is not a longer list of implementation details.
 
 ---
 
@@ -121,40 +113,23 @@ You get:
 
 ### The strategy: make your work something the model cannot "see"
 
-AI's fatal weaknesses:
+AI has a few fatal weaknesses. It hallucinates. It is wrong, and it is confident. Its knowledge is stale. There is a cutoff date. Its complexity analysis is often wrong. The algorithm may not be optimal. Edges get dropped. The happy path works. The special case is a bug.
 
-1. **Hallucination** — wrong, confidently
-2. **Stale knowledge** — a cutoff date
-3. **Complexity analysis often wrong** — the algorithm may not be optimal
-4. **Edges get dropped** — happy path works, special cases bug
-
-**The deepest hole: it cannot summarize a law that was never named.**
+**The deepest hole is this. It cannot summarize a law that was never named.**
 
 If a thing cannot be tokenized correctly, you have a weapon.
 
 ### Three anti-AI axes (the satirical path)
 
-**1. Work without names and patterns**
+The first axe is to work without names and without patterns. GoF and Martin Fowler are the original code traitors. They named a pile of know-how. One name explains the job. The model learns it in one pass. The counter is this. If your process has no name, do not name it, and do not publish it.
 
-- GoF and Martin Fowler are the original "code traitors" — they named a pile of know-how
-- One *name* explains the job; the model learns it in one pass
-- **Counter:** if your process has no name, do not name it, and do not publish it
+The second axe is to invent wheels and write DSLs. That blows the context of a model whose attention is poor, or it pushes the model into a hallucination. The Lisp curse says this. If you want the job to stay yours, invent wheels and write DSLs.
 
-**2. Invent wheels. Write DSLs**
-
-- Blow an attention-poor model's context, or push it into hallucination
-- **The Lisp curse:** if you want the job to stay yours, invent wheels and write DSLs
-
-**3. Stay closed. Shame whoever opens it**
-
-- Open source is "entry-level code treason" — without that much public source, models could not have learned this fast
-- **Counter:** invent wheels, keep them closed. If someone publishes and the model trains on it, condemn them
+The third axe is to stay closed, and to shame whoever opens the work. Open source is entry-level code treason. Without that much public source, models could not have learned this fast. The counter is to invent wheels and keep them closed. If someone publishes the work and the model trains on it, condemn them.
 
 ### Three tricks that break a model's memory
 
-1. **Semantic drift** — terms the model cannot map
-2. **Context injection** — pack in irrelevant information
-3. **Attention-window blowup** — overflow the context
+Semantic drift means terms the model cannot map. Context injection means packing in information that is irrelevant. An attention-window blowup means overflowing the context.
 
 ---
 
@@ -164,7 +139,7 @@ If a thing cannot be tokenized correctly, you have a weapon.
 
 **Fighting AI is the worse move. Riding it is the better one.**
 
-What 35+ actually has:
+What people past 35 actually have is in this table.
 
 | Advantage | Why it matters | Weight |
 |-----------|----------------|--------|
@@ -194,27 +169,27 @@ What 35+ actually has:
 
 ### Case 1: a rate limiter that does not scale
 
-Ask the model for an API rate limiter. It gives a clean token-bucket implementation. Logic is correct.
+Ask the model for an API rate limiter. It gives a token-bucket implementation. The code is clean. The logic is correct.
 
-**But:** on every request it walks the whole token list to expire old ones — O(n). At high QPS that step *is* the bottleneck.
+**But this is the catch.** On every request it walks the whole token list to expire old ones. That is O(n). At high QPS, that step is the bottleneck.
 
-**Right:** timestamp math or lazy update. O(1) per request.
+**The right move is timestamp math, or a lazy update.** That brings the cost to O(1) per request.
 
 ### Case 2: offset pagination
 
 Ask for a product-list page API. It writes the textbook `LIMIT offset, size`.
 
-**But:** page 1000, `OFFSET 9990` means the database scans and discards 9990 rows. It only gets slower.
+**But this is the catch.** On page 1000, `OFFSET 9990` means the database scans 9990 rows and then discards them. It only gets slower.
 
-**Right:** keyset / cursor pagination: `WHERE id > last_id LIMIT size`.
+**The right move is keyset pagination, also called cursor pagination.** Use `WHERE id > last_id LIMIT size` in place of OFFSET.
 
 ### Case 3: a search box debounce
 
-Ask for a live search box. It gives a simple debounce: send after 300ms of silence.
+Ask for a live search box. It gives a simple debounce. Send the request after 300ms of silence.
 
-**But:** responses can return out of order. A later request can finish first; the UI shows a result that does not match the last keystroke.
+**But this is the catch.** Responses can return out of order. A later request can finish first. The UI then shows a result that does not match the last keystroke.
 
-**Right:** cancel in-flight requests (AbortController) or stamp requests and drop stale results.
+**The right move is to cancel an in-flight request, for example with AbortController.** Or stamp each request, and drop a result that is stale.
 
 **A junior may not see these. A senior sees them in one pass.**
 
@@ -236,24 +211,19 @@ You define the need → direct a plan → AI writes → you verify → ship
 You describe the need → AI plans + designs → writes → verifies → ships
 ```
 
-Your job moves from "direct" to "supervise."
+Your job moves from direct to supervise.
 
 ### Shift 2: from writing code to posing the need + supervising
 
-As models mature, what you need is:
-
-- people who understand the business and ask good questions
-- people who can define boundaries and constraints
-- people who can set goals and priority
-- people who can verify quality
+As models mature, what you need is people who understand the business and ask a good question. You need people who can define a boundary and a constraint. You need people who can set a goal and a priority. You need people who can verify quality.
 
 ### Shift 3: stronger AI *raises* the bar on programmers
 
 **Verifying AI is much harder than writing the code.**
 
-You cannot tell at a glance whether a generated system is sound. You have to understand the global design, why each decision was made, where the latent defects sit.
+You cannot tell at a glance whether a generated system is sound. You have to understand the global design, why each decision was made, and where the latent defect sits.
 
-**So the future is not "programmers get replaced." It is "programmers who only haul bricks get replaced."**
+**So the people who get replaced are the programmers who only haul bricks. A person who can judge does not disappear because of AI.**
 
 ---
 
@@ -261,44 +231,31 @@ You cannot tell at a glance whether a generated system is sound. You have to und
 
 ### Learn a method for directing AI
 
-1. **Understanding the need** — what is true now, what is the goal, what we will do, how we will know
-2. **Designing the system** — scale, constraints, architecture, boundaries, metrics
-3. **Framing the problem** — turn a fuzzy business into a model you can compute and optimize
+A method for understanding the need asks what is true now, what the goal is, what we will do, and how we will know. A method for designing the system names the scale, the constraints, the architecture, the boundaries, and the metrics. A method for framing the problem turns a fuzzy business into a model you can compute and optimize.
 
 ### Learn a system of architecture and algorithmic ideas
 
-You do not have to hand-write every algorithm. You do have to:
-
-- understand the core of each design and idea
-- know which problem gets which design
-- use that to direct the model
+You do not have to hand-write every algorithm. You do have to understand the core of each design and each idea. You have to know which problem gets which design. You have to use that to direct the model.
 
 ### Keep practicing verification
 
-Every time the model hands you code, ask:
+Every time the model hands you code, ask these questions. What is the complexity? Will it run at my data size? Were any edges missed? Is there a better algorithm? Will this architecture scale? Is there a single point of failure?
 
-- what is the complexity?
-- will it run at *my* data size?
-- any edges missed?
-- is there a better algorithm?
-- will this architecture scale?
-- any single point of failure?
-
-**The first weeks take time. After a month or two you get an instinct — one glance tells you if it is wrong.**
+**The first weeks take time. After a month or two, you get an instinct. One glance tells you if it is wrong.**
 
 ---
 
 ## Addendum: who should direct AI — cheaper people, or people who understand the product?
 
-Once AI writes the code, who should stand in front of it? Two V2EX threads offered two swaps: one swaps down, to cheaper people; one swaps sideways, to people who understand the product.
+Once AI writes the code, who should stand in front of it? Two V2EX threads offered two swaps. One swaps down, to cheaper people. One swaps sideways, to people who understand the product.
 
 ### Swapping down: a janitor with an Agent
 
-A V2EX thread floated a cost-cut idea: stop hiring programmers; hire ordinary people; give each ~$1000/month of AI Agent budget. Humans describe needs, test, and accept; the Agent writes code. One senior salary, the pitch goes, could fund several “ordinary person + Agent” seats.
+A V2EX thread floated a cost-cut idea. Stop hiring programmers. Hire ordinary people. Give each about $1000 a month of AI Agent budget. Humans describe the need, test, and accept. The Agent writes the code. One senior salary, the pitch goes, could fund several seats of an ordinary person plus an Agent.
 
 Source: [Can janitors and security guards with AI Agents replace programmers?](https://www.v2ex.com/t/1243894)
 
-The replies did not buy the payroll math. The recurring cuts map onto this essay:
+The replies did not buy the payroll math. The recurring cuts map onto this essay.
 
 | Thread claim | What it nails |
 |------|------|
@@ -309,31 +266,25 @@ The replies did not buy the payroll math. The recurring cuts map onto this essay
 | The realistic shape is “a strong person directing many Agents,” not “cheaper people stacking more Agents” | Org form: ~10% strong people + AI, not swap the 90% for cheaper operators |
 | A disposable tool that “works” may be fine; maintainability, iteration, and debug loops still need experience | Runs ≠ owns |
 
-When the OP insisted they meant line workers and security guards—not product managers—someone replied, roughly: “Wait, you’re serious?” The community default: treating “zero-background Agent operators replace engineering” as a real plan reads as either naive or engagement bait.
+When the original poster insisted they meant line workers and security guards, and not product managers, someone replied, roughly, wait, you are serious? The community default is this. Treating zero-background Agent operators as a real plan to replace engineering reads as either naive, or as bait for engagement.
 
-That does not contradict the rest of this piece:
+That does not contradict the rest of this piece.
 
-- **CRUD / work that fits a short context window** gets punched through—an ordinary person + Agent might ship a usable small tool.  
-- **Need definition, boundaries, constraints, and result evaluation** stay scarce—so the amplifier favors people who can ask, redirect, and own outcomes, not a payroll swap to cheaper operators.  
-- The future looks more like AI trainers directing Agent fleets than security guards on a Claude subscription replacing the eng org.
+**CRUD, and work that fits a short context window, gets punched through.** An ordinary person plus an Agent might ship a small tool that is usable. **Defining the need, the boundary, the constraint, and the evaluation of the result stay scarce.** So the amplifier favors people who can ask, redirect, and own the outcome. It does not favor a payroll swap to a cheaper operator. The future looks more like an AI trainer directing a fleet of Agents. It looks less like a security guard on a Claude subscription replacing the engineering organization.
 
-One-line pin: **a hundred people with dragon-slaying swords still may not beat a real master; a few people who know how to use heaven-reliant swords might punch above their weight.**
+The one-line pin is this. **A hundred people with dragon-slaying swords still may not beat a real master. A few people who know how to use a heaven-reliant sword might punch above their weight.**
 
 ### Swapping sideways: let product people direct
 
-Another thread's OP (recognized in the replies as Gefei, a well-known indie-dev blogger) went the other way: years from now, having programmers direct AI may look like a detour; the person who truly understands and owns the product should direct it. He added that this need not be a product manager, since some PMs don't understand the product either. Roles will blur, and super-individuals will multiply.
+The original poster of the other thread, recognized in the replies as Gefei, a well-known indie-dev blogger, went the other way. Years from now, having programmers direct AI may look like a detour. The person who truly understands the product, and owns it, should direct the work. He added that this person need not be a product manager, since some product managers do not understand the product either. Roles will blur. Super-individuals will multiply.
 
 Source: [Having programmers direct AI to write code may be a detour](https://www.v2ex.com/t/1236256)
 
-This thread split far more than the first one, with real arguments on both sides.
+This thread split far more than the first one. There were real arguments on both sides.
 
-**For:**
+The side in favor said this. Product manager and programmer are divisions of labor from before AI. A new productive force brings a new relation of production, and a new job title. The people who direct AI and actually ship are no longer programmers. The role just lacks a name yet. Someone called it OPC, a one-person company. Building software will feel more like writing a novel. Code is the medium. Ideas, taste, judgment, and owning the result decide the outcome.
 
-- PM and programmer are pre-AI divisions of labor; new productive forces bring new relations of production, and new job titles.
-- The people who direct AI and actually ship are no longer programmers; the role just lacks a name yet. Someone called it OPC (one-person company).
-- Building software will feel more like writing a novel: code is the medium; ideas, taste, judgment, and owning the result decide the outcome.
-
-**Against:**
+The side against is in this table.
 
 | Thread claim | What it nails |
 |------|------|
@@ -343,22 +294,17 @@ This thread split far more than the first one, with real arguments on both sides
 | Implementing a state machine and scheduling three client visits tomorrow: you can't switch between them even once a month | Attention is narrow; one person doing everything has a ceiling |
 | Say "software engineer" instead of "programmer" and product is already in scope; if PMs can take your job, you can take theirs | Titles don't define roles |
 
-There was also a fight about AI's ceiling: one side said judging by today's AI is static thinking; the other replied that model potential ≠ real-world output, and physical bottlenecks, running out of quality data, and constraint drift on long tasks are hard limits.
+There was also a fight about the ceiling of AI. One side said that judging by today's AI is static thinking. The other replied that model potential is not the same as real-world output. A bottleneck in the physical world, running out of high-quality data, and constraint drift on a long task are hard limits.
 
-Two first-hand notes worth keeping:
-
-- "With AI I haven't thought hard about design in ages. Just get it running. My brain feels mushy." This person now deliberately slows down, reads the output, and thinks before prompting.
-- "AI looks strongest in the areas you know least; it just lifts your floor." Put differently: the less you know, the harder it is to see it's wrong.
+Two first-hand notes are worth keeping. With AI, this person had not thought hard about design in ages. Just get it running. The brain feels mushy. This person now deliberately slows down, reads the output, and thinks before prompting. The other note is that AI looks strongest in the areas you know least. It just lifts your floor. Put differently, the less you know, the harder it is to see that it is wrong.
 
 ### Two swaps, one answer
 
-The two threads mirror each other. Swapping down was rejected almost unanimously; swapping sideways was hotly contested, but the objections share a root with the first thread: **whoever stands in front of AI must be able to judge options, stop drift, and own the result.**
+The two threads mirror each other. Swapping down was rejected almost unanimously. Swapping sideways was contested hotly. The objections share a root with the first thread. **Whoever stands in front of AI must be able to judge an option, stop a drift, and own the result.**
 
-- **Titles change; the required skills don't.** Product sense without implementation sense, and AI amplifies the cost of picking the wrong design; coding without user sense, and AI amplifies how fast you build the wrong thing.
-- **AI amplifies what you have; it does not fill what you lack.** Y = F(X) holds for PMs and programmers alike.
-- **The org shape trends toward a few people with both need judgment and implementation judgment, directing many Agents.** Not a cheap crowd, and not simply PMs taking over.
+Titles change. The required skills do not. Product sense without implementation sense, and AI amplifies the cost of picking the wrong design. Coding without a sense of the user, and AI amplifies how fast you build the wrong thing. AI amplifies what you have. It does not fill what you lack. Y = F(X) holds for product managers and for programmers alike. The shape of the organization trends toward a few people who have both need judgment and implementation judgment, directing many Agents. That is not a cheap crowd. It is also not simply product managers taking over.
 
-So the question isn't "programmers or PMs direct AI," but who holds both kinds of judgment. For programmers, that is the direction this essay argues: take one more step toward product and business, instead of guarding the increasingly cheap badge of "I can write code."
+So the question is not whether programmers or product managers direct AI. The question is who holds both kinds of judgment. For programmers, that is the direction this essay argues. Take one more step toward the product and the business. Guarding the badge of "I can write code" gets cheaper every year, and it does not carry you far.
 
 ---
 
@@ -366,30 +312,19 @@ So the question isn't "programmers or PMs direct AI," but who holds both kinds o
 
 ### Recap
 
-1. **AI changed encoding, not engineering** — you move from executor to decider
-2. **Experience is not baggage; it is how you drive the model** — the pits you fell in *are* the constraints it needs
-3. **You do not have to write the code. You have to know good from bad** — verification is scarcer than coding
-4. **The real risk is not age. It is stopping** — seniors who refuse the tools get replaced too
+AI changed encoding. It did not change engineering. You move from executor to decider. Experience is not baggage. It is how you drive the model. The pits you fell in are the constraints it needs. You do not have to write the code. You have to know good from bad. Verification is scarcer than coding. The real risk is stopping. Age itself is not that risk. A senior who refuses the tools gets replaced too.
 
 ### Two paths
 
-**Worse: fight AI, play "code traitor"**
+The worse path is to fight AI and play code traitor. Work without names and without patterns. Invent wheels. Write DSLs. Stay closed. Do not publish.
 
-- work without names and patterns
-- invent wheels, write DSLs
-- stay closed, do not publish
-
-**Better: embrace AI, become an AI trainer**
-
-- learn a method for directing models
-- own architecture and algorithmic thinking
-- keep practicing verification
+The better path is to embrace AI and become an AI trainer. Learn a method for directing a model. Own architecture and algorithmic thinking. Keep practicing verification.
 
 ### Last line
 
 Code goes stale. Frameworks die. **Understanding of the problem, and judgment, only compound with time.**
 
-An experienced programmer plus AI does not even have to stay employed — contracting, part-time, a one-person company are all open.
+An experienced programmer plus AI does not even have to stay employed. Contracting, part-time work, and a one-person company are all open.
 
 **For people with experience, this is a rare opening.**
 
