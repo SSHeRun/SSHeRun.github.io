@@ -1,6 +1,6 @@
 ---
 title: 'How to Spot AI Writing in Chinese'
-description: 'A V2EX thread on a Zhihu ban shows why detector scores often clash with human taste—and which Chinese AI tells, fake sincerity, and soft-promo patterns actually work. Tables and examples included.'
+description: "After a Zhihu ban, V2EX described Chinese AI prose. A detector can score a text 99.6% human while people see templates, fake sincerity, and a soft promo."
 pubDate: '2026-11-07'
 updatedDate: '2026-11-15'
 heroImage: '../../assets/cover-spot-ai-writing-in-chinese-en.jpg'
@@ -9,9 +9,9 @@ lang: en
 translationKey: 'spot-ai-writing-in-chinese'
 ---
 
-Zhihu banned someone for “suspected AI-assisted content.” The author asked V2EX: how did they even tell?
+Zhihu banned someone for suspected AI-assisted content. The author asked V2EX how anyone could even tell.
 
-The interesting part wasn’t watermark debate. The thread almost unanimously answered a sharper question: **what does Chinese AI-flavored prose look like?** Detector scores often fight human taste. More reliable signals are template sentences, fake sincerity, emotional flatness, and “correct fluff + soft promo.”
+The interesting part was not a debate about watermarks. The thread almost unanimously answered a sharper question. **What does Chinese prose with an AI flavor look like?** Detector scores often fight human taste. The more reliable signals are template sentences, fake sincerity, emotional flatness, and correct fluff with a soft promotion attached.
 
 Source: [V2EX #1254605](https://www.v2ex.com/t/1254605)
 
@@ -19,80 +19,80 @@ Source: [V2EX #1254605](https://www.v2ex.com/t/1254605)
 
 ![How to spot AI writing in Chinese — overview](../../assets/inline-spot-ai-writing-in-chinese-01.jpg)
 
-The OP pasted a “my take on reading English classics” essay, claiming only a few words were edited. Zhuque scored it 99.6% human / 0.4% AI.
+The original poster pasted an essay about reading English classics, and claimed only a few words had been edited. Zhuque scored it 99.6% human and 0.4% AI.
 
 | Who | Verdict | Note |
 |---|---|---|
-| Zhuque detector | 99.6% human | Clashes with commenter taste |
-| Commenters | Obviously AI | Templates, fake sincerity, soft promo |
-| Second half of text | BookYell manual tone | Pain setup → features → “for example” new product |
+| Zhuque detector | 99.6% human | It clashes with what the commenters tasted |
+| Commenters | Obviously AI | Templates, fake sincerity, and a soft promotion |
+| Second half of the text | The tone of a BookYell manual | Pain is set up, then features, then "for example" and a new product |
 
-Later replies used “we’ll verify / we’ll maintain,” which basically confirmed promo intent.
+Later replies used "we will verify" and "we will maintain." That basically confirmed the intent to promote.
 
-Real conclusion: **people hate AI-flavored marketing more than they hate “used AI.”**
+The real conclusion: **people hate marketing that tastes like AI more than they hate the fact that someone used AI.**
 
-## Vibe signals that give it away
+## Signals in the prose that give it away
 
 ![Fake golden lines and empty pockets](../../assets/inline-spot-ai-writing-in-chinese-03.jpg)
 
-| Signal | Sample flavor | Why it smells |
+| Signal | What the sample tastes like | Why it smells |
 |---|---|---|
-| Empty contrast | “but I’m not lying”—but about what? | Template turn with no anchor |
-| Weird collocation | Harvests that “grow on the body” | Near-broken, not human |
-| Over-tidy structure | First feel, then culture, finally “don’t treat it as a task” | School-essay form |
-| Restrained emotion | “Almost gave up” as a sticker | Labeled emotion in a manual |
-| Too-complete grammar | Every clause intact | Humans drop subjects |
-| Written + spoken mashup | Formal parallels ending in slang | Two registers welded |
+| An empty contrast | "But I am not lying." But about what? | A template turn, with nothing to anchor it |
+| A weird collocation | Harvests that "grow on the body" | It is nearly broken. It is not how a person talks |
+| Structure that is too tidy | First the feel, then the culture, finally "do not treat it as a task" | The form of a school essay |
+| Emotion that is too restrained | "I almost gave up," used as a sticker | Emotion labeled inside a manual |
+| Grammar that is too complete | Every clause is intact | People drop subjects |
+| Written language welded to spoken language | Formal parallels that end in slang | Two registers welded together |
 
-Brutal test: you feel “deeply moved,” yet can’t restate a single new fact. That’s aislop.
+There is a brutal test. You feel deeply moved, and you still cannot restate a single new fact. That is aislop.
 
-## Chinese AI tells: a phrase checklist
+## Chinese AI tells: a checklist of phrases
 
-| # | Tell | Why suspicious |
+| # | Tell | Why it is suspicious |
 |---|---|---|
-| 1 | Endless “not X, but Y” | Fake dialectic, often zero information |
-| 2 | “What’s truly scarce / what we should really fear is never…” | Correct-fluff opener |
-| 3 | “In one sentence,” “put simply,” “this is what I really mean” | Self-dramatizing |
-| 4 | “Let me break it down from X angles” | Slide-deck voice |
-| 5 | “Underlying logic” wrapping obvious truths | Noun inflation |
-| 6 | Avoiding “maybe / probably / I feel” | Missing human hedges |
+| 1 | Endless "not X, but Y" | A fake dialectic. The information is often zero |
+| 2 | "What is truly scarce, or what we should really fear, is never…" | The opener of correct fluff |
+| 3 | "In one sentence," "put simply," "this is what I really mean" | The writer is dramatizing themselves |
+| 4 | "Let me break this down from X angles" | The voice of a slide deck |
+| 5 | "Underlying logic" wrapped around an obvious truth | The noun is inflated. The content is not |
+| 6 | Avoiding "maybe," "probably," and "I feel" | The hedge a real person uses is missing |
 
-## Why single detectors fail
+## Why a single detector fails
 
 ![How to spot AI writing in Chinese — detail](../../assets/inline-spot-ai-writing-in-chinese-02.jpg)
 
-| Method | Useful for | Don’t mythologize |
+| Method | Useful for | Do not mythologize it |
 |---|---|---|
-| Single detector score | Coarse filter | Often fights vibe |
-| Fine structure | Enumeration + sales UX + default examples | More stable than a total |
-| Invisible watermarks | Exist | Break under editing |
-| Draft history | One paste vs iterative edits | Sometimes beats model score |
-| Platform folds | May be reports | Humans get false positives |
+| A single detector score | A coarse filter | It often fights the vibe |
+| Fine structure | Enumeration, a sales-like exchange, and default examples | More stable than a total score |
+| Invisible watermarks | They exist | They break when someone edits |
+| Draft history | One paste, versus edits made step by step | Sometimes it beats the model's score |
+| A platform folding the post | It may be a report | Humans get false positives too |
 
-A real reader who struggled with a book usually names the chapter and the quit moment—not just a famous title.
+A real reader who struggled with a book usually names the chapter, and the moment they quit. They do not only drop a famous title.
 
-## A practical checklist
+## A checklist you can use
 
 ![Review desk: taste vs conflicting gauges](../../assets/inline-spot-ai-writing-in-chinese-04.jpg)
 
 | Layer | Red flags |
 |---|---|
-| Structure | Stacked not-but; “in short / first / second”; “let me unpack”; over-aligned paragraphs |
-| Diction | Odd metaphors; formal/spoken mashups; contrasts with no object; missing hedges; over-complete SVO; default LLM examples |
-| Strategy | Profound feel, no restatable knowledge; pain → product-manual order; “for example” + unfamiliar product |
-| Practice | Train on pre-AI prose; short blurbs hard; wait days before rereading own AI drafts; check draft history |
+| Structure | Stacked "not X, but Y." "In short," "first," "second." "Let me unpack." Paragraphs lined up too neatly |
+| Diction | An odd metaphor. Formal language mashed with spoken language. A contrast with no object. Missing hedges. An over-complete subject, verb, and object. A default example from a language model |
+| Strategy | It feels profound, and there is no knowledge you can restate. Pain, then the order of a product manual. "For example," followed by a product the reader does not know |
+| Practice | Train on prose from before AI. A short blurb is hard to judge. Wait a few days before you reread your own AI draft. Check the history of the draft |
 
-Caveats: humans can fake AI style; careful revision can erase local tells; detectors aren’t silver bullets.
+Two caveats. A person can fake the style of AI. A careful revision can erase a local tell. A detector is not a silver bullet.
 
 ## Three takeaways
 
-| Role | Move |
+| Role | What to do |
 |---|---|
-| Content / product copy | Inject concrete experience, broken spoken edges, real uncertainty |
-| Moderation | Rules + promo structure + human review; don’t bet one score |
-| Platforms | Users often hate electronic slop marketing, not the tool |
+| Content, or product copy | Put in a concrete experience, a broken edge of spoken language, and real uncertainty |
+| Moderation | Use the rules, the structure of the promotion, and a human review. Do not bet on one score |
+| Platforms | What users often hate is marketing that is electronic slop, not the tool |
 
-Detection is always probabilistic. What’s scarce isn’t “prove it was AI”—it’s still writing sentences with body temperature, and still being worth believing.
+Detection is always a probability. What is scarce is not a proof that the text was AI. It is still writing a sentence that has a body temperature, and still being worth believing.
 
 ## Related posts
 
