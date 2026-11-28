@@ -1,23 +1,23 @@
 ---
 title: 'ChatGPT 引用里只有约 25% 在 Bing 首页：一场 38 词对照实验'
-description: 'r/TechSEO 实验：147 个被引站与 Bing/Google 首页重叠约 25%/24.5%，60.5% 两边都不在。详述方法、分类型结果，并拆解评论里的索引延迟、query rewrite、分母批评与复现证据。'
+description: '38 个词的对照：被引站点里约 25% 在 Bing 首页，24.5% 在 Google 首页，60.5% 两边都不在。Bing 几乎不能当引用的代理。'
 pubDate: '2026-11-15'
 heroImage: '../../assets/cover-chatgpt-cite-bing-pageone-overlap.jpg'
 tags: ['创业', 'LLM']
 lang: zh
 ---
 
-有人想用 **Bing 排名追踪** 顺便当 **ChatGPT 引用追踪**——逻辑是：若 ChatGPT 检索吃的是 Bing，那 page one 应该能预测它引谁。
+有人想用 **Bing 的排名追踪**，顺便当成 **ChatGPT 的引用追踪**。逻辑是：如果 ChatGPT 检索吃的是 Bing，那首页应该能预测它引谁。
 
-[u/raja314 在 r/TechSEO](https://www.reddit.com/r/TechSEO/comments/1xv27pf/25_of_the_sites_chatgpt_cited_were_on_bings_first/) 用 2026-10-19 的对照实验把这句话测穿了：**被引站点里约 25% 落在 Bing 首页、24.5% 落在 Google 首页，60.5% 两边都不在。** Bing 几乎不比 Google 更能当代理。
+[u/raja314 在 r/TechSEO](https://www.reddit.com/r/TechSEO/comments/1xv27pf/25_of_the_sites_chatgpt_cited_were_on_bings_first/) 用 2026-10-19 的对照实验，把这句话测穿了。**被引站点里大约 25% 落在 Bing 首页，24.5% 落在 Google 首页，60.5% 两边都不在。** Bing 几乎不比 Google 更能当代理。
 
-下面按「实验怎么做 → 数字 → 楼里怎么吵」展开；评论观点按派系归类，并保留关键原声量级。
+下面按这个顺序展开：实验怎么做，数字是什么，楼里怎么吵。评论按派系归类，关键的原声量级留着。
 
-## 1. 实验动机与设计
+## 1. 实验的动机和设计
 
 ![ChatGPT 引用与搜索首页几乎错位的氛围](../../assets/inline-chatgpt-cite-bing-pageone-overlap-01.jpg)
 
-9 月 r/seo 吵过：ChatGPT 用的是 Google 索引还是 Bing？若答案是 Bing，SEO 团队已有的 Bing rank tracker 就能「一份数据两头用」。作者（RankControl 团队）决定用真词测「重叠有多大」。
+9 月，r/seo 吵过一件事。ChatGPT 用的是 Google 的索引，还是 Bing 的？如果答案是 Bing，SEO 团队已经有的 Bing 排名追踪，就能一份数据两头用。作者来自 RankControl 团队。他们决定用真词，测重叠到底有多大。
 
 | 项 | 做法 |
 |---|---|
@@ -28,11 +28,11 @@ lang: zh
 | 匹配粒度 | **域名级**（Forbes 不同文也算同站命中）——偏松，不是 URL 精确匹配 |
 | 限制 | 每词只跑 1 次、单日；浏览器物理位置在美国外 |
 
-作者自己点名的限制很重要：单次方差大；域名匹配会高估「真重叠」。
+作者自己点名的限制很重要。单次的方差大。按域名匹配，会高估「真的重叠」。
 
-## 2. 主结果：重叠薄，空白厚
+## 2. 主结果：重叠很薄，空白很厚
 
-38 词里，ChatGPT **真正联网搜索 26 次**；另外 12 次多靠记忆（how-to / what is 居多）。26 次共引用 **147** 个不同站点。
+38 个词里，ChatGPT **真正联网搜索了 26 次**。另外 12 次多半靠记忆，how-to 和 what is 居多。26 次一共引用了 **147** 个不同的站点。
 
 | 指标 | 数值 |
 |---|---|
@@ -44,11 +44,11 @@ lang: zh
 | 候选池里在 Bing 首页 | **18.6%** |
 | 候选池里在 Google 首页 | **10%** |
 
-读法：
+读法是这样。
 
-- Bing 与 Google 作为「被引站是否已在原词首页」几乎打平——**没有「Bing 代理特权」。**  
-- 候选池里 Bing 占比高于 Google（18.6% vs 10%），楼里有人解读为检索侧更偏 Bing feed，但**最终 cite 仍大量落在池外/首页外**。  
-- **60.5%** 才是刺眼数字：多数被引站，按你追踪的原词去看两边首页，根本不在。
+- Bing 和 Google，作为「被引站是否已经在原词的首页」，几乎打平。**没有「Bing 代理特权」。**
+- 候选池里，Bing 的占比高于 Google，18.6% 对 10%。楼里有人把这读成：检索这一侧更偏 Bing 的信息源。但**最终被引的，仍然大量落在池子外面，或者首页外面。**
+- **60.5%** 才是刺眼的数字。多数被引的站，按你追踪的原词去看两边的首页，根本不在。
 
 ### 分类型
 
@@ -57,50 +57,49 @@ lang: zh
 | 品牌搜索（最好） | asana vs monday | ~37% | ~33% |
 | 软件类（最差） | help desk software | ~17% | ~20% |
 
-品牌词变体少、官网常同时出现在 SERP 与引用；宽软件词被 query expansion 打散，重叠塌缩。
+品牌词的变体少。官网常常同时出现在搜索结果和引用里。宽的软件词会被查询扩展打散，重叠就塌了。
 
 ## 3. 关键机制：它不搜你追踪的那个词
 
 ![短词种子扇出成长查询再选源的氛围](../../assets/inline-chatgpt-cite-bing-pageone-overlap-02.jpg)
 
-主帖给了一个 rewrite 样本：
+主帖给了一个改写的样本。
 
-- 你追踪：`best crm for small business`  
-- ChatGPT 实际搜：`best CRM software for small businesses 2026 pricing features comparisons`  
+- 你追踪的是：`best crm for small business`
+- ChatGPT 实际搜的是：`best CRM software for small businesses 2026 pricing features comparisons`
 - 结果：9 个被引站里，**只有 1 个**在原词的 Bing 首页上。
 
-楼里 OP 补充（14 个词子集）：
+楼主对 14 个词的子集又补了一组数。
 
 | 对照 | 站点重叠 |
 |---|---|
 | 原词 Bing page1 vs rewrite 的 Bing page1 | 仅 **23%** 相同 |
 | 被引站落在 rewrite 的 Bing page1 | **19%**（同子集上原词是 24%） |
 
-也就是说：就算你去追 rewrite 后的 SERP，也**未必**更能预测最终 citation——至少在这个子集上没有变好。
+也就是说，就算你去追改写之后的搜索结果，也**未必**更能预测最终的引用。至少在这个子集上，没有变好。
 
-**Payroll 反例（说明「名单」有时比原词排名要紧）：**  
-原词几乎对不上；rewrite 主动点名 Gusto / QuickBooks Payroll / OnPay / ADP 并要 official pricing 后，7 个被引站里 **5 个**落在该 rewrite 的 Bing 首页，**原词首页为 0**。
+**Payroll 是一个反例。它说明，「名单」有时比原词的排名要紧。** 原词几乎对不上。改写主动点名 Gusto、QuickBooks Payroll、OnPay、ADP，并要求官方定价之后，7 个被引站里有 **5 个**落在这次改写的 Bing 首页上。**原词首页是 0。**
 
-## 4. 评论观点拆解
+## 4. 评论怎么拆
 
-### A. 独立索引与延迟（最高赞顶楼 ↑3）
+### A. 独立索引，以及延迟（最高赞的顶楼，↑3）
 
-**tamtamdanseren**：别默认直连 live search；可能是独立索引；应做跨时间延迟测试。
+**tamtamdanseren** 说：别默认它直连实时搜索。可能是一套独立索引。应该做跨时间的延迟测试。
 
-**OP 回应要点：**
+**楼主的回应，要点是这些。**
 
-- OpenAI 文档：有时会改写查询并提交给 search providers，并链到 Microsoft 隐私声明 → Bing 是 feed 之一，不是唯一。  
-- 网络流量里被称为 **Labrador** 的自有索引研究：其返回与 Bing top20 仅约 **1.5%** 重叠。  
-- Cloudflare 2026-10-15 宣布与 OpenAI 的爬虫发现/再访试点。  
-- 下次实验想法：用「上月 Bing 首页」预测「本月引用」。
+- OpenAI 的文档说，有时会改写查询，再提交给搜索提供方，并链到微软的隐私声明。所以 Bing 是信息源之一，不是唯一的。
+- 网络流量里有一个被称为 **Labrador** 的自有索引研究。它的返回和 Bing 前 20 名，只有大约 **1.5%** 重叠。
+- Cloudflare 在 2026-10-15 宣布，和 OpenAI 做爬虫发现与再访的试点。
+- 下次实验的想法：用「上个月的 Bing 首页」去预测「这个月的引用」。
 
-### B. 品牌词 vs 宽词
+### B. 品牌词，对照宽词
 
-**Sakshambaranwal25**：37% 对品牌合理；17% 对 help desk 类证明 expansion 杀伤力。
+**Sakshambaranwal25** 说：37% 对品牌词是合理的。17% 对 help desk 这一类，证明扩展的杀伤力。
 
-**OP**：品牌站常「两边都有」；大切口上可能更重要的是进模型/检索的**已知名单**，而不是你那条 seed keyword 的名次。
+**楼主**说：品牌站常常「两边都有」。在大切口上，更重要的也许是进入模型或检索的**已知名单**，而不是你那条种子词的名次。
 
-### C. 外部复现 + 页面类型（Ishan_GS / Growthspree）
+### C. 外部复现，以及页面类型（Ishan_GS / Growthspree）
 
 | 他们的证据 | 数字 |
 |---|---|
@@ -108,40 +107,39 @@ lang: zh
 | 200 题：短关键词 vs 长问（中位 6 vs 22 词） | 两边 page1 站点重叠仅 **24%** |
 | 链接落点 | **98%** 公司站；约 **50%** 首页、**23%** 定价页 |
 
-结论：rank tracker 按「help desk software」这类词理解的排名，天然对不上「被引的是首页/定价页」。他们主张直接 track citations（产品：Salient）。
+结论是：排名追踪按「help desk software」这类词去理解的排名，天然对不上「被引的是首页或定价页」。他们主张直接追踪引用。产品叫 Salient。
 
 ![被引更多是官网与定价页的氛围](../../assets/inline-chatgpt-cite-bing-pageone-overlap-03.jpg)
 
-**OP 附和**：9 月 12 个买家问、94 个被引页——仅 1 个 roundup，其余多为 pricing / help / product；漏检主因更像「页面类型」，不一定是「哪个索引」。
+**楼主附和。** 9 月有 12 个买家问题，94 个被引页面。只有 1 个是汇总文。其余多为定价、帮助和产品页。漏检的主因更像「页面类型」，不一定是「哪个索引」。
 
 ### D. 三层模型（Upstairs_Control_611）
 
-把链路写成：
+把链路写成这样。
 
 ```text
 tracked keyword → AI-rewritten search / fan-out → final cited source set
 ```
 
-即使上游共享部分检索基建，**原词 page-1 也不能预测最终 cite**。60.5%「两边都不在」支持：塑造引用的是 rewrite + 源选择，不是你看板里的那条 SERP。排名只配当 supporting context。
+即使上游共享一部分检索基建，**原词的首页也不能预测最终的引用。** 60.5%「两边都不在」，支持的是：塑造引用的是改写，加上对来源的选择，不是你看板上的那条搜索结果。排名只配当辅助的上下文。
 
-**brilliantzen** 补充观测面：服务器日志里的 AI crawler UA、chatgpt.com / perplexity 推荐流量；并夹带自家 CMS 宣传——有用的是「抓取 ≠ 被写进答案」这句。
+**brilliantzen** 补了一个观察面。服务器日志里的 AI 爬虫标识，以及 chatgpt.com 和 perplexity 的推荐流量。他还夹带了自家内容系统的宣传。有用的是这一句：抓到了，不等于被写进答案。
 
-### E. 「Bing 喂检索、模型从更大集合挑」（romerogers）
+### E. 「Bing 喂检索，模型从更大的集合里挑」（romerogers）
 
-25% 只略高于 24.5% → Bing tracker 仍漏约 **3/4** 被引站。候选池 18.6% vs 10% 可读成 Bing 更参与 retrieval，但最终挑选远宽于 page one。建议 log rewrite；并问 60%「都不在」是否多为 listicle——OP 称本帖未分桶，另测里更偏 vendor 页。
+25% 只略高于 24.5%。所以 Bing 的追踪仍然漏掉大约 **3/4** 的被引站。候选池 18.6% 对 10%，可以读成 Bing 更参与检索。但最终的挑选，远宽于首页。建议把改写记下来。并问：那 60%「都不在」的，是不是多为清单文。楼主说，本帖没有分桶。另一次测试里，更偏厂商的页面。
 
-### F. 稳定性（FailonOB_SEO ↔ OP）
+### F. 稳定性（FailonOB_SEO 和楼主）
 
-单次单日会晃。OP 同日另测：5 个买家问 × 3 跑——28 个被点名产品里 22 次次出现，但 **2/5** 题的 top pick 变了（这是**名字**，不是 URL；citation 可能抖得更凶）。下次计划：同词多日。
+只跑一次、只跑一天，会晃。楼主同一天另测：5 个买家问题，乘以 3 次。28 个被点名的产品里，有 22 个每次都出现。但 **2/5** 的题，首选变了。这是**名字**，不是网址。引用可能抖得更凶。下次的计划是：同一个词，跨多天。
 
-### G. 分母与预测方向（ArfadiaOfficial）——方法论核心批评
+### G. 分母，以及预测的方向（ArfadiaOfficial）。这是方法论上的核心批评
 
 ![ranked-only / cited-only / 重叠三分区的氛围](../../assets/inline-chatgpt-cite-bing-pageone-overlap-04.jpg)
 
-关键点：**「被引站中有多少也在首页」≠「在首页则有多大概率被引」。**  
-前者从 citation 出发，说不清「排上了但从未被引」的那些站。
+关键点是：**「被引的站里有多少也在首页」，不等于「在首页则有多大概率被引」。** 前者从引用出发。它说不清那些「排上了、但从未被引」的站。
 
-正确测「rank tracking 是否可预测」应做 **per-query** 表：
+要测「排名追踪能不能当预测」，应该做**按每条查询**的表。
 
 | 格子 | 含义 |
 |---|---|
@@ -149,25 +147,25 @@ tracked keyword → AI-rewritten search / fan-out → final cited source set
 | ranked only | 排上了但没被引 |
 | cited only | 被引了但不在你看的首页 |
 
-并要求：同分同地；先按 query 内比较再汇总；记录候选池大小；拆开 **domain 重叠 vs page 重叠**。
+还要求：同一次、同一个地点。先在查询内部比较，再汇总。记下候选池的大小。拆开**域名重叠和页面重叠**。
 
-**OP 承认方向**：本实验是 citation→rank 方向。仅有的「反过来」线索：
+**楼主承认方向。** 本实验是从引用走向排名。仅有的「反过来」的线索是这些。
 
 | 引擎 | #1 站被 ChatGPT 引用的词数 |
 |---|---|
 | Bing | **7 / 26** |
 | Google | **11 / 26** |
 
-也确认匹配是站点级，Forbes 不同文也会算命中——下一版应改 page-level。
+他也确认，匹配是站点级的。Forbes 的不同文章也会算命中。下一版应该改成页面级。
 
-## 5. 可带走的结论
+## 5. 可以带走的结论
 
-1. **不要用 Bing（或 Google）首页排名代理 ChatGPT 引用。** 25%≈24.5%，且 60.5% 两边都不在。  
-2. **直接跑 prompt、记录 citation**；需要的话再并排对照多引擎。  
-3. **记录 rewrite 查询**；宽词上「进入候选/品牌名单」有时比 seed keyword 名次更关键。  
-4. 下一代实验清单：同跑同地、page-level、per-query 混淆矩阵、跨日延迟、候选池分母、首页/定价页分桶。
+1. **不要用 Bing 或 Google 的首页排名，去代理 ChatGPT 的引用。** 25% 大约等于 24.5%，而且 60.5% 两边都不在。
+2. **直接跑提示词，记下引用。** 需要的话，再并排对照多个引擎。
+3. **把改写后的查询记下来。** 在宽词上，「进入候选名单或品牌名单」，有时比种子词的名次更关键。
+4. 下一代实验的清单：同一次、同一个地点，页面级，按查询的混淆矩阵，跨天的延迟，候选池当分母，首页和定价页分开装桶。
 
-相关阅读：本站 [[geo-vs-seo-same-or-separate|GEO 和 SEO 是一回事吗]]——底座可共享，出口已经分叉；**引用 ≠ 排名**。
+相关阅读：本站 [[geo-vs-seo-same-or-separate|GEO 和 SEO 是一回事吗]]。底座可以共享，出口已经分叉。**引用不等于排名。**
 
 飞书细表：[实验与评论拆解](https://ucnmc9l8zk8f.feishu.cn/docx/G7f0dEQGpouX3TxnXdCcJeZCnbg)。
 
