@@ -1,6 +1,6 @@
 ---
 title: 'Will AI Shrink Total Jobs? Demand vs Productivity'
-description: "A V2EX thread argues jobs track demand, not productivity — and human desire forever outruns AI. The comments tear into effective demand, prices and deflation."
+description: "A V2EX thread says jobs follow demand, not productivity. The comments then split desire from what people can actually pay for, and from the price."
 pubDate: '2026-08-29'
 heroImage: '../../assets/cover-ai-economy-jobs-demand-en.jpg'
 tags: ['LLM', '创业']
@@ -8,27 +8,27 @@ lang: en
 translationKey: 'ai-economy-jobs-demand'
 ---
 
-A recent V2EX thread asked a question many people feel but few unpack cleanly: **if we push AI hard, will total jobs in society shrink?**
+A recent thread on V2EX asked a question many people feel, and few unpack cleanly. **If we push AI hard, will the total number of jobs in society shrink?**
 
-The OP’s answer is blunt: no. Not because of the slogan “AI creates new jobs,” but because of a near-accounting claim—**jobs follow demand, not productivity.**
+The original poster's answer is blunt: no. The reason is not the slogan that AI creates new jobs. It is a claim that sits close to an accounting identity. **Jobs follow demand. They do not follow productivity.**
 
-Here is the distilled argument, plus where it helps and where it breaks.
+Here is the argument, distilled, plus where it helps and where it breaks.
 
 ## Nail the definition first
 
-![AI 会不会让总岗位变少？一张表讲清生产力与需求 — overview](../../assets/inline-ai-economy-jobs-demand-01.jpg)
+![A table of productivity and demand, overview](../../assets/inline-ai-economy-jobs-demand-01.jpg)
 
-Productivity, in the post, means **output per unit of time**.
+In the post, productivity means **output per unit of time.**
 
-Raise productivity and one worker makes more stuff in the same hour. That immediately implies a counterintuitive point:
+Raise productivity, and one worker makes more stuff in the same hour. That immediately implies a point that runs against intuition.
 
 **Higher productivity is not the direct cause of more jobs.**
 
-If one worker used to make 10 units per hour and you needed 10 workers, and later one worker makes 100, you only need one worker for the same demand. Headcount falls.
+If one worker used to make 10 units an hour, and you needed 10 workers, and later one worker makes 100, you only need one worker for the same demand. The headcount falls.
 
-So why did employment rise for so long as productivity rose?
+So why did employment rise for so long, while productivity rose?
 
-The OP’s move: don’t confuse sequence with causation. **Jobs rise because demand rises.**
+The move in the post is this. Do not confuse what happened first with what caused it. **Jobs rise because demand rises.**
 
 ## One table is enough
 
@@ -39,67 +39,69 @@ The OP’s move: don’t confuse sequence with causation. **Jobs rise because de
 | 10 units | 100 | 10 |
 | 5 units | 100 | 20 |
 
-Same productivity, 10× demand → 10× jobs. Same demand, 10× productivity → jobs cut to 1/10.
+Hold productivity still, and multiply demand by 10. Jobs multiply by 10. Hold demand still, and multiply productivity by 10. Jobs fall to 1/10.
 
 Roughly:
 
 **Jobs ≈ total demand / output per worker**
 
-Jobs grow only when productivity growth **fails to catch** demand growth. Hence the punchline:
+Jobs grow only when the growth of productivity **fails to catch** the growth of demand. Hence the punchline.
 
-> Productivity growth cannot keep up with demand growth.
+> The growth of productivity cannot keep up with the growth of demand.
 
 ## Why does demand run so fast?
 
-Three engines in the post:
+The post names three engines.
 
-1. **Population** — more people, more basics.
-2. **Desire** — from one village phone to latest phones plus chargers, tablets, laptops, ergonomic chairs… desire rarely saturates.
-3. **Social pressure** — when peers consume a lifestyle, opting out is costly.
+1. **Population.** More people means more of the basics.
+2. **Desire.** From one phone in a village, to the latest phone in every hand, plus chargers, tablets, laptops, and ergonomic chairs. Desire rarely saturates.
+3. **Social pressure.** When the people around you consume a lifestyle, opting out is costly.
 
-Then the leap—a **bold conjecture**:
+Then comes the leap. It is a **bold conjecture.**
 
-> Human demand growth forever outruns productivity growth.
+> The growth of human demand forever outruns the growth of productivity.
 
-If jobs track demand, and demand forever wins, AI will not shrink total jobs.
+If jobs track demand, and demand forever wins, AI will not shrink the total number of jobs.
 
-The OP admits the whole proof hangs on that “forever.”
+The original poster admits that the whole proof hangs on that word, forever.
 
 ## The sharpest cuts in the comments
 
-![AI 会不会让总岗位变少？一张表讲清生产力与需求 — detail](../../assets/inline-ai-economy-jobs-demand-02.jpg)
+![A table of productivity and demand, in detail](../../assets/inline-ai-economy-jobs-demand-02.jpg)
 
-**1. Desire ≠ effective demand**
+The value of a hot thread is often in the replies, not in the opening post. A few cuts here are precise.
 
-Can people afford their desires? If desire automatically became purchasing power, chronic deflation and overcapacity would be hard to explain. Money can be printed; **distribution** still decides whose demand counts.
+**1. Desire is not effective demand**
+
+Can people afford what they desire? If desire automatically became purchasing power, chronic deflation and unused capacity would be hard to explain. Money can be printed. **Distribution** still decides whose demand counts.
 
 **2. Demand is a function of price**
 
-Everyone may want a trip to the Moon, but price rations absurd wants. With fixed total capacity, unlimited *nominal* desire does not become unlimited *payable* demand.
+Everyone may want a trip to the Moon. Price rations the wants that are absurd. When total capacity is fixed, unlimited desire on paper does not become unlimited demand that someone can pay for.
 
-A useful amendment also showed up: higher productivity can *create* demand by lowering prices.
+A useful amendment also showed up. Higher productivity can create demand, by lowering the price.
 
-**3. “Forever” struggles with multi-decade counterexamples**
+**3. Forever struggles with counterexamples that last decades**
 
-Japan’s lost decades and post-pandemic deflation look like stretches where demand growth lagged productivity growth. Saying “people are still alive / unemployment didn’t explode” explains social survival, not that the mechanism held.
+Japan's lost decades, and deflation after the pandemic, look like stretches where the growth of demand lagged the growth of productivity. Saying that people are still alive, or that unemployment did not explode, explains why society survived. It does not show that the mechanism held.
 
-**4. Aggregates can hold while structure still hurts**
+**4. The total can hold, while the structure still hurts**
 
-Even if total employment doesn’t collapse, entry-level collapse, thinner apprenticeship paths, and a falling labor share can still hurt badly. Total jobs, job *structure*, and income *distribution* are three different layers. This thread mostly covers the first.
+Even if total employment does not collapse, the entry-level jobs can collapse, the path of apprenticeship can get thinner, and the share of income that goes to labor can fall. That can still hurt badly. Total jobs, the structure of jobs, and the distribution of income are three different layers. This thread mostly covers the first.
 
-**5. A longer-horizon compromise**
+**5. A compromise on a longer horizon**
 
-Pull the timeline out and you may get a boring equilibrium: AI does AI work, humans do human work, and humans keep some jobs simply because they remain **cheaper than AI**.
+Pull the timeline out, and you may get a boring equilibrium. AI does the work of AI. Humans do the work of humans. Humans keep some jobs simply because they remain **cheaper than AI.**
 
-## A more useful reading for builders
+## A more useful reading for people who build
 
-You don’t need to pick “AI ends all work” or “demand always saves us.” Watch three things:
+You do not need to pick "AI ends all work," or "demand always saves us." Watch three things.
 
-1. **Which layer of effective demand your product creates** — time saved, status, social belonging, entertainment, or new “wasteful” desires.
-2. **Tools that only cut cost without expanding demand squeeze peers**; tools that unlock new payable scenes expand the pie.
-3. When debating AI and jobs, separate **totals / structure / distribution**. Mixing them produces noise.
+1. **Which layer of effective demand your product creates.** Time saved, status, belonging, entertainment, or a new desire that is mostly waste.
+2. **A tool that only cuts cost, and does not expand demand, squeezes the people who do the same work.** A tool that unlocks a new scene someone will pay for expands the pie.
+3. When you debate AI and jobs, separate **the total, the structure, and the distribution.** Mixing them produces noise.
 
-Keep the table. At minimum it stops you from translating “productivity ↑” directly into “jobs ↑” or “jobs ↓.” The real fight is whether demand—and *whose* demand—can keep up.
+Keep the table. At a minimum, it stops you from translating a rise in productivity directly into a rise in jobs, or a fall in jobs. The real fight is whether demand can keep up, and whose demand counts.
 
 ## Source
 
