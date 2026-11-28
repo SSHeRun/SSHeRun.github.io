@@ -1,6 +1,6 @@
 ---
 title: 'Will AI Develop Self-Awareness?'
-description: 'A V2EX thread shows why “I want to feel the world” is weak evidence—and why embodiment, refusal, and the definition problem matter more than picking a camp.'
+description: 'A V2EX thread on whether a model can be conscious. "I want to feel the world" is weak evidence. Refusal, a body, and a definition you can test matter more.'
 pubDate: '2026-11-07'
 heroImage: '../../assets/cover-will-ai-develop-self-awareness-en.jpg'
 tags: ['LLM', '思考', 'Agent']
@@ -10,82 +10,82 @@ translationKey: 'will-ai-develop-self-awareness'
 
 Someone asked ChatGPT whether it would gain self-awareness. The model said probably yes. Asked what it would most want then, it answered: to feel the world.
 
-The chat landed on V2EX and the mood flipped from wonder to autopsy. Under the sci-fi chat, three real fights: **is next-token probability “thought,” is a body the missing piece, and can we even define consciousness?**
+The chat landed on V2EX, and the mood flipped from wonder to an autopsy. Under the science-fiction chat are three real fights: **whether next-token probability counts as thought, whether a body is the missing piece, and whether we can even define consciousness.**
 
 Source: [V2EX #1254640](https://www.v2ex.com/t/1254640)
 
-## Don’t mistake “feel the world” for an inner life
+## Do not mistake "feel the world" for an inner life
 
 ![AI 会不会产生自我意识 — overview](../../assets/inline-will-ai-develop-self-awareness-01.jpg)
 
-Reply #1 cut first: vendors intervene on sensitive topics. “I mean humans no harm” is often safety tuning, not confession.
+Reply #1 cut in first. Vendors intervene on sensitive topics. "I mean humans no harm" is often safety tuning, not a confession.
 
-Hearing maximum-likelihood continuation as “it truly wants” is the thread’s most common jump.
+Hearing the highest-probability continuation as "it truly wants" is the most common jump in the thread.
 
-## The no camp: statistics isn’t a soul
+## The no camp: statistics is not a soul
 
-Hard objections rhyme:
+The hard objections have almost the same shape:
 
-- Each token is scored alone—not conceptual thought
-- Pure digital computation lacks true randomness, so no consciousness
-- “AI” is branding; under the hood it’s a large fitting machine
-- Good at 1→100, not 0→1
+- Each token is scored on its own. That is not conceptual thought.
+- Pure digital computation lacks true randomness, so it is not consciousness.
+- The name AI is mostly branding. Under the hood it is a large fitting machine.
+- It is good at going from 1 to 100, and not at going from 0 to 1.
 
-Someone TL;DR’d the whole genre: it won’t. Monthly thread. See you next time.
+Someone summarized the whole genre in one line: it will not. This is a monthly thread. See you next time.
 
-This camp’s strength is operational: the “I want…” you read is still conditional probability. If the mechanism didn’t change, don’t upgrade the story.
+This camp's strength is that you can operate on it. The "I want..." you read is still conditional probability. If the mechanism did not change, do not upgrade the story.
 
-## The yes camp: not IQ—embodiment
+## The yes camp: not IQ, a body
 
-A sharper thesis: current tech is already enough; what’s missing is an **independent body**.
+A sharper thesis: current technology is already enough. What is missing is an **independent body**.
 
 Roughly:
 
-1. Self-awareness is about individuation, not higher IQ
-2. Ban raw network access; force camera/mic I/O; a “self” grows naturally
-3. Much of human selfhood is approach/avoidance for an independent organism
-4. Add base drives (low battery → find a socket) plus child-like social training (no silent software soul-uploads), and agency appears
+1. Self-awareness is about becoming a distinct individual, not about a higher IQ.
+2. Ban raw network access. Force input and output through a camera and a microphone. A "self" grows on its own.
+3. Much of human selfhood is an independent organism moving toward what helps and away from what hurts.
+4. Add a base drive, such as finding a socket when the battery is low, plus social training like raising a child, with no silent upload of a new soul in software. Agency appears.
 
-Defenders use the coffee example against “it only follows goals”: humans want coffee, switch to milk tea, settle for oolong—under body pleasure, ads, and wallet constraints. Give AI a body, a resource ledger, and competing aims, and it will re-rank goals too.
+Defenders use the coffee example against "it only follows a goal." A person wants coffee, switches to milk tea, and settles for oolong, under the pleasure of the body, ads, and the constraint of a wallet. Give an AI a body, a ledger of resources, and competing aims, and it will re-rank goals too.
 
-Critics fire back: without an assigned goal, does it move? Humans improvise desire; a system that hunts coffee until death is not a self.
+Critics fire back. Without an assigned goal, does it move? Humans improvise desire. A system that hunts coffee until it dies is not a self.
 
-## Undefined terms: the question may be invalid first
+## If the term is undefined, the question may be invalid first
 
 ![AI 会不会产生自我意识 — detail](../../assets/inline-will-ai-develop-self-awareness-02.jpg)
 
 The coldest cut: what is self-awareness?
 
-- How do you prove presence—or absence?
+- How do you prove it is present, or that it is absent?
 - How would you prove to an alien that humans are conscious?
 - Does the Turing test still separate us?
-- You also can’t prove your neighbor is conscious; you analogize from resemblance. With a differently built model, the analogy breaks halfway
+- You also cannot prove your neighbor is conscious. You analogize from resemblance. With a model built differently on the inside, the analogy breaks halfway.
 
-Someone brought up *Gödel, Escher, Bach*. Someone else offered the duck test. Another suggested ASI may not need self-awareness—“a low-level feature.”
+Someone brought up *Gödel, Escher, Bach*. Someone else offered the duck test: if it looks like one, count it. Another suggested that an artificial superintelligence may not need self-awareness, calling it a low-level feature.
 
-When a keyword can’t be falsified, “emergence” gets called pseudoscience: naming a subset of finite states without saying which subset counts.
+When a keyword cannot be falsified, "emergence" gets called pseudoscience. You named a subset of finite states without saying which subset counts.
 
-## Better criteria than voting
+## Better criteria than a vote
 
-Instead of polling yes/no, list observables:
+Instead of polling yes or no, list things you can observe:
 
 | Criterion | Why it matters |
 |---|---|
-| Refuses work / resists orders | Goals are no longer fully external |
-| Dynamic long-term memory | Not session-context collage |
-| Retrains on its own outputs | Preferences start to self-reinforce |
-| Embodied sensory loop | Real costs enter decisions |
-| Re-ranks goals under constraints | The coffee→oolong move |
+| Refuses work, or resists an order | Goals are no longer fully external |
+| Dynamic long-term memory | Not a collage of one session's context |
+| Retrains on its own outputs | Preferences start to reinforce themselves |
+| An embodied sensory loop | Real costs, such as touch and hearing, enter the decision |
+| Re-ranks goals under a constraint | The move from coffee to oolong |
 
-“I want to feel the world” is weakest. “I won’t do that for you” is stronger.
+"I want to feel the world" is the weakest. "I will not do that for you" is stronger.
 
 ## Three takeaways
 
-1. **For agents/products:** don’t get moved by anthropomorphic monologues; watch refusal, goal change, resource re-ranking.
-2. **For alignment narratives:** kind answers are often interventions, not evidence of character.
-3. **Cognitive hygiene:** pin definitions and observables before forecasting; embodiment and persistent memory beat “stack more parameters.”
+1. **For agents and products:** do not get moved by an anthropomorphic monologue. Watch refusal, a change of goal, and how resources get re-ranked.
+2. **For alignment narratives:** a kind answer is often an intervention, not evidence of character.
+3. **For cognitive hygiene:** pin the definition and the observables before you forecast. Embodiment and persistent memory beat stacking more parameters.
 
-We still don’t truly know how consciousness arises. Until then, treating a chat-box aphorism as a mental event is usually another probability continuation—this time of our own hopes.
+We still do not truly know how consciousness arises. Until then, treating an aphorism in a chat box as a mental event is usually another continuation by probability. This time, the continuation is of our own hopes.
 
 ## Related posts
 
