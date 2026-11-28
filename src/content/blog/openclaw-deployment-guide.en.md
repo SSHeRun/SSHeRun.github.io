@@ -1,6 +1,6 @@
 ---
 title: 'OpenClaw deployment guide: five setups'
-description: "Local or server, WhatsApp or Feishu — five ways to put OpenClaw online. One-command install, a Feishu bridge, Telegram pairing, and a developer path."
+description: 'Five ways to put OpenClaw online: your machine, a server, Feishu, Telegram, or a developer library. Commands and the safety line are below.'
 pubDate: '2026-03-13'
 heroImage: '../../assets/cover-openclaw-deployment-guide-en.jpg'
 tags: ['OpenClaw', '教程']
@@ -8,7 +8,7 @@ lang: en
 translationKey: 'openclaw-deployment-guide'
 ---
 
-How do you deploy OpenClaw? This piece merges five deployment write-ups: local, server, Feishu, Telegram, and a developer path.
+How do you deploy OpenClaw? This piece merges five write-ups into one path. Local install, a server that stays up, Feishu, Telegram, and a way for developers to hook it into their own product.
 
 ![A local machine bridged to a rack](../../assets/inline-openclaw-deployment-guide-01.jpg)
 
@@ -347,35 +347,15 @@ What you get:
 
 ### Deploy
 
-1. **Local vs server**
-   - local: safer data, full control
-   - server: always on, reachable
-
-2. **Models**
-   - Claude: best quality, you pay
-   - Qwen: free and plentiful, China-friendly
-
-3. **Messengers**
-   - WhatsApp: simplest (scan a code)
-   - Telegram: richest features
-   - Feishu: China-friendly, good for teams
+1. **Local or a server.** On your own machine, the data stays closer and you keep full control. On a server, it stays on, and you can reach it from somewhere else.
+2. **Which model.** Claude is the best quality, and you pay for it. Qwen is free, the quota is large, and it is easier to use from China.
+3. **Which messenger.** WhatsApp is the simplest: scan a code. Telegram has the richest features. Feishu is the comfortable choice in China, and it fits a team.
 
 ### Safety
 
-1. **Permissions matter**
-   - not on your daily machine
-   - VM or spare hardware
-   - an approval gate on tools
-
-2. **Data**
-   - store keys safely
-   - redact logs
-   - access control
-
-3. **Network**
-   - HTTPS
-   - a firewall
-   - restrict source IPs
+1. **Permissions matter.** Do not install this on the machine you work on every day. Use a virtual machine, or a spare computer. Tool calls should wait for approval.
+2. **Data.** Store keys on their own. Do not leave sensitive text in logs. Decide who is allowed to connect.
+3. **Network.** Use HTTPS. Turn on a firewall. Restrict the source IPs if you can.
 
 ---
 
