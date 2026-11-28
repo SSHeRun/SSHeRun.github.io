@@ -1,6 +1,6 @@
 ---
 title: 'Software engineering is splitting into three layers'
-description: "When implementation cost falls toward zero, the bottleneck moves from coding to judgment. The market is splitting into three layers of work, not just of pay."
+description: "When building software gets cheap, the bottleneck moves from coding to judgment. The market splits into three layers of work, not only of pay."
 pubDate: '2026-03-20'
 heroImage: '../../assets/cover-software-engineering-splits-three-en.jpg'
 tags: ['工程', '职业']
@@ -8,9 +8,9 @@ lang: en
 translationKey: 'software-engineering-splits-three'
 ---
 
-A large regional bank spent months deciding whether to build or buy a payment-reconciliation system. Stakeholders hesitated. Meanwhile an unhandled error delayed thousands of commercial transactions, triggered a $2 million regulatory fine, and weeks of bad press.
+A large regional bank spent months deciding whether to build or buy a system that reconciles payments. The stakeholders hesitated. Meanwhile, an error that nobody handled delayed thousands of commercial transactions, triggered a $2 million regulatory fine, and weeks of bad press.
 
-The story is simple: in software, a wrong decision does not only cost money. It costs risk, reputation, and real operational pain.
+The story is simple. In software, a wrong decision does not only cost money. It costs risk, reputation, and real operational pain.
 
 AI is changing the whole frame of that decision.
 
@@ -18,61 +18,63 @@ AI is changing the whole frame of that decision.
 
 ![Stalled light in a reconciliation hall](../../assets/inline-software-engineering-splits-three-01.jpg)
 
-Enterprises used to have two options. Build: expensive, slow, risky — reserved for core systems. Outsource or buy: SaaS for generic needs, consultancies for custom work, senior rates for junior developers, knowledge walking out when the contract ends.
+Enterprises used to have two options. Build it: expensive, slow, and risky, reserved for core systems. Outsource it or buy it: SaaS for generic needs, consultancies for custom work, senior rates paid for junior developers, and the knowledge walking out when the contract ends.
 
 Neither option was good.
 
-AI is not mainly changing "can write code." Vercel's CTO put it plainly: the cost of producing software is heading toward zero. Work that took a team weeks can now take hours.
+AI is not mainly changing whether someone can write code. The CTO of Vercel put it plainly: the cost of producing software is heading toward zero. Work that took a team weeks can now take hours.
 
-What did not change: someone still has to judge whether the implementation is right, understand the business problem, and keep the system as the business evolves. The bottleneck moved from coding to judgment.
+What did not change is this. Someone still has to judge whether the implementation is right, understand the business problem, and keep the system as the business evolves. The bottleneck moved from coding to judgment.
 
 ## Three layers, diverging work
 
-The old three tiers of software engineering were mostly about pay. The work was similar — write code, review PRs, debug production. You could jump from a regional bank to a tech giant. Skills transferred.
+The old three tiers of software engineering were mostly about pay. The work was similar. Write code, review pull requests, debug production. You could jump from a regional bank to a tech giant. The skills transferred.
 
-AI breaks that. When implementation is cheap and judgment is the bottleneck, the three layers start to do *different jobs*.
+AI breaks that. When implementation is cheap and judgment is the bottleneck, the three layers start to do different jobs.
 
 ### Tier 1: tech companies
 
-Software *is* the product. Platform engineering, SRE, deep internal expertise. AI is a multiplier: the same team ships more, but the team is still human, still senior, still accountable.
+Software is the product. There is platform engineering, there is site reliability, and there is deep expertise inside the company. AI is a multiplier. The same team ships more, but the team is still human, still senior, and still accountable.
 
-What you need: senior engineers who can review AI-generated code and catch subtle bugs at scale. People who understand distributed systems, latency budgets, failure modes. AI writes the code. A person decides whether it is the right code.
+What you need are senior engineers who can review code that AI generated, and catch subtle bugs when the system is at scale. People who understand distributed systems, latency budgets, and failure modes. AI writes the code. A person decides whether it is the right code.
 
 ### Tier 2: large enterprises
 
-Banks, insurance, retail, telecom. Software is critical but not the core product. They have engineering teams and still lose talent auctions to Tier 1.
+Banks, insurance, retail, telecom. Software is critical, but it is not the core product. They have engineering teams, and they still lose the auction for talent to Tier 1.
 
-This is the layer that changes the most. These orgs will lean on platforms with sane defaults and built-in guardrails, and bring in time-shared seniors when they need them — not buy a team for months, but bring an architect in for a few days to review a plan and point at traps.
+This is the layer that changes the most. These organizations will lean on platforms that have sane defaults and built-in guardrails. When they need it, they bring in a senior person by the day. Not a team bought for months, but an architect brought in for a few days to review a plan and point at the traps.
 
-The purchase shifts from "heads to implement" to "judgment to review."
+The purchase shifts from heads who implement, to judgment that reviews.
 
 ### Tier 3: small and mid-size businesses
 
-Custom software used to belong to large companies. Small businesses used off-the-shelf products, lived with the limits, or used nothing.
+Custom software used to belong to large companies. A small business used an off-the-shelf product, lived with the limits, or used nothing.
 
-AI changes that. One developer with AI assistance can now build custom software for a small business at a sane price. Think of all the old WordPress and Joomla custom work, expanded into real custom apps — problems too small for a SaaS category.
+AI changes that. One developer, with AI assisting, can now build custom software for a small business at a sane price. Think of all the old custom work in WordPress and Joomla, expanded into real custom applications. These are problems too small for a SaaS category.
 
-That creates a new role: the software plumber. A local developer serving local businesses, understanding the scene, translating requirements, showing up when it breaks. The skill is not distributed systems and scale. It is business understanding and fast delivery.
+That creates a new role: the software plumber. A local developer serving local businesses, understanding the scene, translating the requirements, and showing up when it breaks. The skill is not distributed systems and scale. It is understanding the business, and delivering quickly.
 
 ## Career mobility is falling
 
 ![Three different desks at night](../../assets/inline-software-engineering-splits-three-02.jpg)
 
-This is the change to watch. You used to start in Tier 3, jump to Tier 1, then move to Tier 2 for a calmer life. Skills were general. The ladder could be climbed.
+This is the change to watch. You used to start in Tier 3, jump to Tier 1, then move to Tier 2 for a calmer life. The skills were general. The ladder could be climbed.
 
-The skills the three layers need are becoming genuinely different. Tier 1 wants deep systems expertise. Tier 2 wants platform use plus judgment. Tier 3 wants business understanding plus speed. Crossing layers will get harder.
+The skills the three layers need are becoming genuinely different. Tier 1 wants deep expertise in systems. Tier 2 wants the ability to use a platform, plus judgment. Tier 3 wants an understanding of the business, plus speed. Crossing from one layer to another will get harder.
 
 ## Five questions for an enterprise engineering lead
 
+If you lead engineering inside an enterprise, these are the questions to ask now.
+
 1. Are we still buying SaaS for things we could now build?
-2. Do we have a platform and guardrails to ship AI-assisted code safely?
-3. When we buy outside expertise, are we paying for implementation or judgment?
-4. Do we have seniors who can review AI output?
+2. Do we have a platform and guardrails, so we can ship AI-assisted code safely?
+3. When we buy expertise from outside, are we paying for implementation or for judgment?
+4. Do we have senior people who can review what the AI produced?
 5. Where do the next senior engineers come from?
 
-The last question is the hardest. If juniors no longer accumulate experience by writing a lot of code, what is the path to the next generation of seniors?
+The last question is the hardest. If junior engineers no longer accumulate experience by writing a lot of code, what is the path that produces the next generation of seniors?
 
-Humans in the loop are not going away. Stronger tools make the human more important. *Which* humans, doing *what* work, with *what* support — that is what is changing.
+Humans in the loop are not going away. Stronger tools make the human more important. Which humans, doing what work, with what support: that is what is changing.
 
 ## References
 
