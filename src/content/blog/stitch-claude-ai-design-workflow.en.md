@@ -1,6 +1,6 @@
 ---
 title: 'Google Stitch 2.0 + Claude Code: an AI design workflow'
-description: "Stitch 2.0 wired to Claude Code over MCP lets one person do in an hour what took weeks. The lock isn't generated screens, it's design.md holding it together."
+description: "One person can finish in an hour the design work that used to take weeks. design.md holds the rules, and MCP gives Claude Code the real source."
 pubDate: '2026-04-06'
 heroImage: '../../assets/cover-stitch-claude-ai-design-workflow-en.jpg'
 tags: ['设计', 'Claude Code', '产品']
@@ -10,13 +10,13 @@ translationKey: 'stitch-claude-ai-design-workflow'
 
 ## The claim
 
-Google Stitch 2.0 connected to Claude Code over MCP rewrote the AI-driven product-design loop. **One person can finish, in an hour, professional design work that used to take weeks and $3,000–$10,000.** The unlock is not "AI generates design." It is a `design.md` file that keeps the design system consistent.
+Google Stitch 2.0, connected to Claude Code over MCP, rewrote the loop for designing a product with AI. **One person can finish in an hour the professional design work that used to take weeks and $3,000–$10,000.** The point is not that AI can generate a screen. The point is a `design.md` file that keeps the design system consistent.
 
 ![Design and code linked across two screens](../../assets/inline-stitch-claude-ai-design-workflow-01.jpg)
 
-## What was painful about the old loop
+## What hurt about the old loop
 
-### Cost of the old process
+### What the old process cost
 
 | Cost | Old way | Pain |
 |---|---|---|
@@ -25,9 +25,9 @@ Google Stitch 2.0 connected to Claude Code over MCP rewrote the AI-driven produc
 | Implementation | Design still needs landing cost | Design ≠ shippable code |
 | Opportunity | Momentum dies in the queue | Cadence breaks |
 
-### The usual AI-design failure
+### The usual way AI design fails
 
-Most apps built with AI look like "AI slop." That is not a model problem. It is a **workflow** problem:
+Most apps built with AI look like AI slop. That is not a problem with the model. It is a problem with the **workflow**.
 
 | Symptom | Surface | Root |
 |---|---|---|
@@ -37,77 +37,52 @@ Most apps built with AI look like "AI slop." That is not a model problem. It is 
 
 ## What Stitch 2.0 actually changed
 
-### Why it is different
+### Where it is different
 
-Stitch 2.0 is an **AI-native canvas**. It can:
+Stitch 2.0 is an **AI-native canvas**. It can do three things.
 
-1. **Take many kinds of input**
-   - screenshots of an existing app
-   - inspiration from Dribbble or 21st.dev
-   - any site URL (reverse-engineer the design)
+First, it takes several kinds of input. Screenshots of an app you already have. Inspiration from Dribbble or from 21st.dev. The address of any site, so it can reverse-engineer the design.
 
-2. **Generate several variants**
-   - not one output — a set you can pick from
-   - steal the best piece of each
+Second, it generates several variants. You are not stuck with one output. You can take the best piece from each.
 
-3. **Build a full design system automatically**
-   - type scale (display, headline, label, title, body)
-   - primary / secondary / tertiary palettes (complementary colors generated)
-   - a scale for every hue
-   - component rules and patterns
-   - height and depth specs
-   - dos and don'ts of the design language
+Third, it builds a full design system on its own. A type scale, from display and headline through label, title, and body. Primary, secondary, and tertiary palettes, with complementary colors generated for you. A scale for every hue. Rules and patterns for components. Specs for height and for depth. And the dos and don'ts of the language.
 
-### The real invention: `design.md`
+### The invention is `design.md`
 
-Every rule is written into a **`design.md`** file — plain Markdown that captures the whole language.
+Every rule is written into a **`design.md`** file. It is plain Markdown, and it captures the whole language.
 
-**That file changes everything.**
+**That file is what changes the rest of the work.**
 
-## The working loop
+## The loop you actually run
 
 ### Step 1: design in Stitch
 
-1. **Gather material**
-   - screenshot the main screens of an existing app
-   - or grab 2–3 Dribbble images (direction, not a copy)
+Gather the material first. Screenshot the main screens of an app you already have. Or take 2–3 images from Dribbble. Use them for a direction, not as something to copy.
 
-2. **Write a focused prompt**
-   - what the app does
-   - which screens you are redesigning
-   - direction (dark mode, minimal, editorial…)
-   - **name the fonts** (type is the fastest way to change how an app feels)
-   - example: a serif for titles, a clean sans for body
+Then write a prompt that stays focused. Say what the app does. Name the screens you are redesigning. Set a direction, such as dark mode, minimal, or editorial. **Name the fonts.** Type is the fastest way to change how an app feels. One example is a serif for titles and a clean sans for the body.
 
-3. **Pick the best variant**
-   - do not take the first output
-   - pull the best piece of each: type from one, layout from another, color energy from a third
+Then choose. Do not take the first output. Take the type from one variant, the layout from another, and the color energy from a third.
 
-4. **Voice input (optional)**
-   - Stitch now takes voice
-   - it transcribes into a prompt
+Voice input is optional. Stitch can now listen, and it turns that into a prompt.
 
-### Why Stitch output looks better
+### Why the Stitch output looks more finished
 
-**Stitch generates an image first, then code.**
+**Stitch makes an image first, and the code second.**
 
-- it is not limited by HTML and CSS
-- it can imagine any visual
-- then it reverse-builds from the reference image
-- that is why the design is more refined than prompting a coding tool directly
+It is not boxed in by HTML and CSS at the start. It can imagine any visual, then build backward from that reference image. That is why the design is more refined than what you get by prompting a coding tool directly.
 
 ### Step 2: export `design.md`
 
-1. In the right panel, open **Design Systems**
-2. Stitch has already built a system from your design
-3. Click **design.md**
-4. Copy the whole file
-5. Create `design.md` at the project root
-6. Paste and save
+1. In the panel on the right, open **Design Systems**.
+2. Stitch has already built a system from your design.
+3. Click **design.md**.
+4. Copy the whole file.
+5. Create `design.md` at the root of the project.
+6. Paste it, and save.
 
 **That file is now the single source of truth for the whole design language.**
 
-### The problem `design.md` kills
+### The problem `design.md` removes
 
 | | Before | After (`design.md`) |
 |---|---|---|
@@ -121,145 +96,98 @@ Every rule is written into a **`design.md`** file — plain Markdown that captur
 
 ### Step 3: connect Stitch to Claude Code over MCP
 
-This is where the workflow gets **unreasonable**.
+This is where the workflow gets unreasonable.
 
-**`design.md` gives Claude Code rules. MCP gives it something stronger: the actual HTML and CSS of the Stitch frame.**
+**`design.md` gives Claude Code the rules. MCP gives it something harder: the actual HTML and CSS of the frame in Stitch.**
 
-Not a description of the design. **The source.**
+What you get is **the source**. It is not a description of the design.
 
-#### Setup
+#### How to connect it
 
-1. Search Google Stitch docs for "Google Stitch MCP setup"
-2. Find the install command for your platform
-3. In Stitch Settings → API, create a key
-4. Paste the install command and key into the Claude Code terminal
-5. Start a new session; Stitch shows as connected
+1. Search the Google Stitch docs for "Google Stitch MCP setup".
+2. Find the install command for your platform.
+3. In Stitch, open Settings, then API, and create a key.
+4. Paste the install command and the key into the Claude Code terminal.
+5. Start a new session. Stitch shows up as connected.
 
 #### How you use it
 
-Prompt Claude Code:
+Give Claude Code a prompt like this.
 
 ```
 Use the Stitch MCP to update the dashboard screen so it matches the desktop frame in Google Stitch.
 ```
 
-Claude Code will:
+Claude Code lists your Stitch projects, finds the right frame, fetches the source, and rebuilds the interface to match.
 
-- list your Stitch projects
-- find the right frame
-- fetch the source
-- rebuild the UI to match
-
-**Minutes, not a day.**
+**The whole pass usually takes minutes, not a day.**
 
 #### A catch
 
-Stitch sometimes designs features your app does not have yet ("recent activity," a notification drawer).
+Stitch sometimes designs a feature your app does not have yet. Recent activity, for example, or a drawer for notifications.
 
-**Fix:**
+The fix is to be specific. Tell Claude Code what to include and what to skip. Name the features that actually exist in the repository. Otherwise you spend time deleting things that should not be there.
 
-- tell Claude Code exactly what to include and skip
-- name the features that actually exist in the repo
-- otherwise you spend time deleting things that should not be there
+### Step 4: build the rest of the product
 
-### Step 4: build the whole product
+Stay in the same Claude Code session, and finish the integrations there.
 
-Stay in the same Claude Code session for the integrations:
+#### Sign-in, with Supabase
 
-#### Auth (Supabase)
+Connect Supabase. Generate the tokens and hand them to Claude Code. User accounts, the login flow, and security by role get set up. The session stays after a refresh.
 
-- connect Supabase
-- generate tokens and hand them to Claude Code
-- user accounts, login, role-level security get set up
-- sessions persist across refresh
+#### Payments, with Stripe
 
-#### Payments (Stripe)
+Create the products and the prices in the Stripe dashboard. Give Claude Code the public key and the secret key. It finds the product IDs, builds checkout, and wires that to the users. **Test in the sandbox first.** The test card is 4242 4242 4242 4242.
 
-- create products and prices in the Stripe dashboard
-- give Claude Code the public and secret keys
-- it finds product IDs, builds checkout, wires users
-- **test in sandbox first** (test card: 4242 4242 4242 4242)
+#### Mail, with Resend
 
-#### Email (Resend)
+Connect Resend. Password reset, a welcome message, and notifications get set up. Claude Code builds the edge functions and hooks them to sign-in.
 
-- connect Resend
-- password reset, welcome mail, notifications
-- Claude Code builds edge functions and hooks them to auth
+#### Shipping, with GitHub and Vercel
 
-#### Deploy (GitHub + Vercel)
+Push to GitHub. Deploy to Vercel. One click does it. Every later change shows up on the live site.
 
-- push to GitHub
-- deploy to Vercel (one click)
-- every later change shows on the live site
+**The advantage that matters is that Claude Code walks you through each integration.** You do not need to already understand Stripe webhooks. You do not need the details of the Supabase security model. Say what you want. It asks for the exact credentials.
 
-**The real advantage:** Claude Code walks you through each integration.
+## Limits the author marked
 
-- you do not need Stripe webhooks
-- you do not need Supabase security-model details
-- say what you want; it asks for the exact credentials
+The author is clear about what is still rough.
 
-## Honest limits
+1. **Fonts.** After you take a design out of Stitch, you sometimes still tweak them by hand.
+2. **Color.** The tones do not always land exactly.
+3. **Complex layouts.** MCP reads HTML and CSS. If Stitch generated something dense, Claude may read it differently.
+4. **Tokens.** A long session costs more. Keep the prompts focused.
 
-The original author is clear about what is still rough:
+**None of that undoes the shift.** Work that used to cost thousands of dollars and weeks can now be finished by one person in an afternoon. The workflow is not perfect. It is already better than what came before. Google is also shipping updates to Stitch quickly, and the gap is closing.
 
-1. **Fonts:** after a Stitch design, you sometimes tweak them by hand
-2. **Color:** tones do not always land exactly
-3. **Complex layouts:** MCP reads HTML/CSS; if Stitch generated something dense, Claude may interpret it differently
-4. **Tokens:** long sessions cost more; keep prompts focused
+## This became the new default
 
-**None of that changes the shift:**
+### What it used to be
 
-- work that cost thousands of dollars and weeks
-- one person can now finish in an afternoon
-- the workflow is not perfect, and it is already better than everything before it
-- Google is shipping Stitch updates fast; the gap is closing
+A funded team had designers, a brand guide, a system in Figma, and someone paid to keep it consistent. An independent developer, or a small team, never had those.
 
-## This is the new default
+### What 2026 looks like
 
-### The old world
-
-- **Funded teams:** designers, brand guides, Figma systems, someone paid to keep consistency
-- **Indies and small teams:** never had those resources
-
-### 2026
-
-If you are building a product with AI in 2026 and you are:
-
-- still paying a designer thousands for MVP-level work, or
-- shipping something that looks like "AI slop" because you do not know how to fix the design
-
-**This workflow exists. It works. It has been tested.**
+If you are building a product with AI in 2026, and you are still paying a designer thousands of dollars for work at the level of an MVP, or you are shipping something that looks like AI slop because you do not know how to fix the design, this workflow is here now. The author says it works, and that it has been tested.
 
 ## What to take from it
 
-### 1. Design systems got democratized
+### 1. A design system is no longer only for a large company
 
-A system only big companies could afford is now available to any indie:
-
-- a full type system
-- a consistent color system
-- component rules and patterns
-- generated and documented automatically
+A system that only a large company could afford is now something an independent developer can have. A full set of type. A consistent set of colors. Rules and patterns for components. Generated, and written down, on its own.
 
 ### 2. `design.md` is the invention
 
-Not the generated screens themselves:
+The screens that get generated are the smaller part. One file owns the whole language. That is a single source of truth. Every prompt cites the same rules, so the context stays. As the product grows, the file can change with it.
 
-- **one source of truth:** one file owns the language
-- **persistent context:** every prompt cites the same rules
-- **evolvable:** update it as the product grows
+That is the largest pain in building with AI. **Consistency.**
 
-That is the largest pain in AI-driven development: **consistency.**
+### 3. The workflow matters more than the tool
 
-### 3. Workflow > tools
+The piece keeps saying the same thing. If the app looks like AI slop, that is not the model's fault. It is a **workflow** problem. The right workflow lets one person do the job a whole team used to do.
 
-The piece keeps saying:
-
-- if your app looks like AI slop, it is not the model's fault
-- it is a **workflow** problem
-- the right workflow lets one person do a whole team's job
-
-### 4. Cost comparison
+### 4. The costs next to each other
 
 | Item | Old way | This workflow |
 |------|---------|---------------|
@@ -268,26 +196,19 @@ The piece keeps saying:
 | Implementation | extra cost | included |
 | Consistency | a dedicated person | automated |
 
-### 5. The stack
+### 5. How the stack fits together
 
-A complete modern AI-driven stack:
+A modern stack driven by AI looks like this. Design in Google Stitch 2.0. Build in Claude Code. Sign-in with Supabase. Pay with Stripe. Mail with Resend. Deploy with GitHub and Vercel.
 
-- **Design:** Google Stitch 2.0
-- **Build:** Claude Code
-- **Auth:** Supabase
-- **Pay:** Stripe
-- **Mail:** Resend
-- **Deploy:** GitHub + Vercel
+All of it can happen in one session. Claude Code walks the path.
 
-All of it can happen in one session, with Claude Code walking the path.
-
-## Action list
+## A list you can run
 
 - [ ] Generate a design system in Google Stitch 2.0
-- [ ] Learn to write a focused design prompt
-- [ ] Put a `design.md` workflow in a real project
-- [ ] Test Stitch MCP with Claude Code
-- [ ] Try the full stack (Supabase + Stripe + Resend)
+- [ ] Learn to write a design prompt that stays focused
+- [ ] Put a `design.md` workflow into a real project
+- [ ] Test the Stitch MCP together with Claude Code
+- [ ] Walk the stack of Supabase, Stripe, and Resend
 
 ---
 
