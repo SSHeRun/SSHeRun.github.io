@@ -1,6 +1,6 @@
 ---
 title: "Is Software Worthless Now? Even Custom Work Commoditizes"
-description: "A V2EX thread distilled: whatever falls below the model kill-line gets cheap. When agents are strong enough even customization commoditizes."
+description: "A V2EX thread says pure software struggles to hold an advantage. What cheapens is the layer anyone can build. Strong agents may cheapen custom work too."
 pubDate: '2026-09-05'
 updatedDate: '2026-09-30'
 heroImage: '../../assets/cover-software-not-valuable-ai-era-en.jpg'
@@ -13,25 +13,25 @@ translationKey: 'software-not-valuable-ai-era'
 
 ## Core takeaway
 
-The OP says pure software can barely build an advantage anymore. The community usually adds a sharper cut: **what devalues is the layer below the model kill-line**—tool shells anyone can vibe-code, settings junk, thin content sites.
+The original poster says pure software can barely build an advantage anymore. The community usually adds a sharper cut. **What loses value is the layer below the model kill-line.** Tool shells anyone can build by chatting, settings junk, and thin content sites all sit in that layer.
 
-We push the endgame further:
+We push the endgame further.
 
-> **When agents are strong enough, software really is cheap—and so is most customization.**
+> **When agents are strong enough, software really is cheap, and so is most customization.**
 
-Default model capabilities swallow features. Project-priced "change the UI / change the workflow" work collapses into conversational edits. What can still hold value: outcomes, liability, distribution trust, proprietary data and workflow memory, plus hardware, licenses, and supply-chain friction software alone cannot touch.
+Default abilities of a model swallow features. Work that used to be priced as a project, changing the interface or changing the workflow, collapses into an edit you make in conversation. What can still hold value is outcomes, liability, trust in how something is distributed, proprietary data, and the memory of a workflow. Hardware, licenses, and the friction of a supply chain sit there too. Software alone cannot touch those.
 
 ![Software shelf vs agent orchestration metaphor](../../assets/inline-software-not-valuable-ai-era-01.jpg)
 
-## What the OP claimed
+## What the original poster claimed
 
-One line: pure software—for individuals and companies—struggles to build moats.
+One line covers it. Pure software, for individuals and for companies, struggles to build a moat.
 
-The mood underneath is clear: when shipping gets easy, willingness to pay drops. Some replies agree: if everyone can build it, people subconsciously refuse to pay.
+The mood underneath is clear. When shipping gets easy, the willingness to pay drops. Some replies agree. If everyone can build it, people refuse to pay, without quite saying so.
 
-## Community consensus: stratify first
+## Community consensus: split the layers first
 
-Few people buy "all software is worthless," but the high-signal split is consistent:
+Few people buy the claim that all software is worthless. The split that keeps showing up is consistent.
 
 | More likely to cheapen | Harder to cheapen soon |
 | --- | --- |
@@ -39,38 +39,35 @@ Few people buy "all software is worthless," but the high-signal split is consist
 | Local, low-dependency personal utilities | Large cloud services + regulatory barriers |
 | "I can ship a hundred of these in a day" shells | Experience and edge cases built over years |
 
-Portable line: **model capability is the kill-line**—software everyone can write loses price power; complex, reliable, situated software still sells.
+The line you can carry out is this. **Model capability is the kill-line.** Software everyone can write loses the power to set a price. Software that is complex, reliable, and tied to a real situation still sells.
 
-Others remind: value always lived in product and service, not in a zip of code. Hardware + software bundles, production-hardened B2B polish, and willingness to maintain all push the moat outside "can AI write this."
+Others remind us that value always lived in the product and the service, not in a zip of code. A bundle of hardware and software, polish that has been hardened in a B2B production setting, and the willingness to keep maintaining it, all push the moat outside the question "can AI write this."
 
 ![Kill-line stratification](../../assets/inline-software-not-valuable-ai-era-02.jpg)
 
 ## Why "everyone can cook, yet restaurants thrive" fails for software
 
-Skeptics love that analogy. The counter cuts the key difference: eating is a hard need; most software is not. Restaurants also sell not cooking, better taste, and social ritual. Software is often replaceable by "vibe one up for now."
+People who push back on the original poster love that analogy. The counter cuts the key difference. Eating is a hard need. Most software is not. A restaurant also sells the fact that you do not want to cook, that the food tastes better, and that a gathering has a ritual. Software is often replaceable by building one for the moment, in a chat.
 
-The only durable parallel is paying for **stability, taste, peace of mind, and trust**—and that is buying outcomes, not code.
+The only parallel that still holds is paying for **stability, taste, peace of mind, and trust.** That is buying an outcome. It is not buying code.
 
-## Where moats move
+## Where the moat moves
 
-Nearly every strong reply points the same way:
+Nearly every strong reply points the same way.
 
-- Business and operations beat code  
-- Data + workflow + trust + domain depth + continuous learning replace feature stacking  
-- Long-term maintenance gets scarcer once building is easy  
-- Possible upside markets: software discovery, reviews, forks, API composition—scale still matters; not everyone must vibe from zero
+Business and operations beat code. Data, workflow, trust, depth in a domain, and continuous learning replace a stack of features. Once building is easy, fewer people keep maintaining what they built, so long-term maintenance gets scarcer. Possible new markets include finding software, reviewing it, forking it, and composing APIs. Scale still matters. Not everyone has to start from an empty chat.
 
-Earnings-report skeptics note pro software and AI software stocks still rise. Do not confuse **commodity tools getting cheap** with the whole industry going to zero.
+People who read earnings reports throw cold water on the slogan. Professional software, and stocks in AI software, still rise. Do not confuse **edge tools turning into commodities** with the whole industry going to zero.
 
-## Addendum: flip to the user side — build it yourself or buy?
+## Addendum: the user's side, build it or buy it
 
 > Source: [AI brings not convenience, but more people getting lost](https://www.v2ex.com/t/1245109) (V2EX, 45 replies)
 
-Everything above asks, from the seller's side, whether software still has value. Three weeks later another V2EX thread flipped it: from the user's side, **is it worth building your own with AI?**
+Everything above asks, from the seller's side, whether software still has value. Three weeks later, another thread on V2EX flipped the question. From the user's side, **is it worth building your own with AI?**
 
-The OP, an indie developer, noticed many people using AI to write their own budgeting and to-do apps, only to find the time and tokens cost more than just buying a mature app that is more polished and steadily maintained. His conclusion: **maintaining a whole system to solve one problem is over-preparation; tokens are the small part, time and attention are the cost sink.**
+The original poster is an independent developer. He noticed many people using AI to write their own budgeting apps and to-do apps. The time and the tokens cost more than just buying a mature app, one that is more polished and kept up more steadily. His conclusion: **maintaining a whole system to solve one problem is more preparation than the problem needs. Tokens are the small part. Time and attention are where the cost sinks.**
 
-Most replies pushed back:
+Most replies pushed back.
 
 | Thread claim | What it says |
 |------|------|
@@ -82,38 +79,40 @@ Most replies pushed back:
 | Subscriptions are too expensive; AI at least brings cheap alternatives | Sellers lose pricing power |
 | I can't change the code AI wrote for me | Maintenance is the real cost |
 
-Put back into this essay's frame, the two threads are two sides of one thing:
+Put back into the frame of this essay, the two threads are two sides of one thing.
 
-- **Below the kill-line, both sellers and buyers are redoing the math.** Anyone can vibe a budgeting or to-do app, so sellers lose pricing power — the feature layer cheapening, as above.
-- **Building got easy; maintaining did not.** Users who build their own save the subscription and take on long-term upkeep. That is the flip side of "long-term maintenance gets scarcer," and it's why mature products still get paid: users buy stability, peace of mind, and ongoing iteration, not code.
-- **The user's version of "cook vs. eat out":** you can vibe up a meal, but you still wash the dishes.
+**Below the kill-line, both sellers and buyers are redoing the math.** Anyone can build a budgeting app or a to-do app in a chat, so sellers lose the power to set a price. That is the feature layer getting cheaper, as above.
 
-When is it worth building your own? I'd ask five questions:
+**Building got easy. Maintaining did not.** Users who build their own save the subscription, and take on upkeep that lasts. That is the other side of "long-term maintenance gets scarcer." It is also why a mature product can still charge. Users buy stability, peace of mind, and iteration that continues. They do not buy code.
 
-1. Is the need mainstream or niche? Mainstream needs already have mature products — buy.
-2. Can you modify an open-source project instead of writing from scratch?
-3. Is the goal finishing a task or enjoying the process? For the former, add up the full cost; for the latter, the enjoyment is the return.
-4. Will you still want to fix it in six months? If you can't change the code AI wrote, you don't really own it yet.
-5. Might it become a product? Once others use it, you take on their needs and experience — a different ledger.
+**The user's version of cooking at home versus eating out is this.** You can produce a meal in a chat. You still wash the dishes.
+
+When is it worth building your own? I would ask five questions.
+
+1. Is the need mainstream, or niche? A mainstream need already has a mature product. Buy it.
+2. Can you modify an open-source project, instead of writing from scratch?
+3. Is the goal to finish a task, or to enjoy the process? For the first, add up the full cost. For the second, the enjoyment is the return.
+4. Will you still want to fix it in six months? If you cannot change the code the AI wrote, you do not really own it yet.
+5. Might it become a product? Once other people use it, you take on their needs and their experience. That is a different ledger.
 
 ## Our endgame: customization gets cheap too
 
-Most of the thread argues about "is it cheap *now*." The more useful frame is end-state layers:
+Most of the thread argues about whether it is cheap now. The frame that is more useful is how the end state splits.
 
-1. **Feature layer:** notes, translation, CRUD, generic sites—swallowed by defaults.  
-2. **Customization layer:** project fees for requirement changes compress into chat with an agent; margins collapse.  
-3. **Still scarce:** operated outcomes and who holds liability; distribution that picks safely and stays compliant; proprietary data and workflow memory you keep when you switch agents; physical world, licenses, supply chains.
+1. **The feature layer.** Notes, translation, ordinary create-read-update-delete, a generic site. Defaults swallow these.
+2. **The customization layer.** A project fee for changing requirements compresses into a chat with an agent. Margins collapse.
+3. **What can still be scarce.** Outcomes that someone keeps operating, and the person who holds the liability. Distribution that picks the safe option and stays compliant. Proprietary data, and workflow memory you keep when you switch agents. The physical world, licenses, and supply chains.
 
-Builder implication: stop selling "another app / another custom job." Sell agent-ready capabilities, orchestration, SLAs, and services-shaped software—see [[lovable-future-saas-agent-capabilities|SaaS as agent-usable capabilities]] and [[software-engineering-splits-three|software engineering splits three ways]].
+The implication for building is direct. Sell fewer "another app" and fewer "another custom job." Sell capabilities an agent can use, orchestration, a service level, and a software company shaped like a service. See [[lovable-future-saas-agent-capabilities|SaaS as agent-usable capabilities]] and [[software-engineering-splits-three|software engineering splits three ways]].
 
 ## Decision checklist
 
-1. Is this below the kill-line? If yes, do not bet a standalone paid product on it.  
-2. If you sell customization: assume the customer next year edits it with an agent—does your pricing still work?  
-3. Prefer business loops, data flywheels, workflow memory, hardware/licenses, and provable maintenance liability.  
-4. Shift the pitch from "we have features" to "we deliver outcomes that get cheaper as models improve."
+1. Is this below the kill-line? If it is, do not bet a standalone paid product on it.
+2. If you sell customization, assume the customer edits it with an agent next year. Does your price still hold?
+3. Prefer a closed loop in the business, a flywheel of data, memory of the workflow, hardware and licenses, and maintenance and liability you can show.
+4. Shift the pitch from "we have features" to "we deliver an outcome, and it gets cheaper when the model improves."
 
-Cheaper code does not erase value—**value simply leaves implementation and bespoke change requests.**
+Cheaper code does not erase value. **Value simply leaves implementation, and it leaves the bespoke request to change something.**
 
 ## Related posts
 
