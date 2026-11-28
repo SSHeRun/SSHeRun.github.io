@@ -1,6 +1,6 @@
 ---
 title: 'The V2EX Investing Inverse Law: When the Crowd Says No'
-description: 'Two V2EX threads—bottom-fishing A-shares vs fleeing a US selloff—counted with AI for agree/disagree rates. A math shell and a human-nature core for why programmer forums are great salary clubs and mediocre alpha clubs.'
+description: "Two V2EX threads: bottom-fishing A-shares drew mostly no, and a US selloff drew mostly buy. The inverse law is a thermometer, not a steering wheel."
 pubDate: '2026-11-27'
 heroImage: '../../assets/cover-v2ex-invest-inverse-law-en.jpg'
 tags: ['思考', '创业', '效率']
@@ -8,16 +8,16 @@ lang: en
 translationKey: 'v2ex-invest-inverse-law'
 ---
 
-Disclaimer: this is a note on forum mood and behavioral finance, **not** investment advice. You own your losses.
+Disclaimer: this is a note on the mood of a forum, and on behavioral finance. It is **not** investment advice. You own your losses.
 
-Two threads read better as a pair:
+The two threads read better as a pair.
 
-1. [Is it time to bottom-fish?](https://www.v2ex.com/t/1259867) — ChiNext + CSI 500 ETFs, spare cash, no leverage, 3–5 year hold, ~20% target  
-2. [Should I flee today? US stocks crashed](https://www.v2ex.com/t/1254880) — title says flee; comments mostly say buy  
+1. [Is it time to bottom-fish?](https://www.v2ex.com/t/1259867). ChiNext plus CSI 500 ETFs, spare cash, no leverage, a hold of 3–5 years, and a target of about 20%.
+2. [Should I flee today? US stocks crashed](https://www.v2ex.com/t/1254880). The title says flee. The comments mostly say buy.
 
-Someone drops a half-joke, half-doctrine:
+Someone drops a line that is half a joke and half a doctrine.
 
-> Have AI count how many lean pro vs con on this page. **The higher the opposition ratio, the more you should do it.** The V2EX investing inverse law always holds… most people here have money because they’re programmers; on investing, most are still big retail leeks.
+> Have an AI count how many people on this page lean for it, and how many lean against it. **The higher the ratio of opposition, the more you should do it.** The V2EX investing inverse law always holds. Most people here have money because they are programmers. On investing, most of them are still big retail leeks.
 
 ## Thread A: what people actually advised
 
@@ -28,74 +28,76 @@ Someone drops a half-joke, half-doctrine:
 | Wait / avoid | Not the bottom; wait for lower levels or dead volume; avoid A-shares; weak credit impulse; 20% in 3–5y is not free |
 | Conditional yes | No all-in; DCA / tranches / grid; tiny starter size; only if you can stomach −20% first |
 | Change venue | Get a HK bank path; look at Nasdaq / Hang Seng Tech |
-| Product nerding | Dividend / low-vol for long holds; ChiNext concentration & export risk |
+| Product nerding | Dividend / low-vol for long holds; ChiNext concentration and export risk |
 | Meta | The inverse law itself; “fade V2EX, buy a seaside villa” after a bounce |
 
-Shared executable bits across camps:
+A few bits are executable, and they show up across the camps.
 
-1. **Process beats calling the exact low**  
-2. **Write your drawdown budget before entry**  
-3. **Access constrains the universe** — no overseas rails ≠ “must eat A-shares”
+1. **Process beats calling the exact low.**
+2. **Write down the drawdown you can live with before you enter.**
+3. **Access constrains the universe.** No rails overseas is not the same as "you must eat A-shares."
 
-## Thread B: flee-title, buy-comments
+## Thread B: the title says flee, the comments say buy
 
 ![One-sided buy chorus on a US down day](../../assets/inline-v2ex-invest-inverse-law-02.jpg)
 
-Same community: A-share threads lean cynical; US dip threads lean “buy the dip / greed when fearful / DCA ignores one day.” Minority: not done falling, the reversing truck can run you over, rich premiums → wait.
+It is the same community. Threads about A-shares lean cynical. Threads about a down day in US stocks lean toward buying the dip, toward being greedy when others are fearful, and toward a regular purchase that ignores one day. The minority says: it is not done falling, a truck reversing can still run you over, and if the premium is rich, wait.
 
-That’s path dependence more than proof.
+That is path dependence. It is not proof.
 
-## AI counts
+## The AI counts
 
-Labels are noisy (jokes, sarcasm, OP follow-ups).
+The labels are noisy. There are jokes, sarcasm, and follow-ups from the original poster.
 
-### Bottom-fish thread (1259867)
+### The bottom-fish thread (1259867)
 
 | Cut | Lean enter | Lean wait/no | Opposition among clear |
 |-----|------------|--------------|------------------------|
 | In-thread AI (~first 106) | 25 | 59 | **70.2%** (59÷84) |
 | Our recount (182 replies, clear subset) | 28 | 47 | **62.7%** (47÷75) |
 
-Opposition > 50% either way.
+Opposition is above 50% either way.
 
-### Flee thread (1254880)
+### The flee thread (1254880)
 
 | Lean buy / don’t flee | Lean flee / don’t add | Buy share among clear |
 |-----------------------|-----------------------|------------------------|
 | 32 | 5 | **86.5%** |
 
-Flip the same formula: a **buy stampede** should lower confidence in “lever up today,” and also warn against panic-selling into the narrative peak. Bind the law to a **specific decision**, not the word “up.”
+Flip the same formula. A **stampede to buy** should lower your confidence in "add leverage today." It should also warn you against panic-selling into the peak of the narrative. Bind the law to a **specific decision**, not to the word "up."
 
 ![Opposition-ratio table](../../assets/inline-v2ex-invest-inverse-law-03.jpg)
 
-## Math shell
+## The math shell
+
+Among the comments you can label:
 
 \[
 r = \frac{N_{\text{against}}}{N_{\text{for}} + N_{\text{against}}}
 \]
 
-Claim: on V2EX investing threads, \(r\) correlates with the ex-post “do it” direction.
+The claim is that, on V2EX investing threads, \(r\) correlates with the direction that later looks like the one you should have taken.
 
-Useful only as a **crowding proxy**. Small samples, question polarity, and hindsight bias all eat the “always holds” part. The useful question is: am I trading cash flows or comment temperature?
+It is useful only as a **proxy for crowding**. Small samples, the polarity of the question, and hindsight all eat the part that says "always holds." The useful question is this. Am I trading cash flows, or the temperature of the comments?
 
-## Human-nature core
+## The human-nature core
 
-![Salary skill ≠ investing skill](../../assets/inline-v2ex-invest-inverse-law-04.jpg)
+![Salary skill is not investing skill](../../assets/inline-v2ex-invest-inverse-law-04.jpg)
 
-1. **Income illusion** — coding scarcity ≠ risk-pricing scarcity  
-2. **Engineering overreach** — charts as dashboards; overconfidence on tails  
-3. **Identity ping-pong** — bear philosopher on A-shares, dip buyer on US names  
-4. **Contrarian cosplay** — “I fade them” is often another crowded trade  
+1. **An illusion about where the income comes from.** Scarcity in coding is not scarcity in pricing risk.
+2. **Engineering that reaches past its lane.** Charts treated as dashboards, and too much confidence about the tails.
+3. **Identity that ping-pongs.** A bear philosopher on A-shares, and a buyer of dips in US names.
+4. **Contrarian as a costume.** "I fade them" is often just another crowded trade.
 
-Treat “mostly leeks here” as a safer prior than “smart money lounge.”
+Treat "mostly leeks here" as a safer starting assumption than "this is a lounge for smart money."
 
 ## How to use it
 
 | Scene | Use the signal to… | Don’t use it to… |
 |-------|--------------------|------------------|
-| High opposition on “buy the dip?” | Stress-test DCA / small size | License a full-port YOLO |
-| High buy chorus on “should I flee?” | Check leverage & FOMO | Force a panic flat |
-| Any landslide | Write constraints: cash, horizon, sleep | Outsource thinking to a tally |
+| High opposition on "buy the dip?" | Stress-test a regular purchase, or a small size | License a full-portfolio all-in |
+| High buy chorus on "should I flee?" | Check the leverage, and whether you are afraid of missing out | Force a panic exit to flat |
+| Any landslide | Write the constraints: cash, horizon, and whether you can sleep | Outsource the thinking to a tally |
 
 One line: **the inverse law is a thermometer, not a steering wheel.**
 
