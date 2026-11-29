@@ -19,6 +19,20 @@ To be clear, this is not a product manual—it is **standard B2B soft marketing*
 On the surface, the article profiles how Intentful CEO Marina grows her business. Underneath, it sells three distinct layers:
 
 1. **A named agent product, dots.** Giving the agent a name—“Aria”—makes it feel proactive and embedded directly inside everyday tools.
+
+The founder's full name in the source is Marina Petrova, CEO and cofounder of Intentful. The company does interactive marketing: ads that answer customer questions in real time, tools that let AI read a website, plus AI consulting and training for marketers. On the tourism side it works with destination organizations and with local hotels, restaurants, and attractions.
+
+The filter is more specific than "about 300 sites." A site has to have a readable sitemap, and that sitemap has to list no more than 3,000 pages. Marina and Aria built the pricing together: tiers by page count, checked against prices in past agreements. Through ChatGPT plugins, Aria read past projects and conversations in HubSpot and pulled context from the next year's plan. The draft uses Intentful's template in Google Drive, and Marina can also point Aria at an older proposal so the voice matches from the start. She still has to say what the proposal should contain, but she no longer spends an hour on layout. She leaves comments at the exact spots in the Google Doc; for longer documents she asks Aria to use suggestion mode so she can review each change.
+
+```mermaid
+flowchart TD
+  A["A spreadsheet of URLs, plus the filter"] --> B["Readable sitemap, and no more than 3,000 pages"]
+  B --> C["About 300 sites, narrowed to the ones the offer can cover"]
+  C --> D["HubSpot: past projects, prices, next year's plan"]
+  D --> E["Price tiers by page count, checked against old agreements"]
+  E --> F["Drop it into the Drive template as a one-page proposal"]
+  F --> G["Marina reviews and edits<br/>suggestion mode on long docs"]
+```
 2. **ChatGPT Business and its plugin ecosystem.** Threading together HubSpot, Gmail, Slack, Google Drive, and Docs shows how the tools connect across real work.
 3. **Human-in-the-loop safety.** Because Marina reviews outgoing emails and controls permissions herself, cautious buyers feel safer adopting the setup.
 
@@ -38,8 +52,8 @@ Look closely at each beat, and you can see how deliberately the piece builds per
 | Quantified arc | **Reviewing about 300 sitemaps to build a proposal drops from days down to hours** |
 | Copyable workflow | Follow a criteria sheet, scan sitemaps, pull HubSpot pricing, draft a one-pager, and format it in a Drive template |
 | “Smart” beat | Catches a mismatched renewal date and leaves it out of the draft, showing correction rather than blind obedience |
-| Serialized scenes | Phone briefings while driving, Slack and Gmail triage, and automatic speaker notes when teammates add slides |
-| Teaching loop | Building an AI 101 class with Aria turns the product demo into a teaching method |
+| Serialized scenes | Phone briefings while driving, Slack and Gmail triage, and automatic speaker notes after a teammate added two slides |
+| Teaching loop | Building an AI 101 class with Aria turns the product demo into a teaching method. After class it had already shared the training file a student asked for; after a session for 50 marketers it flagged, before the link went out, that a bug kept people from opening the recording |
 | Safety valve | Explicit access controls and review before sending neutralize fears of a runaway agent |
 | Soft CTA | The call to action (CTA) invites readers to sign up for OpenAI Business updates instead of pushing a price sheet |
 
