@@ -259,6 +259,38 @@ pre.mermaid svg .slice {
 	fill: #fff !important;
 	font-weight: 600;
 }
+/* xy charts */
+pre.mermaid svg rect.background {
+	fill: transparent !important;
+}
+pre.mermaid svg [class^="bar-plot"] rect {
+	fill: var(--accent) !important;
+	fill-opacity: 0.85;
+	stroke: none !important;
+	rx: 6px;
+}
+pre.mermaid svg .bar-plot-1 rect {
+	fill: var(--accent-secondary) !important;
+}
+pre.mermaid svg [class^="line-plot"] path {
+	stroke: var(--accent-secondary) !important;
+	stroke-width: 3px !important;
+}
+pre.mermaid svg :is(.chart-title text) {
+	fill: var(--text-primary) !important;
+	font-weight: 600;
+}
+pre.mermaid svg :is(.bottom-axis, .left-axis) text {
+	fill: var(--text-secondary) !important;
+}
+pre.mermaid svg :is(.bottom-axis, .left-axis) path {
+	stroke: var(--border) !important;
+}
+pre.mermaid svg .plot text {
+	fill: var(--bg-surface) !important;
+	font-size: 15px !important;
+	font-weight: 700;
+}
 /* sequence diagrams */
 pre.mermaid svg rect.actor {
 	fill: var(--mm-node) !important;
