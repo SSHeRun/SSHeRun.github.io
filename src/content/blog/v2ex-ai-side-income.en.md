@@ -29,6 +29,17 @@ The replies are answering four different layers. People talk past each other bec
 
 The first floor is mean and accurate: efficiency went up, pay went down, because the tokens come out of your own pocket.
 
+Splitting the four layers is what the argument is actually about:
+
+```mermaid
+flowchart TD
+  A["Someone in the thread says they made money"] --> B{"Where did it come from?"}
+  B -->|"Side cash"| C["Cash side hustle: ads, products, gigs<br/>training and shovels<br/>few numbers, two extremes"]
+  B -->|"Raise or seat"| D["Job premium<br/>often still for the boss"]
+  B -->|"Less work"| E["Time<br/>the most common soft gain"]
+  B -->|"Money out"| F["Negative return: subscriptions, store fees, anxiety<br/>just as common"]
+```
+
 ## Who made cash, and how
 
 ![Selling shovels vs using shovels](../../assets/inline-v2ex-ai-side-income-02.jpg)
@@ -43,6 +54,19 @@ The first floor is mean and accurate: efficiency went up, pay went down, because
 - **Money not spent.** Bargaining, price comparison, bringing poster design back in house. Money you do not spend still counts.
 
 Others were just as explicit. Tens of thousands went into subscriptions, store memberships were paid, and the toys earned nothing. That is **paying to employ yourself**.
+
+The list above is a grouping. The numbers people actually typed are messier, and every one of them is one person's claim, not a sample:
+
+| Claim | How it was phrased in the thread |
+|---|---|
+| Public-account ads | One person makes ¥1 a day, another a few mao, on free models |
+| Game-site AdSense | One site about $400 a month; someone else booked $200 this month |
+| WeChat mini-game | ¥10 to ¥20 a day |
+| Training | ¥1,000 a day teaching traditional-company bosses; nearly ¥10,000 total for model evals at ByteDance |
+| Side project | A bit over ¥10,000 a month since August, with AI doing both the build and support |
+| Installing OpenClaw | One person made a milk tea early in the year; someone else says that crowd clearly got paid |
+| Day job | One state-owned IT seat says Codex brought a ¥5,000 raise; someone else says real work time fell 80% |
+| Bargaining on a home | One person says they knocked ¥300,000 off, and the next reply was "wake up" |
 
 ## Analysis
 
