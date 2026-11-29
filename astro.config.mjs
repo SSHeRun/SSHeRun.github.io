@@ -24,7 +24,39 @@ export default defineConfig({
 		},
 	},
 	integrations: [
-		mermaid(),
+		// 配色交给 global.css 里的 CSS 变量覆盖，亮/暗切换不必重绘；
+		// 这里只用 base 主题定布局，字体必须与页面一致，否则节点宽度按错的字宽算。
+		mermaid({
+			theme: 'base',
+			autoTheme: false,
+			enableLog: false,
+			mermaidConfig: {
+				fontFamily: '"Sora", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei UI", sans-serif',
+				themeVariables: {
+					fontSize: '15px',
+					primaryColor: '#ecfeff',
+					primaryBorderColor: '#67c6d8',
+					primaryTextColor: '#1e293b',
+					lineColor: '#94a3b8',
+					tertiaryColor: '#f8fafc',
+					pie1: '#0891b2',
+					pie2: '#7c3aed',
+					pie3: '#38bdf8',
+					pie4: '#c084fc',
+					pie5: '#14b8a6',
+					pie6: '#f472b6',
+					pie7: '#6366f1',
+					pie8: '#94a3b8',
+					pieOpacity: '0.9',
+					pieStrokeWidth: '2px',
+					pieOuterStrokeWidth: '0px',
+					pieSectionTextColor: '#ffffff',
+					pieSectionTextSize: '14px',
+				},
+				flowchart: { curve: 'basis', padding: 14, nodeSpacing: 36, rankSpacing: 44, htmlLabels: true },
+				sequence: { mirrorActors: false, actorMargin: 40, messageMargin: 32 },
+			},
+		}),
 		mdx(),
 		sitemap({
 			filter: (page) => !page.includes('/notes/'),

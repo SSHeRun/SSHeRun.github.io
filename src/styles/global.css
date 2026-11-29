@@ -167,6 +167,144 @@ pre > code {
 	font-family: var(--font-mono);
 }
 
+/* ── Mermaid diagrams ──
+   Mermaid 把主题样式写进 SVG 内的 #id 选择器，只能用 !important 盖掉 */
+pre.mermaid {
+	--mm-node: color-mix(in srgb, var(--accent) 7%, var(--bg-surface));
+	--mm-node-border: color-mix(in srgb, var(--accent) 45%, transparent);
+	--mm-decision: color-mix(in srgb, var(--accent-secondary) 9%, var(--bg-surface));
+	--mm-decision-border: color-mix(in srgb, var(--accent-secondary) 50%, transparent);
+	--mm-line: color-mix(in srgb, var(--text-secondary) 70%, transparent);
+	display: flex;
+	justify-content: center;
+	margin: 2em 0;
+	padding: 1.75em 1.25em;
+	font-family: var(--font-sans);
+	line-height: 1.4;
+	border: 1px solid var(--glass-border);
+	background:
+		radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--accent) 6%, transparent), transparent 55%),
+		radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--accent-secondary) 6%, transparent), transparent 55%),
+		var(--bg-surface);
+	box-shadow: var(--shadow-sm);
+}
+pre.mermaid:not([data-processed]) {
+	color: transparent;
+	min-height: 8rem;
+}
+pre.mermaid svg {
+	height: auto;
+	max-width: 100%;
+	font-family: var(--font-sans) !important;
+}
+pre.mermaid svg :is(.nodeLabel, .edgeLabel, .label, text, tspan, span, p) {
+	font-family: var(--font-sans) !important;
+}
+pre.mermaid svg :is(.nodeLabel, .label, .node text) {
+	color: var(--text-primary) !important;
+	fill: var(--text-primary) !important;
+}
+pre.mermaid svg .node :is(rect, circle, ellipse, path) {
+	fill: var(--mm-node) !important;
+	stroke: var(--mm-node-border) !important;
+	stroke-width: 1.25px !important;
+}
+pre.mermaid svg .node rect {
+	rx: 10px;
+	ry: 10px;
+}
+pre.mermaid svg .node polygon {
+	fill: var(--mm-decision) !important;
+	stroke: var(--mm-decision-border) !important;
+	stroke-width: 1.25px !important;
+}
+pre.mermaid svg :is(.flowchart-link, .edgePath .path) {
+	stroke: var(--mm-line) !important;
+	stroke-width: 1.5px !important;
+}
+pre.mermaid svg :is(marker path, .arrowheadPath, .arrowMarkerPath) {
+	fill: var(--mm-line) !important;
+	stroke: var(--mm-line) !important;
+}
+pre.mermaid svg :is(.edgeLabel, .edgeLabel p, .edgeLabel span, .labelBkg) {
+	background: var(--bg-surface) !important;
+	background-color: var(--bg-surface) !important;
+	color: var(--accent) !important;
+	font-weight: 500;
+}
+pre.mermaid svg .edgeLabel rect {
+	fill: var(--bg-surface) !important;
+	opacity: 1 !important;
+}
+pre.mermaid svg :is(.cluster rect) {
+	fill: color-mix(in srgb, var(--accent) 3%, transparent) !important;
+	stroke: var(--border) !important;
+	stroke-dasharray: 4 4;
+	rx: 12px;
+}
+/* pie charts */
+pre.mermaid svg .pieCircle {
+	stroke: var(--bg-surface) !important;
+}
+pre.mermaid svg .pieOuterCircle {
+	stroke: none !important;
+}
+pre.mermaid svg :is(.pieTitleText, .legend text) {
+	fill: var(--text-primary) !important;
+}
+pre.mermaid svg .pieTitleText {
+	font-weight: 600;
+}
+pre.mermaid svg .slice {
+	fill: #fff !important;
+	font-weight: 600;
+}
+/* sequence diagrams */
+pre.mermaid svg rect.actor {
+	fill: var(--mm-node) !important;
+	stroke: var(--mm-node-border) !important;
+	stroke-width: 1.25px !important;
+	rx: 10px;
+}
+pre.mermaid svg :is(text.actor, text.actor tspan) {
+	fill: var(--text-primary) !important;
+	font-weight: 600;
+}
+pre.mermaid svg .actor-line {
+	stroke: var(--border) !important;
+	stroke-dasharray: 3 4;
+}
+pre.mermaid svg :is(.messageLine0, .messageLine1) {
+	stroke: var(--mm-line) !important;
+	stroke-width: 1.5px !important;
+}
+pre.mermaid svg :is(.messageText, .messageText tspan) {
+	fill: var(--text-secondary) !important;
+	stroke: none !important;
+}
+pre.mermaid svg :is(#arrowhead path, #crosshead path, #filled-head path) {
+	fill: var(--mm-line) !important;
+	stroke: var(--mm-line) !important;
+}
+pre.mermaid svg rect.note {
+	fill: var(--mm-decision) !important;
+	stroke: var(--mm-decision-border) !important;
+	rx: 8px;
+}
+pre.mermaid svg :is(.noteText, .noteText tspan) {
+	fill: var(--text-primary) !important;
+}
+pre.mermaid svg :is(.labelBox) {
+	fill: var(--mm-decision) !important;
+	stroke: var(--mm-decision-border) !important;
+}
+pre.mermaid svg :is(.labelText, .loopText, .loopText tspan, .labelText tspan) {
+	fill: var(--text-secondary) !important;
+}
+pre.mermaid svg .loopLine {
+	stroke: var(--mm-decision-border) !important;
+}
+
 /* ── Elements ── */
 blockquote {
 	border-left: 3px solid var(--accent);
