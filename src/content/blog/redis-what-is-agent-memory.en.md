@@ -32,6 +32,10 @@ Once memory lives outside the model, the next step is separating short-lived ses
 
 In Redis Agent Memory, older session events can be summarized automatically past a threshold while recent turns stay intact in full. Long-term memory extraction runs on a configured cadence in the background.
 
+Extraction reads the session's accumulated events, not just the latest message. That is how it can resolve a request like "switch it to bank transfer" against what came earlier. Candidate memories are then compared with existing ones to decide whether the information is a duplicate or genuinely new.
+
+The two tiers also keep data for different lengths of time. A transcript might be useful for a day; a customer preference may need to last much longer. Separate TTLs let old sessions expire without taking the durable facts extracted from them along.
+
 ## Ownership, authorization, and provenance
 
 ![Multi-tenant memory isolation and auth](../../assets/inline-redis-what-is-agent-memory-02.jpg)
@@ -48,11 +52,45 @@ Seeing those boundaries also clarifies when a simpler setup works better. For a 
 
 The file model breaks down once you serve multiple customers. Tenant isolation, a single source of truth, multi-agent access, per-request authorization, and owner-scoped deletion are where a dedicated memory service becomes necessary.
 
+```mermaid
+graph TD
+  A["This agent needs to remember things"] --> B{"Serves one person?"}
+  B -->|"Yes"| C{"Few facts, rarely changing?"}
+  C -->|"Yes"| D["Markdown file: inspect and edit it directly"]
+  C -->|"No"| E["Dedicated memory service"]
+  B -->|"No, many customers"| F["All of these at once:<br/>isolated memories per customer<br/>one authoritative place for facts<br/>several agents share customer context<br/>every request authorized<br/>owner-scoped deletion"]
+  F --> E
+```
+
 ## How Redis divides the work in Iris
 
 Redis illustrates this split through Iris. The application synchronously appends conversation events—the first event’s `actorId` establishes the owner—without blocking on summarization or extraction. Background workers handle summarization, long-term memory extraction, and deduplication or updates against existing records, while the application can also write authoritative facts directly. On later turns, the app queries long-term memory using the authenticated owner ID and injects the results into context. Because sessions and LTM (long-term memory) carry independent TTLs (time-to-live settings), old chat logs can expire while customer preferences remain.
 
-Two companion components sit around that memory layer. Lens traces the full path from retrieval to prompt assembly, model call, and tool execution, while Playbooks require human review before suggested procedures become retrievable by agents.
+Once the preference is recalled, the refunds agent can acknowledge it and follow the bank's approved verification and payout workflow. It should not execute the transfer just because the preference showed up in memory.
+
+Here is one refund preference traced from capture to expiration:
+
+```mermaid
+sequenceDiagram
+  participant C as Customer
+  participant B as Billing agent
+  participant App as Application
+  participant M as Agent Memory
+  participant R as Refunds agent
+  C->>B: Prefer bank transfer for future refunds
+  B->>App: Conversation event
+  App->>M: Append session event synchronously (first actorId sets owner)
+  Note over M: Background: summarize old events past threshold<br/>extract long-term memories on cadence, dedupe
+  C->>R: Next week: where is my money?
+  R->>App: New session
+  App->>M: Search long-term memory by authenticated owner ID
+  M-->>App: Preference: bank transfer (with provenance)
+  App->>R: Preference added to context
+  R->>C: Acknowledge, then run verification and payout approval
+  Note over M: Session TTL expires, old chat is removed<br/>preference stays as long as the business needs
+```
+
+Two companion components sit around that memory layer. With Lens configured, teams can trace an agent turn from retrieval through prompt construction, model calls, and tool calls. Agent Memory calls show up in that trace, so you can check whether the right memory was recalled and whether it actually reached the model. Agent Playbooks is a governed path for turning suggested answers and procedures into reusable content: applications and agents submit proposals, and supported deployments can extract FAQ proposals from Agent Memory sessions. A reviewer must accept the proposal and publish the entry before agents using that playbook can retrieve it.
 
 ## Takeaways
 
