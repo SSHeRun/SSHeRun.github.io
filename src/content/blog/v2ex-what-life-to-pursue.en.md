@@ -10,7 +10,7 @@ translationKey: 'v2ex-what-life-to-pursue'
 
 Source: [What kind of life are you pursuing?](https://www.v2ex.com/t/1259652) (random, 117 replies)
 
-The original poster quoted a line from He Zhaowu's *School Years*, from a conversation with Wang Hao. Happiness is not simple faith. It is a waking that rises day by day, constant questioning and discarding, and joy that passes through anguish. The line lit something up. Then he asked what life you are chasing.
+The original poster was reading a piece commemorating the mathematician and philosopher Wang Hao, which quoted He Zhaowu's *School Years*. He and Wang Hao were discussing happiness, and Wang Hao ended up agreeing: happiness is not simple faith. It is a waking that rises day by day, constant questioning and discarding, and joy that passes through anguish. The line hit the poster like sunlight. He also regretted not cherishing his youth. Then he asked what life you are chasing.
 
 This is not a poll. It is a public drop of coordinates: people saying out loud the sentence they keep inside.
 
@@ -26,6 +26,17 @@ The thread split into two honest layers.
 - The other drags the topic back to **the body, the job, money, and the right to say no**.
 
 Both are true. A philosophical sentence lights the room. The floor decides whether you can stay standing in that light.
+
+Someone asked what "rising day by day" even means, and guessed He Zhaowu coined it. Someone else said the poster was not really asking: he liked a sentence and wanted the world to know.
+
+```mermaid
+flowchart TD
+  A["A waking that rises day by day"] --> B{"Is the floor still there?"}
+  B -->|"Health, sleep, no debt"| C["Sovereignty over time<br/>no commute, the right to say no, leave early"]
+  C --> D["Understand one more thing today"]
+  B -->|"Chased by the job and by money"| E["Guard the body and the fixed costs first"]
+  E --> C
+```
 
 ## Clusters that kept showing up
 
@@ -47,7 +58,9 @@ The strongest literary moment came from someone who left work early:
 
 > Stopping to photograph the sun, the wind just then / once it was after school, now it is after work
 
-It is not a grand vision. It is proof that **a thin strip of reclaimed time can write the feeling of a life back into the day.**
+It is not a grand vision. It is proof that **a thin strip of reclaimed time can write the feeling of a life back into the day.** The original is more concrete than the two lines: leave early, eat at KFC after the subway, bike home while the sun is still up. The rest of the caption says maybe tomorrow does not start at 6:30, and 8 is fine; the green tea is iced, and there are two cups. The poster replied that the writing was vivid.
+
+A few other lines got flattened into the clusters. One person wants to work without going to an office, and spends the most time lying on a beach in the sun: "my time is far more expensive than what the company pays me. I just have not proved it yet." Another refuses to be a spring or an alarm clock, up after seven and home after seven, with even the bathroom and a late game scheduled around the workday. Someone would settle for 5 to 6 weeks a year of real vacation. Someone else's end state is health, turning a side job into the job, financial independence at $5M, travel, and moving abroad. Someone else only wants the debt gone first. One reply guessed the poster was 37 to 43, most likely 41; he said he is older than that, and sometimes states an age casually online. Someone under 30 wrote that they have not found an answer yet.
 
 ## What people were really arguing
 
