@@ -29,6 +29,14 @@ The replies split quickly. The tool list is long. The consensus you can actually
 
 A rough count of mentions, and one person can mention several: **Markdown plus Git about 26, Obsidian about 25, sync disk or NAS about 17, Notion about 10**. These are not votes. They only show how dense the discussion was.
 
+```mermaid
+xychart-beta
+  title "Mentions (one person can name several; not a vote)"
+  x-axis ["Markdown plus Git", "Obsidian", "Sync disk or NAS", "Notion"]
+  y-axis "Mentions" 0 --> 30
+  bar [26, 25, 17, 10]
+```
+
 ## The sentence the original poster needed first
 
 ![Lost notes: single-disk problem, not Word](../../assets/inline-v2ex-personal-knowledge-base-02.jpg)
@@ -54,6 +62,14 @@ That also answers the second question in the title. Whether notes from years ago
 The boundary fits in one line:
 
 **AI diverges and retrieves. The vault stores the context that is true for you.** Chat logs with nothing written back leave the vault empty.
+
+One reply split that boundary into two stores. The personal vault holds only what you wrote or excerpted yourself. Next to it sits an "AI wiki," an index the model builds over that vault, filling gaps from its own knowledge or the web. Search looks at your vault first, and only then lets the model answer from its own knowledge.
+
+Someone else made the tidy a Friday ritual: a Codex cron, before leaving work, folds the week into Obsidian. Tags sit at the top of each Markdown file.
+
+The pushback gets sharper in two other lines. One person said that after AI, the amount worth writing down dropped by more than 90%, and the rest fits in Markdown inside Git. Another went further: if you cannot remember it, it is not yours, and senior people do not live by daily notes. Concrete steps are information. Knowledge is the system in your head that becomes default behavior. Someone else cleaned their vault after finding that their own notes made the model misjudge, and now lets the model diverge first, then adjusts.
+
+Lock-in showed up in concrete form too. Years of Youdao notes export only to PDF, which you cannot edit again. ima was called easy to get into and hard to get out of. In the same stretch, someone said Tencent's products are easy to board and hard to leave, though an agent can still sync a copy out.
 
 ## Pick by constraint, not by faith
 
