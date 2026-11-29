@@ -25,6 +25,16 @@ lang: zh
 | rap name / lyrics generator | 8.1k / 6.6k | 文字工具，意图偏**用** |
 | ai rap video generator | ~30 | 直做视频词几乎没入口 |
 
+把表里量级差得开的几列画出来，直做视频的词几乎贴在地上，上游工具词才是入口。柱子用的就是表里的美国月搜，`k` 按千展开：
+
+```mermaid
+xychart-beta
+  title "美国月搜索量（约）"
+  x-axis ["rap video", "lyrics generator", "tap tempo", "key finder", "bpm finder"]
+  y-axis "月搜" 0 --> 70000
+  bar [1900, 6600, 27100, 40500, 60500]
+```
+
 ![搜 rap video 的人在看片，搜 lyrics 的人在开工](../../assets/inline-ai-rap-video-seo-free-music-tools-01.jpg)
 
 判断搜索意图其实有最便宜的办法：**自己去 Google 搜一下，看第一页排出来的是什么。** 满屏视频墙说明用户是来看片的，排满工具站说明用户是来干活的，清一色文章则说明用户是来学的。标题里说的「能出单」，指的就是 freebeat（全站约 83 万访问，按周收费 $4.99）和 musicwave（订阅价在 $9.99 到 $49.99 之间，流量还在涨）确实在收钱——只是它们的入口都不在 `rap video` 上。

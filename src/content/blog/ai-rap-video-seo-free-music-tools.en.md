@@ -26,6 +26,16 @@ Comparing direct video terms against upstream music utilities makes both the tra
 | rap name / lyrics generator | 8.1k / 6.6k | Text tools; intent skews **use** |
 | ai rap video generator | ~30 | Almost no door for “video generator” |
 
+The rows that sit on different scales, drawn out. The direct video term is flat on the floor. The upstream tools are the door. The bars are the US monthly figures from the table, with `k` expanded to thousands:
+
+```mermaid
+xychart-beta
+  title "US monthly searches (approx.)"
+  x-axis ["rap video", "lyrics generator", "tap tempo", "key finder", "bpm finder"]
+  y-axis "Searches" 0 --> 70000
+  bar [1900, 6600, 27100, 40500, 60500]
+```
+
 ![People searching rap video watch; people searching lyrics start work](../../assets/inline-ai-rap-video-seo-free-music-tools-01.jpg)
 
 The cheapest way to read search intent is simple: **Google the term and inspect page one.** A wall of videos means people want to watch, a page of tool sites means they want to use something, and a stack of articles means they want to learn. When the title says the niche can monetize, it points to freebeat (roughly 830k monthly visits at $4.99 a week) and musicwave ($9.99 to $49.99 subscriptions, still growing)—neither of which relies on `rap video` as its front door.
