@@ -18,7 +18,21 @@ This is a companion to the Intentful × dots teardown: another OpenAI for Busine
 
 On the surface, the piece explains how Richpanel ships AI customer support for brands. Underneath, it sells three distinct layers:
 
-1. **OpenAI’s model ladder:** the story names Astra and Sol for setup accuracy alongside Luna and peers for high-volume chat, pairing capability with cost.
+1. **OpenAI’s model ladder:** the story names GPT-6 Astra and GPT-6.1 Sol for setup accuracy alongside GPT-6 Luna and peers for high-volume chat, pairing capability with cost.
+
+The source is more checkable than the summary. Richpanel is a tech startup in Asia Pacific and Oceania, selling through the API. The CEO is Amit RG. The story was published on 2026-11-23, and the numbers come from an interview with him in October 2026. The frontline agent handles hundreds of thousands of conversations, so cost per interaction drives model choice; the assist and QA agents follow the same logic. Amit's point is that customers may already be paying for cheap outsourced support, so automation has to cost less than that. He also credits the models with handling long context and longer-running tasks while staying cost-effective.
+
+```mermaid
+flowchart TD
+  A["A human agent uses 20–30 tools per customer<br/>and the process may never have been written down"] --> B["Boss AI = an AI forward-deployed engineer<br/>GPT-6 Astra and GPT-6.1 Sol<br/>accuracy first: write the process, decide which agent calls which tools"]
+  B --> C["Frontline support agent"]
+  B --> D["Assist agent"]
+  B --> E["QA agent"]
+  C --> F["GPT-6 Luna and others<br/>hundreds of thousands of chats, chosen by cost per turn"]
+  D --> F
+  E --> F
+  F --> G["Promise: 50% automation in 30 days, or a refund"]
+```
 2. **“Intelligence is no longer the bottleneck”:** a reframing that shifts buyer anxiety away from model IQ and toward tools and workflows.
 3. **Contract-shaped proof:** a promise of 50% automation in 30 days or your money back, paired with CSAT (customer satisfaction) scores beating human agents.
 
