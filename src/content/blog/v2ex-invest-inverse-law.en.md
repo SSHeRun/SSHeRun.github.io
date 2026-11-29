@@ -15,7 +15,7 @@ The two threads read better as a pair.
 1. [Is it time to bottom-fish?](https://www.v2ex.com/t/1259867). ChiNext plus CSI 500 ETFs, spare cash, no leverage, a hold of 3–5 years, and a target of about 20%.
 2. [Should I flee today? US stocks crashed](https://www.v2ex.com/t/1254880). The title says flee. The comments mostly say buy.
 
-Someone drops a line that is half a joke and half a doctrine.
+The line was not free-floating. In the bottom-fish thread, someone pasted the link to the flee thread and told the poster to have an AI count the page, then dropped a line that is half a joke and half a doctrine.
 
 > Have an AI count how many people on this page lean for it, and how many lean against it. **The higher the ratio of opposition, the more you should do it.** The V2EX investing inverse law always holds. Most people here have money because they are programmers. On investing, most of them are still big retail leeks.
 
@@ -35,7 +35,11 @@ A few bits are executable, and they show up across the camps.
 
 1. **Process beats calling the exact low.**
 2. **Write down the drawdown you can live with before you enter.**
-3. **Access constrains the universe.** No rails overseas is not the same as "you must eat A-shares."
+3. **Access constrains the universe.** No rails overseas is not the same as "you must eat A-shares." The original poster said the Hong Kong Stock Connect threshold is high, he has no reliable path to US stocks, and a QDII regular purchase is capped at ¥10 a day, which is why he felt stuck with A-share broad ETFs. Someone replied that a Southern Fund Nasdaq product allows ¥200 a day.
+
+His original plan was not a regular purchase. He meant to buy in a few tranches over several months, hold, and sell in tranches after it was up 20%. He later narrowed that to four or five buys over one or two months. In a supplement he wrote that the comments shook him and he did not buy; if he did, it would only be a little.
+
+The wait camp also brought numbers: new social financing in October was ¥1.14 trillion, against ¥3.55 trillion in September, and renminbi loans fell by ¥100 billion that month. The comment framed this as firms not expanding and households not adding leverage, and labeled it not advice. Another reply defined a bottom as volume under ¥1 trillion and most people no longer watching the market. The date that keeps coming up for the rate decision is December 10.
 
 ## Thread B: the title says flee, the comments say buy
 
@@ -43,7 +47,19 @@ A few bits are executable, and they show up across the camps.
 
 It is the same community. Threads about A-shares lean cynical. Threads about a down day in US stocks lean toward buying the dip, toward being greedy when others are fearful, and toward a regular purchase that ignores one day. The minority says: it is not done falling, a truck reversing can still run you over, and if the premium is rich, wait.
 
-That is path dependence. It is not proof.
+That is path dependence. It is not proof. One reply made the memory specific: every deep Nasdaq hole eventually got told as a new high, while the A-share peak at 6,000 points is the one that still hurts.
+
+The chorus includes people who acted on it. One said they borrowed to buy 20% of the dip. Another warned that a truck reversing is not always there to pick you up; it can also run you over. After the premarket recovered half the drop, the original poster wrote that Monday would have to take off. The same day, someone reported SanDisk down 22% with ¥100 million of net inflow.
+
+```mermaid
+xychart-beta
+  title "Share of the majority side, among clear leans (%)"
+  x-axis ["Bottom-fish, in-thread", "Bottom-fish, recount", "Flee thread, buy"]
+  y-axis "Share %" 0 --> 100
+  bar [70.2, 62.7, 86.5]
+```
+
+The first two bars are opposition. The third is the buy share. Same formula, and the majority switches sides when the question does.
 
 ## The AI counts
 
