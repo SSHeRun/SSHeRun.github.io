@@ -87,6 +87,16 @@ POSTS: dict[str, dict] = {
         "zh": ["创始人与用户对谈", "三种传播原型分岔"],
         "en": ["Founder talking with users", "Three founder archetype paths"],
     },
+    "v2ex-ai-not-equal": {
+        "queries": [
+            "two computer workstations office night",
+            "software architecture whiteboard meeting",
+            "credit card laptop night desk",
+            "messy prototype electronics workbench",
+        ],
+        "zh": ["两边工位并不一样", "架构还在白板上", "套餐和信用卡", "能跑起来的玩具"],
+        "en": ["Two desks in one office", "Architecture still on the board", "The plan and the card", "A prototype on the bench"],
+    },
 }
 
 INLINE_REF_RE = re.compile(r"!\[([^\]]*)\]\(\.\./\.\./assets/(inline-[^)]+\.jpg)\)")
