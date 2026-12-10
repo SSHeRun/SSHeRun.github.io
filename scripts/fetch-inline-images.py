@@ -87,6 +87,16 @@ POSTS: dict[str, dict] = {
         "zh": ["创始人与用户对谈", "三种传播原型分岔"],
         "en": ["Founder talking with users", "Three founder archetype paths"],
     },
+    "v2ex-single-women-after-55": {
+        "queries": [
+            "older woman train window travel landscape",
+            "sunlit apartment morning tea quiet",
+            "senior community garden walking path",
+            "friends playing cards outdoor cafe",
+        ],
+        "zh": ["窗外是还走得动的日子", "一个人的桌子", "照护要有下一档", "牌局比婚书具体"],
+        "en": ["A window still means travel", "A table set for one", "Care needs a next step", "A card game is more concrete than a marriage license"],
+    },
     "v2ex-ai-not-equal": {
         "queries": [
             "two computer workstations office night",
