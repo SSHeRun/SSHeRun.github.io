@@ -17,6 +17,26 @@ ASSETS = ROOT / "src" / "assets"
 ENV_FILE = Path("/Users/ssherun/.openclaw/workspace/.env.local")
 
 POSTS: dict[str, dict] = {
+    "v2ex-ai-equalizer-or-power": {
+        "queries": [
+            "data center server aisle cold blue light",
+            "person alone laptop small apartment night lamp",
+            "industrial robot arm factory floor few workers",
+            "empty highway dusk public infrastructure",
+        ],
+        "zh": [
+            "机房在少数人手里",
+            "同一张桌子，限额不一样",
+            "顶端不再需要那么多人",
+            "有人希望它变成公路",
+        ],
+        "en": [
+            "The machine room stays with a few",
+            "Same desk, different quota",
+            "The top stops needing so many people",
+            "Some of them want a highway",
+        ],
+    },
     "v2ex-closed-source-future": {
         "queries": [
             "craftsman repairing vintage machine workshop warm light",
