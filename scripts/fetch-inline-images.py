@@ -17,6 +17,26 @@ ASSETS = ROOT / "src" / "assets"
 ENV_FILE = Path("/Users/ssherun/.openclaw/workspace/.env.local")
 
 POSTS: dict[str, dict] = {
+    "v2ex-mocked-ai-video-editing": {
+        "queries": [
+            "video editing computer monitor night desk",
+            "travel camera mountain trail backpack",
+            "programmer laptop coding night",
+            "empty modern office sunset glass",
+        ],
+        "zh": [
+            "时间线还在，手可以先放下",
+            "五个小时的素材，不是一段文稿",
+            "写代码才把额度烧穿",
+            "剪映打过 Adobe，现在两家一起被问",
+        ],
+        "en": [
+            "The timeline is still there. The hands can stop.",
+            "Five hours of footage is not a script.",
+            "Code is what burns the quota.",
+            "CapCut beat Adobe. Now both are being asked.",
+        ],
+    },
     "v2ex-ai-equalizer-or-power": {
         "queries": [
             "data center server aisle cold blue light",
