@@ -17,6 +17,26 @@ ASSETS = ROOT / "src" / "assets"
 ENV_FILE = Path("/Users/ssherun/.openclaw/workspace/.env.local")
 
 POSTS: dict[str, dict] = {
+    "v2ex-closed-source-future": {
+        "queries": [
+            "craftsman repairing vintage machine workshop warm light",
+            "smartphone on desk server room lights doorway",
+            "small neighborhood shop morning regular customers",
+            "programmer two monitors messy windows hesitation",
+        ],
+        "zh": [
+            "维护还在，复制品堆到门口",
+            "客户端裂了，服务器还在里屋",
+            "招牌比功能难抄",
+            "一天一个版本，他不敢点更新",
+        ],
+        "en": [
+            "The maintained machine, copies by the door",
+            "The client cracks. The server stays in the back",
+            "A sign is harder to copy than a feature",
+            "A new build every day, and he will not update",
+        ],
+    },
     "blog-checkup-after-106-posts": {
         "queries": ["analytics dashboard laptop desk", "person reading book cozy library"],
         "zh": ["给博客做体检：先看数据", "读者从哪里开始读"],
