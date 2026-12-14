@@ -17,6 +17,26 @@ ASSETS = ROOT / "src" / "assets"
 ENV_FILE = Path("/Users/ssherun/.openclaw/workspace/.env.local")
 
 POSTS: dict[str, dict] = {
+    "reddit-service-recession": {
+        "queries": [
+            "elementary school cafeteria lunch trays window light",
+            "empty restaurant dining room night booths",
+            "car dealership parking lot rows unsold",
+            "food bank volunteers packing grocery boxes",
+        ],
+        "zh": [
+            "午餐还在打，账户已经红了",
+            "灯还开着，座位空了",
+            "车停在场里，一时卖不掉",
+            "应急箱先装上",
+        ],
+        "en": [
+            "Lunch is still served. The accounts are already red.",
+            "The lights are on. The seats are empty.",
+            "The cars sit on the lot.",
+            "The emergency boxes get packed first.",
+        ],
+    },
     "reddit-machines-have-no-rights": {
         "queries": [
             "empty courtroom wooden bench tall window afternoon",
