@@ -107,6 +107,16 @@ POSTS: dict[str, dict] = {
         "zh": ["两边工位并不一样", "架构还在白板上", "套餐和信用卡", "能跑起来的玩具"],
         "en": ["Two desks in one office", "Architecture still on the board", "The plan and the card", "A prototype on the bench"],
     },
+    "v2ex-teach-kids-coding": {
+        "queries": [
+            "parent and child building small robot kit desk lamp",
+            "children robotics workshop hands on learning",
+            "elementary classroom tablets group activity",
+            "electronics workbench soldering learning components",
+        ],
+        "zh": ["兴趣来了，桌上才有东西", "动手比语法先到", "能拿到班上的小工具", "古法那条路很费爹"],
+        "en": ["Something lands on the desk after the kid asks", "Making comes before syntax", "A small tool the class can use", "The old route costs the parent"],
+    },
 }
 
 INLINE_REF_RE = re.compile(r"!\[([^\]]*)\]\(\.\./\.\./assets/(inline-[^)]+\.jpg)\)")
