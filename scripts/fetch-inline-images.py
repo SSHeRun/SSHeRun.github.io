@@ -17,6 +17,26 @@ ASSETS = ROOT / "src" / "assets"
 ENV_FILE = Path("/Users/ssherun/.openclaw/workspace/.env.local")
 
 POSTS: dict[str, dict] = {
+    "reddit-machines-have-no-rights": {
+        "queries": [
+            "empty courtroom wooden bench tall window afternoon",
+            "dark server room aisle amber indicator lights",
+            "workshop robot mannequin film prop warm light",
+            "hands signing paper contract desk lamp close",
+        ],
+        "zh": [
+            "听证席空着，机柜在后墙",
+            "口号在楼上，原话在楼下",
+            "知觉还是一道没人跑过的检验",
+            "账要留在造它的人身上",
+        ],
+        "en": [
+            "The bench is empty. The racks are in the back.",
+            "The slogan is on top. The quote is underneath.",
+            "Sentience is a test nobody here ran.",
+            "The bill stays with the people who built it.",
+        ],
+    },
     "v2ex-mocked-ai-video-editing": {
         "queries": [
             "video editing computer monitor night desk",
