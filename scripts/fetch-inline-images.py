@@ -37,6 +37,26 @@ POSTS: dict[str, dict] = {
             "The emergency boxes get packed first.",
         ],
     },
+    "future-may-actually-be-unsafe": {
+        "queries": [
+            "rainy apartment doorway plastic storage bin bottled water flashlight",
+            "gated estate trees dusk bay area no people",
+            "kitchen table paper contact list flashlight radio",
+            "high rise stairwell emergency light concrete",
+        ],
+        "zh": [
+            "门口那只箱子，比院子先用得上",
+            "中介卖的是大院，标题写成了地堡",
+            "电话写在纸上，手机没电也还在",
+            "楼梯间的灯还亮着",
+        ],
+        "en": [
+            "The bin by the door is useful before any estate is.",
+            "The agent sold a compound. The headline wrote a bunker.",
+            "The numbers are on paper. They survive a dead phone.",
+            "The stairwell light is still on.",
+        ],
+    },
     "reddit-machines-have-no-rights": {
         "queries": [
             "empty courtroom wooden bench tall window afternoon",
